@@ -1,0 +1,26 @@
+#!/bin/sh
+# Git Pre-Commit Hook: Continuous Security Verification & Drift Detection
+# Dominant Specialization: Software Modelling & DevOps
+
+echo "🛡️  [PRE-COMMIT HOOK] Running ASVS Continuous Verification Gating Pipeline..."
+
+# Execute pipeline
+if [ -f ".venv/Scripts/python.exe" ]; then
+    PYTHON_CMD=".venv/Scripts/python.exe"
+elif [ -f ".venv/bin/python" ]; then
+    PYTHON_CMD=".venv/bin/python"
+else
+    PYTHON_CMD="python"
+fi
+
+$PYTHON_CMD run.py --pipeline
+EXIT_CODE=$?
+
+if [ $EXIT_CODE -ne 0 ]; then
+    echo "❌ [PRE-COMMIT HOOK] Commit rejected! Continuous security verification failed or was blocked by policy."
+    echo "   Review findings above before committing to the repository."
+    exit 1
+fi
+
+echo "✅ [PRE-COMMIT HOOK] Security verification passed. Proceeding with commit."
+exit 0

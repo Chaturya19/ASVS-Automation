@@ -1,0 +1,7 @@
+apiVersion: v1
+kind: Namespace
+metadata:
+  name: security-verification
+  labels:
+    app.kubernetes.io/part-of: appsec-verification-system
+    specialization: software-modelling-devops

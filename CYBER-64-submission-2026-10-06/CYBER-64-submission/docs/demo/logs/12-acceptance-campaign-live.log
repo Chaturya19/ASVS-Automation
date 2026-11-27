@@ -1,0 +1,23 @@
+=== CYBER-64 LIVE DEMO - STEP 12: Acceptance campaign executed live via API ===
+POST /api/acceptance/run (KPI-1..6 evaluation, seeded violations, fault injection, 30-trial benchmark)
+Started: 2026-10-05T02:14:18+05:30
+
+HTTP 200 in 1.570640s
+
+campaign_id: ACC-20261004-204418-4c2ae7
+overall    : UNVERIFIABLE
+
+Finished: 2026-10-05T02:14:20+05:30
+
+--- campaign result (from 12-acceptance-campaign-live.json) ---
+campaign_id               : ACC-20261004-204418-4c2ae7
+duration_s                : 1.147
+overall_status            : UNVERIFIABLE   (driven solely by human-gated KPI-1)
+overall_status_mechanical : PASS           (KPI-2..6)
+kpi_statuses: KPI-1 UNVERIFIABLE | KPI-2 PASS | KPI-3 PASS | KPI-4 PASS | KPI-5 PASS | KPI-6 PASS
+acceptance_criteria: AC-1 UNVERIFIABLE | AC-2 PASS | AC-3 PASS | AC-4 PASS
+seeded_evaluation : 7/7 detected, 0 false passes, 0 unconfirmed
+fault_campaign    : 5/5 recovered (rate 1.0)
+campaign_dir      : acceptance/ACC-20261004-204418-4c2ae7 (written inside the demo deployment)
+
+Matches the published results in docs/FINAL_REPORT.md (campaign ACC-20261004-120804-7c6f0a).

@@ -1,0 +1,21 @@
+Captured via in-app browser accessibility snapshot at http://127.0.0.1:8010/ (redirects to /login when unauthenticated).
+Live capture during demo execution 2026-10-05 02:13 IST. PNG capture unavailable in this environment
+(in-app browser headless viewport); this structural snapshot + docs/demo/artifacts + logs are the evidence set.
+
+uid=1_1 RootWebArea "Login | Application Security Verification System" focusable url="http://127.0.0.1:8010/login"
+  uid=1_2 StaticText "🛡️"
+  uid=1_3 heading "Application Security Verification" level="1"
+  uid=1_4 StaticText "SOFTWARE MODELLING & DEVOPS • OWASP ASVS V5.0.0"
+  uid=1_5 StaticText "Authenticated Enterprise Mission Control Access"
+  uid=1_6 button "Sign In" focusable invalid="false"
+  uid=1_7 button "Create Account" focusable invalid="false"
+  uid=1_8 form
+    uid=1_9 StaticText "USERNAME"
+    uid=1_10 textbox "Enter registered username" editable="plaintext" focusable invalid="false" required settable
+    uid=1_11 StaticText "PASSWORD"
+    uid=1_12 textbox "••••••••" editable="plaintext" focusable invalid="false" required settable
+    uid=1_13 button "🔐 Sign In to Mission Control" focusable invalid="false"
+  uid=1_14 StaticText "🔒"
+  uid=1_15 StaticText "PBKDF2-HMAC-SHA256 • 600,000 Iterations"
+  uid=1_16 StaticText "Zero hardcoded credentials. Relational ACID persistence."
+  uid=1_17 StaticText "Automating Application Security Verification Against a Graded Standard • Version 1.0"

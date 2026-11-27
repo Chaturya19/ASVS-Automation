@@ -1,0 +1,33 @@
+# 05-verify-cli-vulnerable.log — 2026-10-04T20:36:04Z
+## Command: WORKLOAD_MODE=vulnerable CYBER64_SIGNING_KEY=<demo-key-redacted> python run.py --cli  (same source, seeded-violation fixture mode)
+
+C:\Users\HARSHITH RAJ\Documents\Qoder\2026-10-03\chat-1\.venv\Lib\site-packages\fastapi\testclient.py:1: StarletteDeprecationWarning: Using `httpx` with `starlette.testclient` is deprecated; install `httpx2` instead.
+  from starlette.testclient import TestClient as TestClient  # noqa
+
+======================================================================
+  EXECUTING SECURITY VERIFICATION ENGINE (O4 5-STATE EVALUATION)
+======================================================================
+
+Run ID: RUN-20261004-203605-2246ec
+Gate Decision: BLOCK
+Rationale: Critical security violation detected (1 critical requirements failed). Immediate deployment block.
+
+REQ ID           | STATUS         | TEST ID              | REASON
+---------------------------------------------------------------------------
+REQ-SEC-001      | PASS           | TEST-STAT-SEC-001    | Zero hardcoded secrets found in target r
+REQ-CONF-001     | FAIL           | TEST-HYB-CONF-001    | Production debug mode is active or insec
+REQ-DEP-001      | PASS           | TEST-STAT-DEP-001    | All pinned dependencies verified against
+REQ-AUTH-001     | FAIL           | TEST-DYN-AUTH-001    | Authentication bypass: credential 'test-
+REQ-AUTH-002     | PASS           | TEST-DYN-AUTH-002    | Forged/tampered signature correctly reje
+REQ-AUTH-003     | PASS           | TEST-DYN-AUTH-003    | Revoked token immediately rejected with 
+REQ-AC-001       | PASS           | TEST-DYN-AC-001      | Non-admin role correctly denied access w
+REQ-AC-002       | FAIL           | TEST-DYN-AC-002      | Path traversal succeeded (HTTP 200)
+REQ-CONF-002     | FAIL           | TEST-DYN-CONF-002    | Missing mandatory defensive headers: Con
+REQ-INP-001      | FAIL           | TEST-DYN-INP-001     | SQL injection payload executed raw (HTTP
+REQ-UNVERIF-001  | UNVERIFIABLE   | TEST-UNVERIF-HSM-001 | External FIPS 140-3 HSM hardware attesta
+REQ-UNVERIF-002  | UNVERIFIABLE   | TEST-UNVERIF-MANUAL-002 | Architectural dual-custody audit require
+
+======================================================================
+  Summary: PASS=5  FAIL=5  UNVERIFIABLE=2  HOLD=0
+======================================================================
+

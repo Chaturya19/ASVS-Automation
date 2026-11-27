@@ -1,0 +1,883 @@
+%PDF-1.4
+%“Œ‹ž ReportLab Generated PDF document (opensource)
+1 0 obj
+<<
+/F1 2 0 R /F2 3 0 R /F3 4 0 R /F4 6 0 R
+>>
+endobj
+2 0 obj
+<<
+/BaseFont /Helvetica /Encoding /WinAnsiEncoding /Name /F1 /Subtype /Type1 /Type /Font
+>>
+endobj
+3 0 obj
+<<
+/BaseFont /Helvetica-Bold /Encoding /WinAnsiEncoding /Name /F2 /Subtype /Type1 /Type /Font
+>>
+endobj
+4 0 obj
+<<
+/BaseFont /Courier /Encoding /WinAnsiEncoding /Name /F3 /Subtype /Type1 /Type /Font
+>>
+endobj
+5 0 obj
+<<
+/Contents 11 0 R /MediaBox [ 0 0 841.8898 595.2756 ] /Parent 10 0 R /Resources <<
+/Font 1 0 R /ProcSet [ /PDF /Text /ImageB /ImageC /ImageI ]
+>> /Rotate 0 /Trans <<
+
+>> 
+  /Type /Page
+>>
+endobj
+6 0 obj
+<<
+/BaseFont /Helvetica-Oblique /Encoding /WinAnsiEncoding /Name /F4 /Subtype /Type1 /Type /Font
+>>
+endobj
+7 0 obj
+<<
+/Contents 12 0 R /MediaBox [ 0 0 841.8898 595.2756 ] /Parent 10 0 R /Resources <<
+/Font 1 0 R /ProcSet [ /PDF /Text /ImageB /ImageC /ImageI ]
+>> /Rotate 0 /Trans <<
+
+>> 
+  /Type /Page
+>>
+endobj
+8 0 obj
+<<
+/PageMode /UseNone /Pages 10 0 R /Type /Catalog
+>>
+endobj
+9 0 obj
+<<
+/Author (CYBER-64 AppSec Verification Platform) /CreationDate (D:20261005020351+05'00') /Creator (\(unspecified\)) /Keywords () /ModDate (D:20261005020351+05'00') /Producer (ReportLab PDF Library - \(opensource\)) 
+  /Subject (\(unspecified\)) /Title (CYBER-64 Verification Report) /Trapped /False
+>>
+endobj
+10 0 obj
+<<
+/Count 2 /Kids [ 5 0 R 7 0 R ] /Type /Pages
+>>
+endobj
+11 0 obj
+<<
+/Length 10985
+>>
+stream
+1 0 0 1 0 0 cm  BT /F1 12 Tf 14.4 TL ET
+q
+1 0 0 1 45.68504 534.2598 cm
+q
+.215686 .188235 .639216 rg
+BT 1 0 0 1 0 4 Tm /F2 17 Tf 21 TL (CYBER-64 Application Security Verification Report) Tj T* ET
+Q
+Q
+q
+1 0 0 1 45.68504 522.2598 cm
+q
+BT 1 0 0 1 0 3 Tm 12 TL /F1 9 Tf .278431 .333333 .411765 rg (OWASP ASVS v5.0.0 \177 Fail-closed 5-state decision contract \177 Ed25519-signed evidence chain) Tj T* ET
+Q
+Q
+q
+1 0 0 1 45.68504 516.2598 cm
+Q
+q
+1 0 0 1 39.68504 484.2598 cm
+q
+.72549 .109804 .109804 rg
+n 0 32 762.5197 -32 re f*
+0 0 0 rg
+BT /F1 10 Tf 12 TL ET
+q
+1 0 0 1 10 8 cm
+q
+1 1 1 rg
+BT 1 0 0 1 0 3 Tm /F2 13 Tf 16 TL (RESULTANT SECURITY STATUS: BLOCK) Tj T* ET
+Q
+Q
+q
+1 J
+1 j
+.72549 .109804 .109804 RG
+.75 w
+n 0 32 m 762.5197 32 l S
+n 0 0 m 762.5197 0 l S
+n 0 0 m 0 32 l S
+n 762.5197 0 m 762.5197 32 l S
+Q
+Q
+Q
+q
+1 0 0 1 45.68504 478.2598 cm
+Q
+q
+1 0 0 1 39.68504 400.2598 cm
+q
+.945098 .960784 .976471 rg
+n 0 78 106.7528 -78 re f*
+.945098 .960784 .976471 rg
+n 381.2598 78 122.0031 -78 re f*
+0 0 0 rg
+BT /F1 10 Tf 12 TL ET
+q
+1 0 0 1 6 62.5 cm
+q
+.117647 .160784 .231373 rg
+BT 1 0 0 1 0 3 Tm /F2 8.5 Tf 11.5 TL (Run ID) Tj T* ET
+Q
+Q
+q
+1 0 0 1 112.7528 62.5 cm
+q
+.117647 .160784 .231373 rg
+BT 1 0 0 1 0 3 Tm /F1 8.5 Tf 11.5 TL (RUN-20261004-203350-4c0636) Tj T* ET
+Q
+Q
+q
+1 0 0 1 387.2598 62.5 cm
+q
+.117647 .160784 .231373 rg
+BT 1 0 0 1 0 3 Tm /F2 8.5 Tf 11.5 TL (Evidence ID) Tj T* ET
+Q
+Q
+q
+1 0 0 1 509.263 62.5 cm
+q
+.117647 .160784 .231373 rg
+BT 1 0 0 1 0 3 Tm /F1 8.5 Tf 11.5 TL (EVID-RUN-RUN-20261004-203350-4c0636) Tj T* ET
+Q
+Q
+q
+1 0 0 1 6 43 cm
+q
+.117647 .160784 .231373 rg
+BT 1 0 0 1 0 3 Tm /F2 8.5 Tf 11.5 TL (Target) Tj T* ET
+Q
+Q
+q
+1 0 0 1 112.7528 43 cm
+q
+.117647 .160784 .231373 rg
+BT 1 0 0 1 0 3 Tm /F1 8.5 Tf 11.5 TL (127.0.0.1:8011) Tj T* ET
+Q
+Q
+q
+1 0 0 1 387.2598 43 cm
+q
+.117647 .160784 .231373 rg
+BT 1 0 0 1 0 3 Tm /F2 8.5 Tf 11.5 TL (Target Version) Tj T* ET
+Q
+Q
+q
+1 0 0 1 509.263 43 cm
+q
+.117647 .160784 .231373 rg
+BT 1 0 0 1 0 3 Tm /F1 8.5 Tf 11.5 TL (v1.0.0) Tj T* ET
+Q
+Q
+q
+1 0 0 1 6 23.5 cm
+q
+.117647 .160784 .231373 rg
+BT 1 0 0 1 0 3 Tm /F2 8.5 Tf 11.5 TL (Tested Application) Tj T* ET
+Q
+Q
+q
+1 0 0 1 112.7528 23.5 cm
+q
+.117647 .160784 .231373 rg
+BT 1 0 0 1 0 3 Tm /F1 8.5 Tf 11.5 TL (http://127.0.0.1:8011) Tj T* ET
+Q
+Q
+q
+1 0 0 1 387.2598 23.5 cm
+q
+.117647 .160784 .231373 rg
+BT 1 0 0 1 0 3 Tm /F2 8.5 Tf 11.5 TL (ASVS Version) Tj T* ET
+Q
+Q
+q
+1 0 0 1 509.263 23.5 cm
+q
+.117647 .160784 .231373 rg
+BT 1 0 0 1 0 3 Tm /F1 8.5 Tf 11.5 TL (5.0.0) Tj T* ET
+Q
+Q
+q
+1 0 0 1 6 4 cm
+q
+.117647 .160784 .231373 rg
+BT 1 0 0 1 0 3 Tm /F2 8.5 Tf 11.5 TL (Generated \(UTC\)) Tj T* ET
+Q
+Q
+q
+1 0 0 1 112.7528 4 cm
+q
+.117647 .160784 .231373 rg
+BT 1 0 0 1 0 3 Tm /F1 8.5 Tf 11.5 TL (2026-10-04T20:33:51.558445+00:00) Tj T* ET
+Q
+Q
+q
+1 0 0 1 387.2598 4 cm
+q
+.117647 .160784 .231373 rg
+BT 1 0 0 1 0 3 Tm /F2 8.5 Tf 11.5 TL (Total Findings) Tj T* ET
+Q
+Q
+q
+1 0 0 1 509.263 4 cm
+q
+.117647 .160784 .231373 rg
+BT 1 0 0 1 0 3 Tm /F1 8.5 Tf 11.5 TL (10) Tj T* ET
+Q
+Q
+q
+1 J
+1 j
+.796078 .835294 .882353 RG
+.4 w
+n 0 78 m 762.5197 78 l S
+n 0 0 m 762.5197 0 l S
+n 0 0 m 0 78 l S
+n 762.5197 0 m 762.5197 78 l S
+n 0 58.5 m 762.5197 58.5 l S
+n 0 39 m 762.5197 39 l S
+n 0 19.5 m 762.5197 19.5 l S
+n 106.7528 0 m 106.7528 78 l S
+n 381.2598 0 m 381.2598 78 l S
+n 503.263 0 m 503.263 78 l S
+Q
+Q
+Q
+q
+1 0 0 1 45.68504 394.2598 cm
+Q
+q
+1 0 0 1 45.68504 381.2598 cm
+q
+.2 .254902 .333333 rg
+BT 1 0 0 1 0 3.5 Tm /F1 9.5 Tf 13 TL (Verifier execution error encountered \(7 errors\). Pipeline halted.) Tj T* ET
+Q
+Q
+q
+1 0 0 1 45.68504 373.2598 cm
+Q
+q
+1 0 0 1 39.68504 348.2598 cm
+q
+.972549 .980392 .988235 rg
+n 0 25 762.5197 -25 re f*
+0 0 0 rg
+BT /F1 10 Tf 12 TL ET
+q
+1 0 0 1 6 6 cm
+q
+BT 1 0 0 1 0 3 Tm 13 TL /F2 10 Tf .015686 .470588 .341176 rg (3) Tj /F1 10 Tf ( ) Tj (PASS) Tj T* ET
+Q
+Q
+q
+1 0 0 1 158.5039 6 cm
+q
+BT 1 0 0 1 0 3 Tm 13 TL /F2 10 Tf .72549 .109804 .109804 rg (0) Tj /F1 10 Tf ( ) Tj (FAIL) Tj T* ET
+Q
+Q
+q
+1 0 0 1 311.0079 6 cm
+q
+BT 1 0 0 1 0 3 Tm 13 TL /F2 10 Tf .705882 .32549 .035294 rg (0) Tj /F1 10 Tf ( ) Tj (UNVERIFIABLE) Tj T* ET
+Q
+Q
+q
+1 0 0 1 463.5118 6 cm
+q
+BT 1 0 0 1 0 3 Tm 13 TL /F2 10 Tf .72549 .109804 .109804 rg (7) Tj /F1 10 Tf ( ) Tj (ERROR) Tj T* ET
+Q
+Q
+q
+1 0 0 1 616.0157 6 cm
+q
+BT 1 0 0 1 0 3 Tm 13 TL /F2 10 Tf .486275 .227451 .929412 rg (0) Tj /F1 10 Tf ( ) Tj (HOLD) Tj T* ET
+Q
+Q
+q
+1 J
+1 j
+.796078 .835294 .882353 RG
+.6 w
+n 0 25 m 762.5197 25 l S
+n 0 0 m 762.5197 0 l S
+n 0 0 m 0 25 l S
+n 762.5197 0 m 762.5197 25 l S
+.886275 .909804 .941176 RG
+.4 w
+n 152.5039 0 m 152.5039 25 l S
+n 305.0079 0 m 305.0079 25 l S
+n 457.5118 0 m 457.5118 25 l S
+n 610.0157 0 m 610.0157 25 l S
+Q
+Q
+Q
+q
+1 0 0 1 45.68504 338.2598 cm
+Q
+q
+1 0 0 1 45.68504 324.2598 cm
+q
+.215686 .188235 .639216 rg
+BT 1 0 0 1 0 3 Tm /F2 11 Tf 14 TL (Per-Requirement Verification Detail) Tj T* ET
+Q
+Q
+q
+1 0 0 1 45.68504 320.2598 cm
+Q
+q
+1 0 0 1 39.68504 73.25984 cm
+q
+.215686 .188235 .639216 rg
+n 0 247 762.5197 -18 re f*
+1 1 1 rg
+n 0 229 762.5197 -39.5 re f*
+.972549 .980392 .988235 rg
+n 0 189.5 762.5197 -50 re f*
+1 1 1 rg
+n 0 139.5 762.5197 -39.5 re f*
+.972549 .980392 .988235 rg
+n 0 100 762.5197 -50 re f*
+1 1 1 rg
+n 0 50 762.5197 -50 re f*
+0 0 0 rg
+BT /F1 10 Tf 12 TL ET
+q
+1 0 0 1 5 233 cm
+q
+1 1 1 rg
+BT 1 0 0 1 0 2 Tm /F2 8 Tf 10 TL (Requirement) Tj T* ET
+Q
+Q
+q
+1 0 0 1 127.0031 233 cm
+q
+1 1 1 rg
+BT 1 0 0 1 0 2 Tm /F2 8 Tf 10 TL (Result) Tj T* ET
+Q
+Q
+q
+1 0 0 1 195.6299 233 cm
+q
+1 1 1 rg
+BT 1 0 0 1 0 2 Tm /F2 8 Tf 10 TL (Severity) Tj T* ET
+Q
+Q
+q
+1 0 0 1 256.6315 233 cm
+q
+BT 1 0 0 1 0 2 Tm 10 TL /F2 8 Tf 1 1 1 rg (Finding & Reason) Tj T* ET
+Q
+Q
+q
+1 0 0 1 676.0173 233 cm
+q
+1 1 1 rg
+BT 1 0 0 1 0 2 Tm /F2 8 Tf 10 TL (Evidence Hash) Tj T* ET
+Q
+Q
+q
+1 0 0 1 5 202 cm
+q
+BT 1 0 0 1 0 14.5 Tm 11.5 TL /F1 8.5 Tf .117647 .160784 .231373 rg (REQ-SEC-001) Tj  T* /F1 6.5 Tf .392157 .454902 .545098 rg (TEST-STAT-SEC-001) Tj T* ET
+Q
+Q
+q
+1 0 0 1 127.0031 213.5 cm
+q
+.015686 .470588 .341176 rg
+BT 1 0 0 1 0 3 Tm /F2 8.5 Tf 11.5 TL (PASS) Tj T* ET
+Q
+Q
+q
+1 0 0 1 195.6299 213.5 cm
+q
+.117647 .160784 .231373 rg
+BT 1 0 0 1 0 3 Tm /F1 8.5 Tf 11.5 TL (MEDIUM) Tj T* ET
+Q
+Q
+q
+1 0 0 1 256.6315 193.5 cm
+q
+BT 1 0 0 1 0 23.5 Tm 10.5 TL /F2 8 Tf .117647 .160784 .231373 rg (REQ-SEC-001) Tj /F1 8 Tf  T* (Zero hardcoded secrets found in target repository) Tj  T* /F1 7 Tf .72549 .109804 .109804 rg (Reported ID is not a canonical v5.0.0 ASVS ID; verify mapping before treating this as ASVS coverage.) Tj T* ET
+Q
+Q
+q
+1 0 0 1 676.0173 207 cm
+q
+.117647 .160784 .231373 rg
+BT 1 0 0 1 0 11.5 Tm /F3 6.5 Tf 9 TL (6782ef1cc5168ca3993c) Tj T* (dd80f96f6fffdbcf5ac8) Tj T* ET
+Q
+Q
+q
+1 0 0 1 5 162.5 cm
+q
+BT 1 0 0 1 0 14.5 Tm 11.5 TL /F1 8.5 Tf .117647 .160784 .231373 rg (REQ-CONF-001) Tj  T* /F1 6.5 Tf .392157 .454902 .545098 rg (TEST-HYB-CONF-001) Tj T* ET
+Q
+Q
+q
+1 0 0 1 127.0031 174 cm
+q
+.015686 .470588 .341176 rg
+BT 1 0 0 1 0 3 Tm /F2 8.5 Tf 11.5 TL (PASS) Tj T* ET
+Q
+Q
+q
+1 0 0 1 195.6299 174 cm
+q
+.117647 .160784 .231373 rg
+BT 1 0 0 1 0 3 Tm /F1 8.5 Tf 11.5 TL (MEDIUM) Tj T* ET
+Q
+Q
+q
+1 0 0 1 256.6315 143.5 cm
+q
+BT 1 0 0 1 0 34 Tm 10.5 TL /F2 8 Tf .117647 .160784 .231373 rg (REQ-CONF-001) Tj /F1 8 Tf  T* (Production debug mode is strictly disabled) Tj  T* /F1 7 Tf .72549 .109804 .109804 rg (Reported ID is not a canonical v5.0.0 ASVS ID; verify mapping before treating this as ASVS coverage. Expected and observed) Tj T* (values differ; a PASS requires a requirement-specific assertion, not just a rejection status.) Tj T* ET
+Q
+Q
+q
+1 0 0 1 676.0173 167.5 cm
+q
+.117647 .160784 .231373 rg
+BT 1 0 0 1 0 11.5 Tm /F3 6.5 Tf 9 TL (be5bd09ec3f27ecc226b) Tj T* (6eb24ffc670e85001b65) Tj T* ET
+Q
+Q
+q
+1 0 0 1 5 112.5 cm
+q
+BT 1 0 0 1 0 14.5 Tm 11.5 TL /F1 8.5 Tf .117647 .160784 .231373 rg (REQ-DEP-001) Tj  T* /F1 6.5 Tf .392157 .454902 .545098 rg (TEST-STAT-DEP-001) Tj T* ET
+Q
+Q
+q
+1 0 0 1 127.0031 124 cm
+q
+.015686 .470588 .341176 rg
+BT 1 0 0 1 0 3 Tm /F2 8.5 Tf 11.5 TL (PASS) Tj T* ET
+Q
+Q
+q
+1 0 0 1 195.6299 124 cm
+q
+.117647 .160784 .231373 rg
+BT 1 0 0 1 0 3 Tm /F1 8.5 Tf 11.5 TL (MEDIUM) Tj T* ET
+Q
+Q
+q
+1 0 0 1 256.6315 104 cm
+q
+BT 1 0 0 1 0 23.5 Tm 10.5 TL /F2 8 Tf .117647 .160784 .231373 rg (REQ-DEP-001) Tj /F1 8 Tf  T* (All pinned dependencies verified against CVE catalog) Tj  T* /F1 7 Tf .72549 .109804 .109804 rg (Reported ID is not a canonical v5.0.0 ASVS ID; verify mapping before treating this as ASVS coverage.) Tj T* ET
+Q
+Q
+q
+1 0 0 1 676.0173 117.5 cm
+q
+.117647 .160784 .231373 rg
+BT 1 0 0 1 0 11.5 Tm /F3 6.5 Tf 9 TL (9eb5742f921ca7f971c1) Tj T* (0f0b11e3642ed1938123) Tj T* ET
+Q
+Q
+q
+1 0 0 1 5 73 cm
+q
+BT 1 0 0 1 0 14.5 Tm 11.5 TL /F1 8.5 Tf .117647 .160784 .231373 rg (REQ-AUTH-001) Tj  T* /F1 6.5 Tf .392157 .454902 .545098 rg (TEST-DYN-AUTH-001) Tj T* ET
+Q
+Q
+q
+1 0 0 1 127.0031 84.5 cm
+q
+.72549 .109804 .109804 rg
+BT 1 0 0 1 0 3 Tm /F2 8.5 Tf 11.5 TL (ERROR) Tj T* ET
+Q
+Q
+q
+1 0 0 1 195.6299 84.5 cm
+q
+.117647 .160784 .231373 rg
+BT 1 0 0 1 0 3 Tm /F1 8.5 Tf 11.5 TL (MEDIUM) Tj T* ET
+Q
+Q
+q
+1 0 0 1 256.6315 54 cm
+q
+BT 1 0 0 1 0 34 Tm 10.5 TL /F2 8 Tf .117647 .160784 .231373 rg (REQ-AUTH-001) Tj /F1 8 Tf  T* (Target could not be reached: SSRF Protection Blocked Target: Host ') Tj (127.0.0.1) Tj (' resolved to prohibited address) Tj T* (') Tj (127.0.0.1) Tj (') Tj (. Reason: Loopback address ') Tj (127.0.0.1) Tj (' is forbidden.) Tj  T* /F1 7 Tf .72549 .109804 .109804 rg (Reported ID is not a canonical v5.0.0 ASVS ID; verify mapping before treating this as ASVS coverage.) Tj T* ET
+Q
+Q
+q
+1 0 0 1 676.0173 78 cm
+q
+.117647 .160784 .231373 rg
+BT 1 0 0 1 0 11.5 Tm /F3 6.5 Tf 9 TL (4efd292354bd4d9ea227) Tj T* (28b3749744df80ebabb9) Tj T* ET
+Q
+Q
+q
+1 0 0 1 5 23 cm
+q
+BT 1 0 0 1 0 14.5 Tm 11.5 TL /F1 8.5 Tf .117647 .160784 .231373 rg (REQ-AUTH-002) Tj  T* /F1 6.5 Tf .392157 .454902 .545098 rg (TEST-DYN-AUTH-002) Tj T* ET
+Q
+Q
+q
+1 0 0 1 127.0031 34.5 cm
+q
+.72549 .109804 .109804 rg
+BT 1 0 0 1 0 3 Tm /F2 8.5 Tf 11.5 TL (ERROR) Tj T* ET
+Q
+Q
+q
+1 0 0 1 195.6299 34.5 cm
+q
+.117647 .160784 .231373 rg
+BT 1 0 0 1 0 3 Tm /F1 8.5 Tf 11.5 TL (MEDIUM) Tj T* ET
+Q
+Q
+q
+1 0 0 1 256.6315 4 cm
+q
+BT 1 0 0 1 0 34 Tm 10.5 TL /F2 8 Tf .117647 .160784 .231373 rg (REQ-AUTH-002) Tj /F1 8 Tf  T* (Target could not be reached: SSRF Protection Blocked Target: Host ') Tj (127.0.0.1) Tj (' resolved to prohibited address) Tj T* (') Tj (127.0.0.1) Tj (') Tj (. Reason: Loopback address ') Tj (127.0.0.1) Tj (' is forbidden.) Tj  T* /F1 7 Tf .72549 .109804 .109804 rg (Reported ID is not a canonical v5.0.0 ASVS ID; verify mapping before treating this as ASVS coverage.) Tj T* ET
+Q
+Q
+q
+1 0 0 1 676.0173 28 cm
+q
+.117647 .160784 .231373 rg
+BT 1 0 0 1 0 11.5 Tm /F3 6.5 Tf 9 TL (cfdd07fae47cdff6341a) Tj T* (479971989149f9106cc2) Tj T* ET
+Q
+Q
+q
+1 J
+1 j
+.796078 .835294 .882353 RG
+.4 w
+n 0 247 m 762.5197 247 l S
+n 0 0 m 0 247 l S
+n 762.5197 0 m 762.5197 247 l S
+n 0 0 m 762.5197 0 l S
+n 0 229 m 762.5197 229 l S
+n 0 189.5 m 762.5197 189.5 l S
+n 0 139.5 m 762.5197 139.5 l S
+n 0 100 m 762.5197 100 l S
+n 0 50 m 762.5197 50 l S
+n 122.0031 0 m 122.0031 247 l S
+n 190.6299 0 m 190.6299 247 l S
+n 251.6315 0 m 251.6315 247 l S
+n 671.0173 0 m 671.0173 247 l S
+Q
+Q
+Q
+ 
+endstream
+endobj
+12 0 obj
+<<
+/Length 7945
+>>
+stream
+1 0 0 1 0 0 cm  BT /F1 12 Tf 14.4 TL ET
+q
+1 0 0 1 39.68504 287.2598 cm
+q
+.215686 .188235 .639216 rg
+n 0 268 762.5197 -18 re f*
+1 1 1 rg
+n 0 250 762.5197 -50 re f*
+.972549 .980392 .988235 rg
+n 0 200 762.5197 -50 re f*
+1 1 1 rg
+n 0 150 762.5197 -50 re f*
+.972549 .980392 .988235 rg
+n 0 100 762.5197 -50 re f*
+1 1 1 rg
+n 0 50 762.5197 -50 re f*
+0 0 0 rg
+BT /F1 10 Tf 12 TL ET
+q
+1 0 0 1 5 254 cm
+q
+1 1 1 rg
+BT 1 0 0 1 0 2 Tm /F2 8 Tf 10 TL (Requirement) Tj T* ET
+Q
+Q
+q
+1 0 0 1 127.0031 254 cm
+q
+1 1 1 rg
+BT 1 0 0 1 0 2 Tm /F2 8 Tf 10 TL (Result) Tj T* ET
+Q
+Q
+q
+1 0 0 1 195.6299 254 cm
+q
+1 1 1 rg
+BT 1 0 0 1 0 2 Tm /F2 8 Tf 10 TL (Severity) Tj T* ET
+Q
+Q
+q
+1 0 0 1 256.6315 254 cm
+q
+BT 1 0 0 1 0 2 Tm 10 TL /F2 8 Tf 1 1 1 rg (Finding & Reason) Tj T* ET
+Q
+Q
+q
+1 0 0 1 676.0173 254 cm
+q
+1 1 1 rg
+BT 1 0 0 1 0 2 Tm /F2 8 Tf 10 TL (Evidence Hash) Tj T* ET
+Q
+Q
+q
+1 0 0 1 5 223 cm
+q
+BT 1 0 0 1 0 14.5 Tm 11.5 TL /F1 8.5 Tf .117647 .160784 .231373 rg (REQ-AUTH-003) Tj  T* /F1 6.5 Tf .392157 .454902 .545098 rg (TEST-DYN-AUTH-003) Tj T* ET
+Q
+Q
+q
+1 0 0 1 127.0031 234.5 cm
+q
+.72549 .109804 .109804 rg
+BT 1 0 0 1 0 3 Tm /F2 8.5 Tf 11.5 TL (ERROR) Tj T* ET
+Q
+Q
+q
+1 0 0 1 195.6299 234.5 cm
+q
+.117647 .160784 .231373 rg
+BT 1 0 0 1 0 3 Tm /F1 8.5 Tf 11.5 TL (MEDIUM) Tj T* ET
+Q
+Q
+q
+1 0 0 1 256.6315 204 cm
+q
+BT 1 0 0 1 0 34 Tm 10.5 TL /F2 8 Tf .117647 .160784 .231373 rg (REQ-AUTH-003) Tj /F1 8 Tf  T* (Target could not be reached: SSRF Protection Blocked Target: Host ') Tj (127.0.0.1) Tj (' resolved to prohibited address) Tj T* (') Tj (127.0.0.1) Tj (') Tj (. Reason: Loopback address ') Tj (127.0.0.1) Tj (' is forbidden.) Tj  T* /F1 7 Tf .72549 .109804 .109804 rg (Reported ID is not a canonical v5.0.0 ASVS ID; verify mapping before treating this as ASVS coverage.) Tj T* ET
+Q
+Q
+q
+1 0 0 1 676.0173 228 cm
+q
+.117647 .160784 .231373 rg
+BT 1 0 0 1 0 11.5 Tm /F3 6.5 Tf 9 TL (15391dd0e81143ab75c7) Tj T* (a7b10461c99c62b116bc) Tj T* ET
+Q
+Q
+q
+1 0 0 1 5 173 cm
+q
+BT 1 0 0 1 0 14.5 Tm 11.5 TL /F1 8.5 Tf .117647 .160784 .231373 rg (REQ-AC-001) Tj  T* /F1 6.5 Tf .392157 .454902 .545098 rg (TEST-DYN-AC-001) Tj T* ET
+Q
+Q
+q
+1 0 0 1 127.0031 184.5 cm
+q
+.72549 .109804 .109804 rg
+BT 1 0 0 1 0 3 Tm /F2 8.5 Tf 11.5 TL (ERROR) Tj T* ET
+Q
+Q
+q
+1 0 0 1 195.6299 184.5 cm
+q
+.117647 .160784 .231373 rg
+BT 1 0 0 1 0 3 Tm /F1 8.5 Tf 11.5 TL (MEDIUM) Tj T* ET
+Q
+Q
+q
+1 0 0 1 256.6315 154 cm
+q
+BT 1 0 0 1 0 34 Tm 10.5 TL /F2 8 Tf .117647 .160784 .231373 rg (REQ-AC-001) Tj /F1 8 Tf  T* (Target could not be reached: SSRF Protection Blocked Target: Host ') Tj (127.0.0.1) Tj (' resolved to prohibited address) Tj T* (') Tj (127.0.0.1) Tj (') Tj (. Reason: Loopback address ') Tj (127.0.0.1) Tj (' is forbidden.) Tj  T* /F1 7 Tf .72549 .109804 .109804 rg (Reported ID is not a canonical v5.0.0 ASVS ID; verify mapping before treating this as ASVS coverage.) Tj T* ET
+Q
+Q
+q
+1 0 0 1 676.0173 178 cm
+q
+.117647 .160784 .231373 rg
+BT 1 0 0 1 0 11.5 Tm /F3 6.5 Tf 9 TL (7dd815ac384ff36d6462) Tj T* (ac54de91a6abfd9ae29e) Tj T* ET
+Q
+Q
+q
+1 0 0 1 5 123 cm
+q
+BT 1 0 0 1 0 14.5 Tm 11.5 TL /F1 8.5 Tf .117647 .160784 .231373 rg (REQ-AC-002) Tj  T* /F1 6.5 Tf .392157 .454902 .545098 rg (TEST-DYN-AC-002) Tj T* ET
+Q
+Q
+q
+1 0 0 1 127.0031 134.5 cm
+q
+.72549 .109804 .109804 rg
+BT 1 0 0 1 0 3 Tm /F2 8.5 Tf 11.5 TL (ERROR) Tj T* ET
+Q
+Q
+q
+1 0 0 1 195.6299 134.5 cm
+q
+.117647 .160784 .231373 rg
+BT 1 0 0 1 0 3 Tm /F1 8.5 Tf 11.5 TL (MEDIUM) Tj T* ET
+Q
+Q
+q
+1 0 0 1 256.6315 104 cm
+q
+BT 1 0 0 1 0 34 Tm 10.5 TL /F2 8 Tf .117647 .160784 .231373 rg (REQ-AC-002) Tj /F1 8 Tf  T* (Target could not be reached: SSRF Protection Blocked Target: Host ') Tj (127.0.0.1) Tj (' resolved to prohibited address) Tj T* (') Tj (127.0.0.1) Tj (') Tj (. Reason: Loopback address ') Tj (127.0.0.1) Tj (' is forbidden.) Tj  T* /F1 7 Tf .72549 .109804 .109804 rg (Reported ID is not a canonical v5.0.0 ASVS ID; verify mapping before treating this as ASVS coverage.) Tj T* ET
+Q
+Q
+q
+1 0 0 1 676.0173 128 cm
+q
+.117647 .160784 .231373 rg
+BT 1 0 0 1 0 11.5 Tm /F3 6.5 Tf 9 TL (b8dc1dafa364a437a5ec) Tj T* (dcc414a65f8419632759) Tj T* ET
+Q
+Q
+q
+1 0 0 1 5 73 cm
+q
+BT 1 0 0 1 0 14.5 Tm 11.5 TL /F1 8.5 Tf .117647 .160784 .231373 rg (REQ-CONF-002) Tj  T* /F1 6.5 Tf .392157 .454902 .545098 rg (TEST-DYN-CONF-002) Tj T* ET
+Q
+Q
+q
+1 0 0 1 127.0031 84.5 cm
+q
+.72549 .109804 .109804 rg
+BT 1 0 0 1 0 3 Tm /F2 8.5 Tf 11.5 TL (ERROR) Tj T* ET
+Q
+Q
+q
+1 0 0 1 195.6299 84.5 cm
+q
+.117647 .160784 .231373 rg
+BT 1 0 0 1 0 3 Tm /F1 8.5 Tf 11.5 TL (MEDIUM) Tj T* ET
+Q
+Q
+q
+1 0 0 1 256.6315 54 cm
+q
+BT 1 0 0 1 0 34 Tm 10.5 TL /F2 8 Tf .117647 .160784 .231373 rg (REQ-CONF-002) Tj /F1 8 Tf  T* (Target could not be reached: SSRF Protection Blocked Target: Host ') Tj (127.0.0.1) Tj (' resolved to prohibited address) Tj T* (') Tj (127.0.0.1) Tj (') Tj (. Reason: Loopback address ') Tj (127.0.0.1) Tj (' is forbidden.) Tj  T* /F1 7 Tf .72549 .109804 .109804 rg (Reported ID is not a canonical v5.0.0 ASVS ID; verify mapping before treating this as ASVS coverage.) Tj T* ET
+Q
+Q
+q
+1 0 0 1 676.0173 78 cm
+q
+.117647 .160784 .231373 rg
+BT 1 0 0 1 0 11.5 Tm /F3 6.5 Tf 9 TL (d3f67450cca5de278e0b) Tj T* (1c7c3f1e49d503281fc3) Tj T* ET
+Q
+Q
+q
+1 0 0 1 5 23 cm
+q
+BT 1 0 0 1 0 14.5 Tm 11.5 TL /F1 8.5 Tf .117647 .160784 .231373 rg (REQ-INP-001) Tj  T* /F1 6.5 Tf .392157 .454902 .545098 rg (TEST-DYN-INP-001) Tj T* ET
+Q
+Q
+q
+1 0 0 1 127.0031 34.5 cm
+q
+.72549 .109804 .109804 rg
+BT 1 0 0 1 0 3 Tm /F2 8.5 Tf 11.5 TL (ERROR) Tj T* ET
+Q
+Q
+q
+1 0 0 1 195.6299 34.5 cm
+q
+.117647 .160784 .231373 rg
+BT 1 0 0 1 0 3 Tm /F1 8.5 Tf 11.5 TL (MEDIUM) Tj T* ET
+Q
+Q
+q
+1 0 0 1 256.6315 4 cm
+q
+BT 1 0 0 1 0 34 Tm 10.5 TL /F2 8 Tf .117647 .160784 .231373 rg (REQ-INP-001) Tj /F1 8 Tf  T* (Target could not be reached: SSRF Protection Blocked Target: Host ') Tj (127.0.0.1) Tj (' resolved to prohibited address) Tj T* (') Tj (127.0.0.1) Tj (') Tj (. Reason: Loopback address ') Tj (127.0.0.1) Tj (' is forbidden.) Tj  T* /F1 7 Tf .72549 .109804 .109804 rg (Reported ID is not a canonical v5.0.0 ASVS ID; verify mapping before treating this as ASVS coverage.) Tj T* ET
+Q
+Q
+q
+1 0 0 1 676.0173 28 cm
+q
+.117647 .160784 .231373 rg
+BT 1 0 0 1 0 11.5 Tm /F3 6.5 Tf 9 TL (c77cec1e9c904904b409) Tj T* (59db717941108dc53ac2) Tj T* ET
+Q
+Q
+q
+1 J
+1 j
+.796078 .835294 .882353 RG
+.4 w
+n 0 268 m 762.5197 268 l S
+n 0 250 m 0 268 l S
+n 0 0 m 0 250 l S
+n 762.5197 250 m 762.5197 268 l S
+n 762.5197 0 m 762.5197 250 l S
+n 0 0 m 762.5197 0 l S
+n 0 250 m 762.5197 250 l S
+n 122.0031 250 m 122.0031 268 l S
+n 190.6299 250 m 190.6299 268 l S
+n 251.6315 250 m 251.6315 268 l S
+n 671.0173 250 m 671.0173 268 l S
+n 0 200 m 762.5197 200 l S
+n 0 150 m 762.5197 150 l S
+n 0 100 m 762.5197 100 l S
+n 0 50 m 762.5197 50 l S
+n 122.0031 0 m 122.0031 250 l S
+n 190.6299 0 m 190.6299 250 l S
+n 251.6315 0 m 251.6315 250 l S
+n 671.0173 0 m 671.0173 250 l S
+Q
+Q
+Q
+q
+1 0 0 1 45.68504 277.2598 cm
+Q
+q
+1 0 0 1 45.68504 263.2598 cm
+q
+.215686 .188235 .639216 rg
+BT 1 0 0 1 0 3 Tm /F2 11 Tf 14 TL (Evidence Integrity Statement) Tj T* ET
+Q
+Q
+q
+1 0 0 1 45.68504 259.2598 cm
+Q
+q
+1 0 0 1 45.68504 223.2598 cm
+q
+BT 1 0 0 1 0 27.5 Tm 12 TL /F1 8.5 Tf .2 .254902 .333333 rg (SHA-256 report digest: ) Tj /F3 7.5 Tf (f616071e8adc0fce951ba9b1542c3f59b65dcea8846c5e2f2ca80513d2adc5ea) Tj /F1 8.5 Tf  T* (Signature present: False  ) Tj (\177) Tj (  Signature verified: False  ) Tj (\177) Tj (  Trust anchor verified: False) Tj  T* /F4 8.5 Tf (A SHA-256 digest detects changes only when compared with a trusted digest. It does not authenticate the producer or prevent rollback by itself.) Tj T* ET
+Q
+Q
+q
+1 0 0 1 45.68504 215.2598 cm
+Q
+q
+1 0 0 1 45.68504 193.2598 cm
+q
+.392157 .454902 .545098 rg
+BT 1 0 0 1 0 14 Tm /F1 8 Tf 11 TL (This report is a software verification output, not an OWASP certification or a substitute for manual review. Only requirements explicitly mapped to verified canonical IDs should be counted as ASVS coverage.) Tj T* (Unverifiable checks never default to PASS; unresolved checks hold the release.) Tj T* ET
+Q
+Q
+ 
+endstream
+endobj
+xref
+0 13
+0000000000 65535 f 
+0000000061 00000 n 
+0000000122 00000 n 
+0000000229 00000 n 
+0000000341 00000 n 
+0000000446 00000 n 
+0000000651 00000 n 
+0000000766 00000 n 
+0000000971 00000 n 
+0000001040 00000 n 
+0000001359 00000 n 
+0000001425 00000 n 
+0000012463 00000 n 
+trailer
+<<
+/ID 
+[<e9ea0d42f4a59c54df69614e48f3fccc><e9ea0d42f4a59c54df69614e48f3fccc>]
+% ReportLab generated PDF document -- digest (opensource)
+
+/Info 9 0 R
+/Root 8 0 R
+/Size 13
+>>
+startxref
+20460
+%%EOF

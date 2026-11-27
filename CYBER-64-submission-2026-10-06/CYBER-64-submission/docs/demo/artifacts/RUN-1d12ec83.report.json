@@ -1,0 +1,202 @@
+{
+  "report_schema_version": "1.0.0",
+  "product": "CYBER-64",
+  "generated_at": "2026-10-04T20:38:49.142483+00:00",
+  "run_id": "RUN-1d12ec83",
+  "evidence_id": "EVID-RUN-1d12ec83-0001",
+  "target": {
+    "id": "CYBER-64-CORE",
+    "version": "drifted-v1.0.1",
+    "url": null,
+    "final_url": null,
+    "scope": null
+  },
+  "asvs_version": "5.0.0",
+  "gate_decision": "BLOCK",
+  "rationale": "Security violations detected (2 requirements failed). Release blocked.",
+  "counts": {
+    "PASS": 2,
+    "FAIL": 2,
+    "UNVERIFIABLE": 0,
+    "ERROR": 0,
+    "HOLD": 0,
+    "NOT_APPLICABLE": 0
+  },
+  "total_findings": 4,
+  "findings": [
+    {
+      "finding_id": "VERIF-SCA-RUN-1d12ec83-v5.0.0-15.2.1",
+      "asvs_id": "v5.0.0-15.2.1",
+      "reported_requirement_id": "v5.0.0-15.2.1",
+      "internal_control_id": null,
+      "test_id": "TEST-SCA-OSV-01",
+      "title": "v5.0.0-15.2.1",
+      "status": "PASS",
+      "severity": "INFO",
+      "reason": "Queried OSV database for 10 package(s). Zero known vulnerabilities found.",
+      "expected": {
+        "zero_known_vulnerabilities": true
+      },
+      "observed": {
+        "packages_scanned": [
+          "fastapi==0.141.1",
+          "uvicorn==0.54.0",
+          "pydantic==2.13.5",
+          "pyyaml==6.0.3",
+          "requests==2.34.2",
+          "httpx==0.28.1",
+          "pytest==9.1.1",
+          "jinja2==3.1.6",
+          "cryptography==50.0.1",
+          "reportlab==5.0.1"
+        ],
+        "vulnerabilities_found": 0,
+        "stale_cache_count": 0
+      },
+      "evidence": {
+        "scanned_count": 10,
+        "ecosystem": "PyPI"
+      },
+      "timestamp": "2026-10-04T20:38:45.693643+00:00",
+      "adapter_name": "osv_sca_adapter",
+      "adapter_version": "1.0.0",
+      "adapter_state": "PRODUCTION_VALIDATED",
+      "applicability": "APPLICABLE",
+      "evidence_hash": null,
+      "signature_present": false,
+      "signature_verified": null,
+      "consistency_warning": "Expected and observed values differ; a PASS requires a requirement-specific assertion, not just a rejection status."
+    },
+    {
+      "finding_id": "VERIF-SAST-RUN-1d12ec83-v5.0.0-2.1.1",
+      "asvs_id": "v5.0.0-2.1.1",
+      "reported_requirement_id": "v5.0.0-2.1.1",
+      "internal_control_id": null,
+      "test_id": "TEST-SAST-AST-01",
+      "title": "v5.0.0-2.1.1",
+      "status": "FAIL",
+      "severity": "HIGH",
+      "reason": "SAST detected 1 dangerous code pattern(s) violating v5.0.0-2.1.1.",
+      "expected": {
+        "no_dangerous_sinks": true
+      },
+      "observed": {
+        "findings": [
+          {
+            "sink_type": "RUNTIME_DEBUG_ENABLED",
+            "sink_name": "APP_DEBUG=true",
+            "filename": "runtime_environment",
+            "line": 1,
+            "snippet": "APP_DEBUG=true",
+            "severity": "HIGH",
+            "asvs_id": "v5.0.0-13.1.1",
+            "description": "Production debug flag APP_DEBUG=true is active in environment, exposing verbose error traces."
+          }
+        ],
+        "scanned_files": 94
+      },
+      "evidence": {
+        "locations": [
+          {
+            "file": "runtime_environment",
+            "line": 1,
+            "sink": "APP_DEBUG=true"
+          }
+        ]
+      },
+      "timestamp": "2026-10-04T20:38:46.886864+00:00",
+      "adapter_name": "ast_sast_adapter",
+      "adapter_version": "1.0.0",
+      "adapter_state": "PRODUCTION_VALIDATED",
+      "applicability": "APPLICABLE",
+      "evidence_hash": null,
+      "signature_present": false,
+      "signature_verified": null
+    },
+    {
+      "finding_id": "VERIF-SEC-RUN-1d12ec83-v5.0.0-15.3.1",
+      "asvs_id": "v5.0.0-15.3.1",
+      "reported_requirement_id": "v5.0.0-15.3.1",
+      "internal_control_id": null,
+      "test_id": "TEST-SEC-LEAK-01",
+      "title": "v5.0.0-15.3.1",
+      "status": "PASS",
+      "severity": "INFO",
+      "reason": "Secret scanner inspected 166 configuration and source files. Zero exposed credentials found.",
+      "expected": {
+        "zero_hardcoded_secrets": true
+      },
+      "observed": {
+        "scanned_files": 166,
+        "secrets_found": 0
+      },
+      "evidence": {
+        "total_scanned_files": 166
+      },
+      "timestamp": "2026-10-04T20:38:47.907606+00:00",
+      "adapter_name": "secret_scanner_adapter",
+      "adapter_version": "1.0.0",
+      "adapter_state": "PRODUCTION_VALIDATED",
+      "applicability": "APPLICABLE",
+      "evidence_hash": null,
+      "signature_present": false,
+      "signature_verified": null,
+      "consistency_warning": "Expected and observed values differ; a PASS requires a requirement-specific assertion, not just a rejection status."
+    },
+    {
+      "finding_id": "VERIF-SAST-RUN-1d12ec83-v5.0.0-13.1.1",
+      "asvs_id": "v5.0.0-13.1.1",
+      "reported_requirement_id": "v5.0.0-13.1.1",
+      "internal_control_id": null,
+      "test_id": "TEST-SAST-AST-01",
+      "title": "v5.0.0-13.1.1",
+      "status": "FAIL",
+      "severity": "HIGH",
+      "reason": "SAST detected 1 dangerous code pattern(s) violating v5.0.0-13.1.1.",
+      "expected": {
+        "no_dangerous_sinks": true
+      },
+      "observed": {
+        "findings": [
+          {
+            "sink_type": "RUNTIME_DEBUG_ENABLED",
+            "sink_name": "APP_DEBUG=true",
+            "filename": "runtime_environment",
+            "line": 1,
+            "snippet": "APP_DEBUG=true",
+            "severity": "HIGH",
+            "asvs_id": "v5.0.0-13.1.1",
+            "description": "Production debug flag APP_DEBUG=true is active in environment, exposing verbose error traces."
+          }
+        ],
+        "scanned_files": 94
+      },
+      "evidence": {
+        "locations": [
+          {
+            "file": "runtime_environment",
+            "line": 1,
+            "sink": "APP_DEBUG=true"
+          }
+        ]
+      },
+      "timestamp": "2026-10-04T20:38:48.822694+00:00",
+      "adapter_name": "ast_sast_adapter",
+      "adapter_version": "1.0.0",
+      "adapter_state": "PRODUCTION_VALIDATED",
+      "applicability": "APPLICABLE",
+      "evidence_hash": null,
+      "signature_present": false,
+      "signature_verified": null
+    }
+  ],
+  "integrity": {
+    "report_digest_algorithm": "SHA-256",
+    "report_digest_scope": "normalized report payload before integrity.sha256 is added",
+    "signature_present": false,
+    "signature_verified": false,
+    "trust_anchor_verified": true,
+    "note": "A SHA-256 digest detects changes only when compared with a trusted digest. It does not authenticate the producer or prevent rollback by itself.",
+    "sha256": "57210bd5a1acd4dbd944e3b6850830684b04c2e090e4698e605c0537f175ff2c"
+  }
+}

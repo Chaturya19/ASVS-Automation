@@ -1,0 +1,16 @@
+=== CYBER-64 LIVE DEMO - STEP 7: Unreachable target -> explicit ERROR (no default pass) ===
+POST /api/verify  target_url=http://cyber64-does-not-exist.invalid:8080/
+(.invalid TLD is RFC 2606 reserved; DNS cannot resolve it -> target unreachable)
+Started: 2026-10-05T02:08:27+05:30
+
+HTTP 200 in 0.616768s
+
+gate_decision     : BLOCK
+decision_rationale: Verifier execution error encountered (7 errors). Pipeline halted.
+finding statuses  : {'PASS': 3, 'ERROR': 7}
+sample reasons:
+  REQ-SEC-001: PASS | Zero hardcoded secrets found in target repository
+  REQ-CONF-001: PASS | Production debug mode is strictly disabled
+  REQ-DEP-001: PASS | All pinned dependencies verified against CVE catalog
+
+Finished: 2026-10-05T02:08:29+05:30

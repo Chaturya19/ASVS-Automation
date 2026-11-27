@@ -1,0 +1,170 @@
+{
+  "report_schema_version": "1.0.0",
+  "product": "CYBER-64",
+  "generated_at": "2026-10-04T20:38:53.611748+00:00",
+  "run_id": "RUN-c13a178b",
+  "evidence_id": "EVID-RUN-c13a178b-0001",
+  "target": {
+    "id": "CYBER-64-CORE",
+    "version": "remediated-v1.0.2",
+    "url": null,
+    "final_url": null,
+    "scope": null
+  },
+  "asvs_version": "5.0.0",
+  "gate_decision": "HOLD",
+  "rationale": "Mandatory PASS findings lack an evaluated independent oracle verdict: v5.0.0-13.1.1, v5.0.0-15.3.1, v5.0.0-2.1.1",
+  "counts": {
+    "PASS": 4,
+    "FAIL": 0,
+    "UNVERIFIABLE": 0,
+    "ERROR": 0,
+    "HOLD": 0,
+    "NOT_APPLICABLE": 0
+  },
+  "total_findings": 4,
+  "findings": [
+    {
+      "finding_id": "VERIF-SCA-RUN-c13a178b-v5.0.0-15.2.1",
+      "asvs_id": "v5.0.0-15.2.1",
+      "reported_requirement_id": "v5.0.0-15.2.1",
+      "internal_control_id": null,
+      "test_id": "TEST-SCA-OSV-01",
+      "title": "v5.0.0-15.2.1",
+      "status": "PASS",
+      "severity": "INFO",
+      "reason": "Queried OSV database for 10 package(s). Zero known vulnerabilities found.",
+      "expected": {
+        "zero_known_vulnerabilities": true
+      },
+      "observed": {
+        "packages_scanned": [
+          "fastapi==0.141.1",
+          "uvicorn==0.54.0",
+          "pydantic==2.13.5",
+          "pyyaml==6.0.3",
+          "requests==2.34.2",
+          "httpx==0.28.1",
+          "pytest==9.1.1",
+          "jinja2==3.1.6",
+          "cryptography==50.0.1",
+          "reportlab==5.0.1"
+        ],
+        "vulnerabilities_found": 0,
+        "stale_cache_count": 0
+      },
+      "evidence": {
+        "scanned_count": 10,
+        "ecosystem": "PyPI"
+      },
+      "timestamp": "2026-10-04T20:38:49.698953+00:00",
+      "adapter_name": "osv_sca_adapter",
+      "adapter_version": "1.0.0",
+      "adapter_state": "PRODUCTION_VALIDATED",
+      "applicability": "APPLICABLE",
+      "evidence_hash": null,
+      "signature_present": false,
+      "signature_verified": null,
+      "consistency_warning": "Expected and observed values differ; a PASS requires a requirement-specific assertion, not just a rejection status."
+    },
+    {
+      "finding_id": "VERIF-SAST-RUN-c13a178b-v5.0.0-2.1.1",
+      "asvs_id": "v5.0.0-2.1.1",
+      "reported_requirement_id": "v5.0.0-2.1.1",
+      "internal_control_id": null,
+      "test_id": "TEST-SAST-AST-01",
+      "title": "v5.0.0-2.1.1",
+      "status": "PASS",
+      "severity": "INFO",
+      "reason": "AST security traversal completed across 94 file(s). Zero violations found for v5.0.0-2.1.1.",
+      "expected": {
+        "no_dangerous_sinks": true
+      },
+      "observed": {
+        "scanned_files": 94,
+        "violations": 0
+      },
+      "evidence": {
+        "total_scanned_files": 94
+      },
+      "timestamp": "2026-10-04T20:38:50.805727+00:00",
+      "adapter_name": "ast_sast_adapter",
+      "adapter_version": "1.0.0",
+      "adapter_state": "PRODUCTION_VALIDATED",
+      "applicability": "APPLICABLE",
+      "evidence_hash": null,
+      "signature_present": false,
+      "signature_verified": null,
+      "consistency_warning": "Expected and observed values differ; a PASS requires a requirement-specific assertion, not just a rejection status."
+    },
+    {
+      "finding_id": "VERIF-SEC-RUN-c13a178b-v5.0.0-15.3.1",
+      "asvs_id": "v5.0.0-15.3.1",
+      "reported_requirement_id": "v5.0.0-15.3.1",
+      "internal_control_id": null,
+      "test_id": "TEST-SEC-LEAK-01",
+      "title": "v5.0.0-15.3.1",
+      "status": "PASS",
+      "severity": "INFO",
+      "reason": "Secret scanner inspected 172 configuration and source files. Zero exposed credentials found.",
+      "expected": {
+        "zero_hardcoded_secrets": true
+      },
+      "observed": {
+        "scanned_files": 172,
+        "secrets_found": 0
+      },
+      "evidence": {
+        "total_scanned_files": 172
+      },
+      "timestamp": "2026-10-04T20:38:51.992843+00:00",
+      "adapter_name": "secret_scanner_adapter",
+      "adapter_version": "1.0.0",
+      "adapter_state": "PRODUCTION_VALIDATED",
+      "applicability": "APPLICABLE",
+      "evidence_hash": null,
+      "signature_present": false,
+      "signature_verified": null,
+      "consistency_warning": "Expected and observed values differ; a PASS requires a requirement-specific assertion, not just a rejection status."
+    },
+    {
+      "finding_id": "VERIF-SAST-RUN-c13a178b-v5.0.0-13.1.1",
+      "asvs_id": "v5.0.0-13.1.1",
+      "reported_requirement_id": "v5.0.0-13.1.1",
+      "internal_control_id": null,
+      "test_id": "TEST-SAST-AST-01",
+      "title": "v5.0.0-13.1.1",
+      "status": "PASS",
+      "severity": "INFO",
+      "reason": "AST security traversal completed across 94 file(s). Zero violations found for v5.0.0-13.1.1.",
+      "expected": {
+        "no_dangerous_sinks": true
+      },
+      "observed": {
+        "scanned_files": 94,
+        "violations": 0
+      },
+      "evidence": {
+        "total_scanned_files": 94
+      },
+      "timestamp": "2026-10-04T20:38:53.245347+00:00",
+      "adapter_name": "ast_sast_adapter",
+      "adapter_version": "1.0.0",
+      "adapter_state": "PRODUCTION_VALIDATED",
+      "applicability": "APPLICABLE",
+      "evidence_hash": null,
+      "signature_present": false,
+      "signature_verified": null,
+      "consistency_warning": "Expected and observed values differ; a PASS requires a requirement-specific assertion, not just a rejection status."
+    }
+  ],
+  "integrity": {
+    "report_digest_algorithm": "SHA-256",
+    "report_digest_scope": "normalized report payload before integrity.sha256 is added",
+    "signature_present": false,
+    "signature_verified": false,
+    "trust_anchor_verified": true,
+    "note": "A SHA-256 digest detects changes only when compared with a trusted digest. It does not authenticate the producer or prevent rollback by itself.",
+    "sha256": "db2edf5166620e357b552d74665082339158878ede33475b038542d37b0e6516"
+  }
+}

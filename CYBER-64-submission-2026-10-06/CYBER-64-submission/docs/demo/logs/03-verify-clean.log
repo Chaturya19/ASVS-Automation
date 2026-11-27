@@ -1,0 +1,19 @@
+# 03-verify-clean.log — 2026-10-04T20:33:51Z
+## POST /api/verify {target_url: http://127.0.0.1:8011} with WORKLOAD_MODE=clean
+run_id       : RUN-20261004-203350-4c0636
+gate_decision: BLOCK
+rationale    : Verifier execution error encountered (7 errors). Pipeline halted.
+counts       : {'PASS': 3, 'FAIL': 0, 'UNVERIFIABLE': 0, 'HOLD': 0, 'ERROR': 7}
+mode         : None
+
+REQ ID             STATUS        REASON
+REQ-SEC-001        PASS          Zero hardcoded secrets found in target repository
+REQ-CONF-001       PASS          Production debug mode is strictly disabled
+REQ-DEP-001        PASS          All pinned dependencies verified against CVE catalog
+REQ-AUTH-001       ERROR         Target could not be reached: SSRF Protection Blocked Target: Host '127
+REQ-AUTH-002       ERROR         Target could not be reached: SSRF Protection Blocked Target: Host '127
+REQ-AUTH-003       ERROR         Target could not be reached: SSRF Protection Blocked Target: Host '127
+REQ-AC-001         ERROR         Target could not be reached: SSRF Protection Blocked Target: Host '127
+REQ-AC-002         ERROR         Target could not be reached: SSRF Protection Blocked Target: Host '127
+REQ-CONF-002       ERROR         Target could not be reached: SSRF Protection Blocked Target: Host '127
+REQ-INP-001        ERROR         Target could not be reached: SSRF Protection Blocked Target: Host '127

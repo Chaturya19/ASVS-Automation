@@ -1,0 +1,22 @@
+apiVersion: v1
+kind: ConfigMap
+metadata:
+  name: asvs-verifier-config
+  namespace: security-verification
+data:
+  # Platform runtime configuration (CYBER64_* variables are read by core.config).
+  # Setting CYBER64_ENV=production enforces CSRF, secure cookies, login
+  # throttling and disables interactive API docs.
+  CYBER64_ENV: "production"
+  CYBER64_HOST: "0.0.0.0"
+  CYBER64_PORT: "8000"
+  CYBER64_TARGET_URL: "http://target-service:8000"
+  CYBER64_DATABASE_PATH: "/app/data/cyber64.db"
+  CYBER64_EVIDENCE_DIR: "/app/evidence"
+  CYBER64_CHECKPOINTS_DIR: "/app/recovery/checkpoints"
+  CYBER64_REPORTS_DIR: "/app/reports"
+  CYBER64_LOG_FORMAT: "json"
+  CYBER64_COOKIE_SECURE: "true"
+  # Target microservice workload configuration
+  WORKLOAD_MODE: "clean"
+  APP_DEBUG: "false"

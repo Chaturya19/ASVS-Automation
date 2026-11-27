@@ -1,0 +1,335 @@
+{
+  "report_schema_version": "1.0.0",
+  "product": "CYBER-64",
+  "generated_at": "2026-10-04T20:38:28.540850+00:00",
+  "run_id": "RUN-20261004-203828-89a4ea",
+  "evidence_id": "EVID-RUN-RUN-20261004-203828-89a4ea",
+  "target": {
+    "id": "cyber64-does-not-exist.invalid:8080",
+    "version": "v1.0.0",
+    "url": "http://cyber64-does-not-exist.invalid:8080/",
+    "final_url": null,
+    "scope": null
+  },
+  "asvs_version": "5.0.0",
+  "gate_decision": "BLOCK",
+  "rationale": "Verifier execution error encountered (7 errors). Pipeline halted.",
+  "counts": {
+    "PASS": 3,
+    "ERROR": 7,
+    "FAIL": 0,
+    "UNVERIFIABLE": 0,
+    "HOLD": 0,
+    "NOT_APPLICABLE": 0
+  },
+  "total_findings": 10,
+  "findings": [
+    {
+      "finding_id": "FIND-STATIC-SEC-RUN-20261004-203828-89a4ea",
+      "asvs_id": null,
+      "reported_requirement_id": "REQ-SEC-001",
+      "internal_control_id": null,
+      "test_id": "TEST-STAT-SEC-001",
+      "title": "REQ-SEC-001",
+      "status": "PASS",
+      "severity": "MEDIUM",
+      "reason": "Zero hardcoded secrets found in target repository",
+      "expected": {
+        "secret_count": 0
+      },
+      "observed": {
+        "secret_count": 0
+      },
+      "evidence": {
+        "findings": []
+      },
+      "timestamp": "2026-10-04T20:38:28.241175+00:00",
+      "adapter_name": null,
+      "adapter_version": null,
+      "adapter_state": null,
+      "applicability": "APPLICABLE",
+      "evidence_hash": "3d32d7fa862f9ad933a2a97e657ccd7a43b388b3e17fef9dd924141361826ee5",
+      "signature_present": false,
+      "signature_verified": null,
+      "mapping_warning": "Reported ID is not a canonical v5.0.0 ASVS ID; verify mapping before treating this as ASVS coverage."
+    },
+    {
+      "finding_id": "FIND-STATIC-CONF-RUN-20261004-203828-89a4ea",
+      "asvs_id": null,
+      "reported_requirement_id": "REQ-CONF-001",
+      "internal_control_id": null,
+      "test_id": "TEST-HYB-CONF-001",
+      "title": "REQ-CONF-001",
+      "status": "PASS",
+      "severity": "MEDIUM",
+      "reason": "Production debug mode is strictly disabled",
+      "expected": {
+        "debug_mode": false
+      },
+      "observed": {
+        "debug_mode": false,
+        "sources": [
+          {
+            "source": "environment_variable",
+            "APP_DEBUG": false,
+            "WORKLOAD_MODE": "clean"
+          }
+        ]
+      },
+      "evidence": {
+        "debug_flag": false,
+        "sources": [
+          {
+            "source": "environment_variable",
+            "APP_DEBUG": false,
+            "WORKLOAD_MODE": "clean"
+          }
+        ]
+      },
+      "timestamp": "2026-10-04T20:38:28.243138+00:00",
+      "adapter_name": null,
+      "adapter_version": null,
+      "adapter_state": null,
+      "applicability": "APPLICABLE",
+      "evidence_hash": "d772c80318c1f7cebd5b61410d7ffe7acb7c399fda0125577ebc9049be244d6d",
+      "signature_present": false,
+      "signature_verified": null,
+      "mapping_warning": "Reported ID is not a canonical v5.0.0 ASVS ID; verify mapping before treating this as ASVS coverage.",
+      "consistency_warning": "Expected and observed values differ; a PASS requires a requirement-specific assertion, not just a rejection status."
+    },
+    {
+      "finding_id": "FIND-STATIC-DEP-RUN-20261004-203828-89a4ea",
+      "asvs_id": null,
+      "reported_requirement_id": "REQ-DEP-001",
+      "internal_control_id": null,
+      "test_id": "TEST-STAT-DEP-001",
+      "title": "REQ-DEP-001",
+      "status": "PASS",
+      "severity": "MEDIUM",
+      "reason": "All pinned dependencies verified against CVE catalog",
+      "expected": {
+        "vulnerable_package_count": 0
+      },
+      "observed": {
+        "vulnerable_package_count": 0
+      },
+      "evidence": {
+        "vulnerabilities": []
+      },
+      "timestamp": "2026-10-04T20:38:28.244016+00:00",
+      "adapter_name": null,
+      "adapter_version": null,
+      "adapter_state": null,
+      "applicability": "APPLICABLE",
+      "evidence_hash": "cb4bd3b09b2c48f4d38bbb9c1c4a519f12ea39efedadd31b144355580bf73b00",
+      "signature_present": false,
+      "signature_verified": null,
+      "mapping_warning": "Reported ID is not a canonical v5.0.0 ASVS ID; verify mapping before treating this as ASVS coverage."
+    },
+    {
+      "finding_id": "FIND-DYN-AUTH1-RUN-20261004-203828-89a4ea",
+      "asvs_id": null,
+      "reported_requirement_id": "REQ-AUTH-001",
+      "internal_control_id": null,
+      "test_id": "TEST-DYN-AUTH-001",
+      "title": "REQ-AUTH-001",
+      "status": "ERROR",
+      "severity": "MEDIUM",
+      "reason": "Target could not be reached: DNS resolution failed for target host 'cyber64-does-not-exist.invalid': [Errno 11001] getaddrinfo failed",
+      "expected": {
+        "status": "TARGET_REACHABLE"
+      },
+      "observed": {
+        "status": "TARGET_UNREACHABLE",
+        "target_url": "http://cyber64-does-not-exist.invalid:8080"
+      },
+      "evidence": {},
+      "timestamp": "2026-10-04T20:38:28.244134+00:00",
+      "adapter_name": null,
+      "adapter_version": null,
+      "adapter_state": null,
+      "applicability": "APPLICABLE",
+      "evidence_hash": "d0bbf94a7a0155a074d0cdf5ce44469ca6b30595cc9872e938be5cc77bf3f2b8",
+      "signature_present": false,
+      "signature_verified": null,
+      "mapping_warning": "Reported ID is not a canonical v5.0.0 ASVS ID; verify mapping before treating this as ASVS coverage."
+    },
+    {
+      "finding_id": "FIND-DYN-AUTH2-RUN-20261004-203828-89a4ea",
+      "asvs_id": null,
+      "reported_requirement_id": "REQ-AUTH-002",
+      "internal_control_id": null,
+      "test_id": "TEST-DYN-AUTH-002",
+      "title": "REQ-AUTH-002",
+      "status": "ERROR",
+      "severity": "MEDIUM",
+      "reason": "Target could not be reached: DNS resolution failed for target host 'cyber64-does-not-exist.invalid': [Errno 11001] getaddrinfo failed",
+      "expected": {
+        "status": "TARGET_REACHABLE"
+      },
+      "observed": {
+        "status": "TARGET_UNREACHABLE",
+        "target_url": "http://cyber64-does-not-exist.invalid:8080"
+      },
+      "evidence": {},
+      "timestamp": "2026-10-04T20:38:28.244200+00:00",
+      "adapter_name": null,
+      "adapter_version": null,
+      "adapter_state": null,
+      "applicability": "APPLICABLE",
+      "evidence_hash": "f044c5d92ffd256ea9ce44e69b859c5e2a27b742bd81d90ae128d58d160f69cf",
+      "signature_present": false,
+      "signature_verified": null,
+      "mapping_warning": "Reported ID is not a canonical v5.0.0 ASVS ID; verify mapping before treating this as ASVS coverage."
+    },
+    {
+      "finding_id": "FIND-DYN-AUTH3-RUN-20261004-203828-89a4ea",
+      "asvs_id": null,
+      "reported_requirement_id": "REQ-AUTH-003",
+      "internal_control_id": null,
+      "test_id": "TEST-DYN-AUTH-003",
+      "title": "REQ-AUTH-003",
+      "status": "ERROR",
+      "severity": "MEDIUM",
+      "reason": "Target could not be reached: DNS resolution failed for target host 'cyber64-does-not-exist.invalid': [Errno 11001] getaddrinfo failed",
+      "expected": {
+        "status": "TARGET_REACHABLE"
+      },
+      "observed": {
+        "status": "TARGET_UNREACHABLE",
+        "target_url": "http://cyber64-does-not-exist.invalid:8080"
+      },
+      "evidence": {},
+      "timestamp": "2026-10-04T20:38:28.244255+00:00",
+      "adapter_name": null,
+      "adapter_version": null,
+      "adapter_state": null,
+      "applicability": "APPLICABLE",
+      "evidence_hash": "1ea64e5730f61ec0e3dcc58544ba64f55fba2b0e3456cd10877e3aeffffaaac2",
+      "signature_present": false,
+      "signature_verified": null,
+      "mapping_warning": "Reported ID is not a canonical v5.0.0 ASVS ID; verify mapping before treating this as ASVS coverage."
+    },
+    {
+      "finding_id": "FIND-DYN-AC1-RUN-20261004-203828-89a4ea",
+      "asvs_id": null,
+      "reported_requirement_id": "REQ-AC-001",
+      "internal_control_id": null,
+      "test_id": "TEST-DYN-AC-001",
+      "title": "REQ-AC-001",
+      "status": "ERROR",
+      "severity": "MEDIUM",
+      "reason": "Target could not be reached: DNS resolution failed for target host 'cyber64-does-not-exist.invalid': [Errno 11001] getaddrinfo failed",
+      "expected": {
+        "status": "TARGET_REACHABLE"
+      },
+      "observed": {
+        "status": "TARGET_UNREACHABLE",
+        "target_url": "http://cyber64-does-not-exist.invalid:8080"
+      },
+      "evidence": {},
+      "timestamp": "2026-10-04T20:38:28.244307+00:00",
+      "adapter_name": null,
+      "adapter_version": null,
+      "adapter_state": null,
+      "applicability": "APPLICABLE",
+      "evidence_hash": "e361eb8a858337ecdd356f20d4c29d76688d67f7d8af892091ffadf09b897a01",
+      "signature_present": false,
+      "signature_verified": null,
+      "mapping_warning": "Reported ID is not a canonical v5.0.0 ASVS ID; verify mapping before treating this as ASVS coverage."
+    },
+    {
+      "finding_id": "FIND-DYN-AC2-RUN-20261004-203828-89a4ea",
+      "asvs_id": null,
+      "reported_requirement_id": "REQ-AC-002",
+      "internal_control_id": null,
+      "test_id": "TEST-DYN-AC-002",
+      "title": "REQ-AC-002",
+      "status": "ERROR",
+      "severity": "MEDIUM",
+      "reason": "Target could not be reached: DNS resolution failed for target host 'cyber64-does-not-exist.invalid': [Errno 11001] getaddrinfo failed",
+      "expected": {
+        "status": "TARGET_REACHABLE"
+      },
+      "observed": {
+        "status": "TARGET_UNREACHABLE",
+        "target_url": "http://cyber64-does-not-exist.invalid:8080"
+      },
+      "evidence": {},
+      "timestamp": "2026-10-04T20:38:28.244361+00:00",
+      "adapter_name": null,
+      "adapter_version": null,
+      "adapter_state": null,
+      "applicability": "APPLICABLE",
+      "evidence_hash": "b9e533f4af5029a3da1115f70fdbf32fa48c36eae8dc2bd19f28d8546096b89f",
+      "signature_present": false,
+      "signature_verified": null,
+      "mapping_warning": "Reported ID is not a canonical v5.0.0 ASVS ID; verify mapping before treating this as ASVS coverage."
+    },
+    {
+      "finding_id": "FIND-DYN-CONF2-RUN-20261004-203828-89a4ea",
+      "asvs_id": null,
+      "reported_requirement_id": "REQ-CONF-002",
+      "internal_control_id": null,
+      "test_id": "TEST-DYN-CONF-002",
+      "title": "REQ-CONF-002",
+      "status": "ERROR",
+      "severity": "MEDIUM",
+      "reason": "Target could not be reached: DNS resolution failed for target host 'cyber64-does-not-exist.invalid': [Errno 11001] getaddrinfo failed",
+      "expected": {
+        "status": "TARGET_REACHABLE"
+      },
+      "observed": {
+        "status": "TARGET_UNREACHABLE",
+        "target_url": "http://cyber64-does-not-exist.invalid:8080"
+      },
+      "evidence": {},
+      "timestamp": "2026-10-04T20:38:28.244410+00:00",
+      "adapter_name": null,
+      "adapter_version": null,
+      "adapter_state": null,
+      "applicability": "APPLICABLE",
+      "evidence_hash": "b7cc35011d3e3dadfeee533952cd7b3001e77131516a11e78c8568bbacc8914d",
+      "signature_present": false,
+      "signature_verified": null,
+      "mapping_warning": "Reported ID is not a canonical v5.0.0 ASVS ID; verify mapping before treating this as ASVS coverage."
+    },
+    {
+      "finding_id": "FIND-DYN-INP1-RUN-20261004-203828-89a4ea",
+      "asvs_id": null,
+      "reported_requirement_id": "REQ-INP-001",
+      "internal_control_id": null,
+      "test_id": "TEST-DYN-INP-001",
+      "title": "REQ-INP-001",
+      "status": "ERROR",
+      "severity": "MEDIUM",
+      "reason": "Target could not be reached: DNS resolution failed for target host 'cyber64-does-not-exist.invalid': [Errno 11001] getaddrinfo failed",
+      "expected": {
+        "status": "TARGET_REACHABLE"
+      },
+      "observed": {
+        "status": "TARGET_UNREACHABLE",
+        "target_url": "http://cyber64-does-not-exist.invalid:8080"
+      },
+      "evidence": {},
+      "timestamp": "2026-10-04T20:38:28.244455+00:00",
+      "adapter_name": null,
+      "adapter_version": null,
+      "adapter_state": null,
+      "applicability": "APPLICABLE",
+      "evidence_hash": "620509f72016a57113c67b043dfb32680b68e2413e8c0b48ae253ca0bc69d60e",
+      "signature_present": false,
+      "signature_verified": null,
+      "mapping_warning": "Reported ID is not a canonical v5.0.0 ASVS ID; verify mapping before treating this as ASVS coverage."
+    }
+  ],
+  "integrity": {
+    "report_digest_algorithm": "SHA-256",
+    "report_digest_scope": "normalized report payload before integrity.sha256 is added",
+    "signature_present": false,
+    "signature_verified": false,
+    "trust_anchor_verified": false,
+    "note": "A SHA-256 digest detects changes only when compared with a trusted digest. It does not authenticate the producer or prevent rollback by itself.",
+    "sha256": "da819d1bd8705e57ca0caada74841c2bf5df3a77ebefccc948287e6afed2d4a3"
+  }
+}

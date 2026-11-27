@@ -1,0 +1,272 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Login | Application Security Verification System</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          colors: {
+            brand: { 50: '#eef2ff', 500: '#6366f1', 600: '#4f46e5', 700: '#4338ca' }
+          }
+        }
+      }
+    };
+  </script>
+</head>
+<body class="bg-slate-50 text-slate-800 min-h-screen flex flex-col justify-center items-center p-4 antialiased selection:bg-indigo-500 selection:text-white">
+
+  <div class="max-w-md w-full space-y-6">
+    <!-- Header & Identity -->
+    <div class="text-center space-y-2">
+      <div class="inline-flex w-14 h-14 rounded-2xl bg-gradient-to-tr from-indigo-700 to-indigo-500 items-center justify-center text-3xl shadow-lg shadow-indigo-200 text-white mb-2">
+        🛡️
+      </div>
+      <h1 class="text-xl font-bold tracking-tight text-slate-900">Application Security Verification</h1>
+      <p class="text-xs text-indigo-700 font-bold tracking-wide uppercase">Software Modelling & DevOps • OWASP ASVS v5.0.0</p>
+      <p class="text-xs text-slate-500">Authenticated Enterprise Mission Control Access</p>
+    </div>
+
+    <!-- Onboarding / Status Banner -->
+    <div id="setup-notice" class="hidden p-4 rounded-2xl bg-indigo-50 border border-indigo-200 text-xs text-indigo-900 space-y-1 shadow-xs">
+      <div class="flex items-center gap-2 font-bold text-indigo-950">
+        <span>🚀</span>
+        <span>Initial System Setup Required</span>
+      </div>
+      <p class="text-indigo-800">
+        No accounts detected in the local database. Please create the initial <strong>Administrator</strong> account below to configure the verification engine.
+      </p>
+    </div>
+
+    <!-- Auth Card -->
+    <div class="bg-white p-8 rounded-2xl shadow-xl shadow-slate-200/60 border border-slate-200/90 space-y-5">
+      
+      <!-- Tab Switcher -->
+      <div class="flex rounded-xl bg-slate-100 p-1 border border-slate-200 text-xs font-bold">
+        <button id="tab-btn-login" onclick="switchAuthTab('login')" class="flex-1 py-1.5 rounded-lg transition bg-white text-indigo-700 shadow-xs">
+          Sign In
+        </button>
+        <button id="tab-btn-register" onclick="switchAuthTab('register')" class="flex-1 py-1.5 rounded-lg transition text-slate-600 hover:text-slate-900">
+          Create Account
+        </button>
+      </div>
+
+      <!-- Notification / Error Box -->
+      <div id="error-box" class="hidden p-3.5 rounded-xl bg-rose-50 border border-rose-200 text-xs text-rose-700 font-semibold"></div>
+      <div id="success-box" class="hidden p-3.5 rounded-xl bg-emerald-50 border border-emerald-200 text-xs text-emerald-800 font-semibold"></div>
+
+      <!-- TAB 1: LOGIN FORM -->
+      <form id="login-form" onsubmit="handleLogin(event)" class="space-y-4">
+        <div>
+          <label class="block text-xs font-bold text-slate-700 uppercase tracking-wider mb-1.5">Username</label>
+          <input type="text" id="login-username" required placeholder="Enter registered username"
+            class="w-full px-4 py-2.5 rounded-xl bg-slate-50 border border-slate-300 text-sm text-slate-900 focus:bg-white focus:outline-none focus:border-indigo-600 focus:ring-2 focus:ring-indigo-100 transition">
+        </div>
+
+        <div>
+          <label class="block text-xs font-bold text-slate-700 uppercase tracking-wider mb-1.5">Password</label>
+          <input type="password" id="login-password" required placeholder="••••••••"
+            class="w-full px-4 py-2.5 rounded-xl bg-slate-50 border border-slate-300 text-sm text-slate-900 focus:bg-white focus:outline-none focus:border-indigo-600 focus:ring-2 focus:ring-indigo-100 transition">
+        </div>
+
+        <button type="submit" id="login-btn"
+          class="w-full py-2.5 px-4 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white font-bold text-sm shadow-md shadow-indigo-200 transition flex items-center justify-center gap-2">
+          <span>🔐</span> Sign In to Mission Control
+        </button>
+      </form>
+
+      <!-- TAB 2: REGISTER FORM -->
+      <form id="register-form" onsubmit="handleRegister(event)" class="space-y-4 hidden">
+        <div>
+          <label class="block text-xs font-bold text-slate-700 uppercase tracking-wider mb-1.5">Username</label>
+          <input type="text" id="reg-username" required placeholder="Choose a username (e.g. sec-admin)"
+            class="w-full px-4 py-2.5 rounded-xl bg-slate-50 border border-slate-300 text-sm text-slate-900 focus:bg-white focus:outline-none focus:border-indigo-600 focus:ring-2 focus:ring-indigo-100 transition">
+        </div>
+
+        <div>
+          <label class="block text-xs font-bold text-slate-700 uppercase tracking-wider mb-1.5">Password (Min 8 Characters)</label>
+          <input type="password" id="reg-password" required minlength="8" placeholder="••••••••"
+            class="w-full px-4 py-2.5 rounded-xl bg-slate-50 border border-slate-300 text-sm text-slate-900 focus:bg-white focus:outline-none focus:border-indigo-600 focus:ring-2 focus:ring-indigo-100 transition">
+        </div>
+
+        <div>
+          <label class="block text-xs font-bold text-slate-700 uppercase tracking-wider mb-1.5">System Role (RBAC)</label>
+          <select id="reg-role" required
+            class="w-full px-4 py-2.5 rounded-xl bg-slate-50 border border-slate-300 text-sm text-slate-900 focus:bg-white focus:outline-none focus:border-indigo-600 focus:ring-2 focus:ring-indigo-100 transition font-medium">
+            <option value="DEVELOPER" selected>DEVELOPER — Verification execution & CI/CD trigger</option>
+            <option value="AUDITOR">AUDITOR — Read-only verification & evidence review</option>
+            <option value="ADMIN">ADMIN — Requires an authenticated admin session</option>
+          </select>
+        </div>
+
+        <button type="submit" id="reg-btn"
+          class="w-full py-2.5 px-4 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white font-bold text-sm shadow-md shadow-emerald-200 transition flex items-center justify-center gap-2">
+          <span>✨</span> Register & Open Mission Control
+        </button>
+      </form>
+
+      <!-- Security Guarantee Footer -->
+      <div class="pt-4 border-t border-slate-100 text-center text-[11px] text-slate-500 space-y-1">
+        <p class="flex items-center justify-center gap-1 font-semibold text-slate-700">
+          <span>🔒</span> PBKDF2-HMAC-SHA256 • 600,000 Iterations
+        </p>
+        <p>Zero hardcoded credentials. Relational ACID persistence.</p>
+      </div>
+    </div>
+
+    <!-- Footer -->
+    <p class="text-center text-xs text-slate-400">
+      Automating Application Security Verification Against a Graded Standard • Version 1.0
+    </p>
+  </div>
+
+  <script>
+    let currentAuthTab = 'login';
+    let passwordMinLength = 8;
+    let bootstrapRequired = false;
+
+    function switchAuthTab(tab) {
+      currentAuthTab = tab;
+      const loginForm = document.getElementById('login-form');
+      const regForm = document.getElementById('register-form');
+      const tabLoginBtn = document.getElementById('tab-btn-login');
+      const tabRegBtn = document.getElementById('tab-btn-register');
+      const errBox = document.getElementById('error-box');
+      const succBox = document.getElementById('success-box');
+
+      errBox.classList.add('hidden');
+      succBox.classList.add('hidden');
+
+      if (tab === 'login') {
+        loginForm.classList.remove('hidden');
+        regForm.classList.add('hidden');
+        tabLoginBtn.className = 'flex-1 py-1.5 rounded-lg transition bg-white text-indigo-700 shadow-xs';
+        tabRegBtn.className = 'flex-1 py-1.5 rounded-lg transition text-slate-600 hover:text-slate-900';
+      } else {
+        loginForm.classList.add('hidden');
+        regForm.classList.remove('hidden');
+        tabRegBtn.className = 'flex-1 py-1.5 rounded-lg transition bg-white text-emerald-700 shadow-xs';
+        tabLoginBtn.className = 'flex-1 py-1.5 rounded-lg transition text-slate-600 hover:text-slate-900';
+      }
+    }
+
+    async function checkSystemAuthStatus() {
+      try {
+        const resp = await fetch('/api/auth/status');
+        if (resp.ok) {
+          const data = await resp.json();
+          if (typeof data.password_min_length === 'number') {
+            passwordMinLength = data.password_min_length;
+          }
+          bootstrapRequired = Boolean(data.bootstrap_required);
+          const pwdHint = document.getElementById('reg-password');
+          if (pwdHint) {
+            pwdHint.placeholder = `Minimum ${passwordMinLength} characters`;
+          }
+          if (bootstrapRequired) {
+            document.getElementById('setup-notice').classList.remove('hidden');
+            switchAuthTab('register');
+            document.getElementById('reg-role').value = 'ADMIN';
+          } else if (currentAuthTab === 'login' && data.users_count > 0 && data.self_registration_enabled === false) {
+            // Self-service registration is disabled; keep the login tab.
+            document.getElementById('tab-btn-register')?.classList.add('hidden');
+          }
+        }
+      } catch (err) {
+        console.error('Status check error:', err);
+      }
+    }
+
+    async function handleLogin(e) {
+      e.preventDefault();
+      const user = document.getElementById('login-username').value.trim();
+      const pwd = document.getElementById('login-password').value.trim();
+      const errBox = document.getElementById('error-box');
+      const btn = document.getElementById('login-btn');
+
+      errBox.classList.add('hidden');
+      btn.disabled = true;
+      btn.innerHTML = '<span>⏳</span> Authenticating...';
+
+      try {
+        const resp = await fetch('/api/auth/login', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ username: user, password: pwd })
+        });
+        const data = await resp.json();
+
+        if (resp.ok && data.success) {
+          window.location.href = '/';
+        } else {
+          errBox.innerText = data.error || 'Invalid credentials. Please verify username and password.';
+          errBox.classList.remove('hidden');
+        }
+      } catch (err) {
+        errBox.innerText = 'Authentication service connection error.';
+        errBox.classList.remove('hidden');
+      } finally {
+        btn.disabled = false;
+        btn.innerHTML = '<span>🔐</span> Sign In to Mission Control';
+      }
+    }
+
+    async function handleRegister(e) {
+      e.preventDefault();
+      const user = document.getElementById('reg-username').value.trim();
+      const pwd = document.getElementById('reg-password').value.trim();
+      const role = document.getElementById('reg-role').value;
+      const errBox = document.getElementById('error-box');
+      const succBox = document.getElementById('success-box');
+      const btn = document.getElementById('reg-btn');
+
+      errBox.classList.add('hidden');
+      succBox.classList.add('hidden');
+
+      if (pwd.length < passwordMinLength) {
+        errBox.innerText = `Password must be at least ${passwordMinLength} characters in length.`;
+        errBox.classList.remove('hidden');
+        return;
+      }
+
+      btn.disabled = true;
+      btn.innerHTML = '<span>⏳</span> Registering Account...';
+
+      try {
+        const resp = await fetch('/api/auth/register', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ username: user, password: pwd, role: role })
+        });
+        const data = await resp.json();
+
+        if (resp.ok && data.success) {
+          succBox.innerText = 'Account successfully registered! Redirecting to Mission Control...';
+          succBox.classList.remove('hidden');
+          setTimeout(() => {
+            window.location.href = '/';
+          }, 800);
+        } else {
+          errBox.innerText = data.error || 'Registration failed. Username may already exist.';
+          errBox.classList.remove('hidden');
+        }
+      } catch (err) {
+        errBox.innerText = 'Registration service connection error.';
+        errBox.classList.remove('hidden');
+      } finally {
+        btn.disabled = false;
+        btn.innerHTML = '<span>✨</span> Register & Open Mission Control';
+      }
+    }
+
+    window.addEventListener('DOMContentLoaded', () => {
+      checkSystemAuthStatus();
+    });
+
+  </script>
+</body>
+</html>

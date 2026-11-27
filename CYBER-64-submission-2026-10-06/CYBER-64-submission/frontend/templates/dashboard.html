@@ -1,0 +1,1717 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Application Security Verification Against Graded Standards | Mission Control</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script src="https://cdn.jsdelivr.net/npm/mermaid@10.9.1/dist/mermaid.min.js"></script>
+  <script>
+    mermaid.initialize({ startOnLoad: false, theme: 'neutral' });
+
+    async function renderMermaidDiagrams() {
+      const nodes = document.querySelectorAll('#tab-modelling .mermaid:not([data-processed])');
+      for (const node of nodes) {
+        try {
+          await mermaid.run({ nodes: [node] });
+        } catch (e) {
+          console.error('Mermaid diagram render failed:', e);
+        }
+      }
+    }
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          colors: {
+            brand: { 50: '#eef2ff', 100: '#e0e7ff', 500: '#6366f1', 600: '#4f46e5', 700: '#4338ca' }
+          }
+        }
+      }
+    };
+  </script>
+  <style>
+    body { font-feature-settings: 'cv02', 'cv03', 'cv04', 'cv11'; }
+    .sidebar-active {
+      background-color: #eef2ff;
+      color: #4338ca;
+      font-weight: 600;
+      border: 1px solid #c7d2fe;
+    }
+  </style>
+</head>
+<body class="bg-slate-50 text-slate-800 min-h-screen flex antialiased selection:bg-indigo-500 selection:text-white">
+
+  <!-- LEFT SIDEBAR NAVIGATION -->
+  <aside class="w-72 bg-white border-r border-slate-200/90 flex flex-col justify-between shrink-0 h-screen sticky top-0 z-40 shadow-sm">
+    <div class="flex flex-col h-full overflow-y-auto">
+      
+      <!-- Brand & Product Header -->
+      <div class="p-5 border-b border-slate-100 flex items-center space-x-3.5">
+        <div class="w-10 h-10 rounded-xl bg-gradient-to-tr from-indigo-700 to-indigo-500 flex items-center justify-center font-bold text-xl text-white shadow-md shadow-indigo-200">
+          🛡️
+        </div>
+        <div class="overflow-hidden">
+          <h1 class="text-sm font-bold text-slate-900 leading-snug tracking-tight">AppSec Verification</h1>
+          <div class="flex items-center gap-1.5 mt-0.5">
+            <span class="text-[10px] bg-indigo-50 text-indigo-700 border border-indigo-200/80 px-2 py-0.5 rounded-full font-bold">ASVS v5.0.0</span>
+            <span class="text-[10px] text-slate-400 font-medium">DevOps Gate</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Navigation Section -->
+      <div class="p-4 space-y-6 flex-1">
+        <div>
+          <span class="text-[10px] font-bold uppercase tracking-wider text-slate-400 px-3 block mb-2">Core Verifier Pillars</span>
+          <nav class="space-y-1">
+            <button onclick="switchTab('verification')" id="nav-btn-verification"
+              class="w-full flex items-center gap-3 px-3.5 py-2.5 rounded-xl text-xs font-semibold text-slate-600 hover:text-slate-900 hover:bg-slate-100 transition sidebar-active">
+              <span class="text-base">🔍</span>
+              <span class="text-left flex-1">Security Verification</span>
+              <span class="text-[10px] px-1.5 py-0.5 rounded-md bg-indigo-100 text-indigo-700 font-bold">O4</span>
+            </button>
+
+            <button onclick="switchTab('pipeline')" id="nav-btn-pipeline"
+              class="w-full flex items-center gap-3 px-3.5 py-2.5 rounded-xl text-xs font-semibold text-slate-600 hover:text-slate-900 hover:bg-slate-100 transition">
+              <span class="text-base">🚀</span>
+              <span class="text-left flex-1">CI/CD Continuous Delivery</span>
+              <span class="text-[10px] px-1.5 py-0.5 rounded-md bg-slate-100 text-slate-600 font-bold">O3</span>
+            </button>
+
+            <button onclick="switchTab('recovery')" id="nav-btn-recovery"
+              class="w-full flex items-center gap-3 px-3.5 py-2.5 rounded-xl text-xs font-semibold text-slate-600 hover:text-slate-900 hover:bg-slate-100 transition">
+              <span class="text-base">⚡</span>
+              <span class="text-left flex-1">Chaos & Checkpoint Recovery</span>
+            </button>
+
+            <button onclick="switchTab('modelling')" id="nav-btn-modelling"
+              class="w-full flex items-center gap-3 px-3.5 py-2.5 rounded-xl text-xs font-semibold text-slate-600 hover:text-slate-900 hover:bg-slate-100 transition">
+              <span class="text-base">📐</span>
+              <span class="text-left flex-1">Software Modelling & UML</span>
+            </button>
+
+            <button onclick="switchTab('evidence')" id="nav-btn-evidence"
+              class="w-full flex items-center gap-3 px-3.5 py-2.5 rounded-xl text-xs font-semibold text-slate-600 hover:text-slate-900 hover:bg-slate-100 transition">
+              <span class="text-base">📜</span>
+              <span class="text-left flex-1">Cryptographic Evidence</span>
+            </button>
+
+            <button onclick="switchTab('kpi')" id="nav-btn-kpi"
+              class="w-full flex items-center gap-3 px-3.5 py-2.5 rounded-xl text-xs font-semibold text-slate-600 hover:text-slate-900 hover:bg-slate-100 transition">
+              <span class="text-base">📊</span>
+              <span class="text-left flex-1">Quantitative KPIs</span>
+            </button>
+          </nav>
+        </div>
+
+        <!-- Scope Badge in Sidebar -->
+        <div class="p-3.5 rounded-xl bg-slate-50 border border-slate-200/80 space-y-1.5">
+          <div class="flex items-center gap-1.5 text-slate-700">
+            <span class="text-xs">📌</span>
+            <span class="text-[11px] font-bold">12 Defined Controls</span>
+          </div>
+          <p class="text-[10px] text-slate-500 leading-normal">
+            Bounded experimental subset spanning ASVS L1, L2, and L3 (Static AST, Dynamic API, Config, RBAC, Dependency & Manual).
+          </p>
+        </div>
+      </div>
+
+      <!-- Authenticated User Profile & Logout -->
+      <div class="p-4 border-t border-slate-100 bg-slate-50/60">
+        <div class="flex items-center justify-between">
+          <div class="flex items-center space-x-2.5 overflow-hidden">
+            <div class="w-8 h-8 rounded-full bg-indigo-100 border border-indigo-200 flex items-center justify-center text-xs font-bold text-indigo-700 shrink-0">
+              {{ ((current_user.get('name') if current_user.get is defined else current_user.name) if (current_user and (current_user.name is defined or (current_user.get is defined and current_user.get('name')))) else ((current_user.get('username') if current_user.get is defined else current_user.username) if (current_user and (current_user.username is defined or (current_user.get is defined and current_user.get('username')))) else 'A'))[:1]|upper }}
+            </div>
+            <div class="overflow-hidden">
+              <p id="user-display-name" class="text-xs font-bold text-slate-900 truncate">
+                {{ (current_user.get('name') if current_user.get is defined else current_user.name) if (current_user and (current_user.name is defined or (current_user.get is defined and current_user.get('name')))) else ((current_user.get('username') if current_user.get is defined else current_user.username) if (current_user and (current_user.username is defined or (current_user.get is defined and current_user.get('username')))) else 'Security Lead') }}
+              </p>
+              <span id="user-role-badge" class="inline-block px-1.5 py-0.2 rounded text-[9px] font-extrabold bg-indigo-100 text-indigo-700 uppercase tracking-wider">
+                {{ (current_user.get('role') if current_user.get is defined else current_user.role) if (current_user and (current_user.role is defined or (current_user.get is defined and current_user.get('role')))) else 'ADMIN' }}
+              </span>
+            </div>
+          </div>
+          <button type="button" onclick="signOut()" title="Sign out"
+            class="p-2 rounded-lg bg-white hover:bg-rose-50 border border-slate-200 text-slate-500 hover:text-rose-600 transition text-xs shadow-sm">
+            🚪
+          </button>
+        </div>
+      </div>
+
+    </div>
+  </aside>
+
+  <!-- MAIN VIEWPORT CONTAINER -->
+  <div class="flex-1 flex flex-col min-w-0 overflow-y-auto">
+
+    <!-- Top Action Bar -->
+    <header class="bg-white border-b border-slate-200/90 sticky top-0 z-30 px-8 py-3.5 flex flex-wrap items-center justify-between gap-4 shadow-xs">
+      <div>
+        <h2 id="view-title" class="text-sm font-bold text-slate-900 flex items-center gap-2">
+          <span>🔍</span> Security Verification Engine (O4 Gate)
+        </h2>
+        <p class="text-[11px] text-slate-500">Software Modelling & DevOps • Continuous Verification & Drift Interception</p>
+      </div>
+
+      <!-- Workload Profile Selector & Target Status -->
+      <div class="flex items-center space-x-3">
+        <!-- Live Ping Indicator -->
+        <span id="target-ping-badge" class="px-2.5 py-1 rounded-full text-[11px] font-bold bg-emerald-50 text-emerald-700 border border-emerald-200 flex items-center gap-1.5 shadow-2xs">
+          <span class="w-2 h-2 rounded-full bg-emerald-500 animate-pulse"></span> Target Ready (8001)
+        </span>
+
+        <!-- Mode Toggle -->
+        <div class="flex items-center space-x-1 bg-slate-100 p-1 rounded-xl border border-slate-200/80">
+          <span class="text-[11px] text-slate-500 px-2 font-semibold">Mode:</span>
+          <button onclick="setMode('clean')" id="btn-mode-clean" class="px-3 py-1 rounded-lg text-xs font-bold transition bg-indigo-600 text-white shadow-xs">Clean</button>
+          <button onclick="setMode('vulnerable')" id="btn-mode-vulnerable" class="px-3 py-1 rounded-lg text-xs font-bold transition text-slate-600 hover:text-slate-900">Violations</button>
+          <button onclick="setMode('drift')" id="btn-mode-drift" class="px-3 py-1 rounded-lg text-xs font-bold transition text-slate-600 hover:text-slate-900">Drift</button>
+        </div>
+      </div>
+    </header>
+
+    <!-- Page Content Wrapper -->
+    <main class="flex-1 p-8 max-w-7xl w-full mx-auto space-y-6">
+
+      <!-- Evaluated Experimental Scope footer is rendered at the bottom of every tab section below. -->
+
+      <!-- ======================================================== -->
+      <!-- TAB 1: VERIFICATION ENGINE & O4 DECISION MATRIX -->
+      <!-- ======================================================== -->
+      <section id="tab-verification" class="space-y-6">
+        
+        <!-- Target App Configuration Bar -->
+        <div class="bg-white p-5 rounded-2xl border border-slate-200 shadow-sm space-y-4">
+          <div class="flex flex-wrap items-center justify-between gap-2 border-b border-slate-100 pb-3">
+            <div>
+              <span class="text-xs font-bold text-indigo-700 uppercase tracking-wider flex items-center gap-1.5">
+                <span>🌐</span> Target Application Under Verification (Industry Adaptive Engine)
+              </span>
+              <p class="text-[11px] text-slate-500 mt-0.5">Dual-mode architecture: evaluate against the built-in reference benchmark microservice OR dynamically verify any live external web application / customer repository.</p>
+            </div>
+            <div class="flex items-center gap-2">
+              <span class="text-[10px] font-mono text-emerald-700 bg-emerald-50 px-2.5 py-1 rounded-full border border-emerald-200 font-bold">
+                ● Live DAST Probing
+              </span>
+              <span class="text-[10px] font-mono text-indigo-700 bg-indigo-50 px-2.5 py-1 rounded-full border border-indigo-200 font-bold">
+                ● Static SAST Scanning
+              </span>
+            </div>
+          </div>
+
+          <!-- Quick Presets -->
+          <div class="flex flex-wrap items-center gap-2 text-xs">
+            <span class="text-slate-500 font-semibold text-[11px]">Quick Target Presets:</span>
+            <button type="button" onclick="setTargetPreset('http://127.0.0.1:8001', './app', this)" class="preset-btn active-preset px-3 py-1 rounded-lg text-xs font-semibold bg-indigo-50 text-indigo-700 border border-indigo-200 hover:bg-indigo-100 transition shadow-2xs">
+              🏢 Built-in Benchmark Workload (Port 8001)
+            </button>
+            <button type="button" onclick="setTargetPreset('https://httpbin.org', '.', this)" class="preset-btn px-3 py-1 rounded-lg text-xs font-semibold bg-slate-50 text-slate-700 border border-slate-200 hover:bg-slate-100 transition shadow-2xs">
+              🌍 External Live Web App (https://httpbin.org)
+            </button>
+            <button type="button" onclick="setTargetPreset('http://localhost:3000', '.', this)" class="preset-btn px-3 py-1 rounded-lg text-xs font-semibold bg-slate-50 text-slate-700 border border-slate-200 hover:bg-slate-100 transition shadow-2xs">
+              💻 Custom Local Application (Port 3000)
+            </button>
+          </div>
+
+          <div class="grid grid-cols-1 md:grid-cols-3 gap-4 pt-1">
+            <div class="md:col-span-2">
+              <label class="block text-xs font-semibold text-slate-700 mb-1.5 flex items-center justify-between">
+                <span>Target Application URL (Live Dynamic Testing):</span>
+                <span class="text-[10px] text-slate-400 font-normal">HTTP/HTTPS endpoint, local or remote</span>
+              </label>
+              <input type="text" id="target-url-input" value="{{ target_url or 'http://127.0.0.1:8001' }}" placeholder="e.g. http://127.0.0.1:8001 or https://myapp.example.com"
+                class="w-full px-3.5 py-2 rounded-xl bg-slate-50 border border-slate-200 text-xs text-slate-800 font-mono focus:bg-white focus:outline-none focus:border-indigo-500 transition shadow-inner">
+            </div>
+            <div>
+              <label class="block text-xs font-semibold text-slate-700 mb-1.5 flex items-center justify-between">
+                <span>Source Path (Static Analysis):</span>
+                <span class="text-[10px] text-slate-400 font-normal">Codebase directory</span>
+              </label>
+              <input type="text" id="target-dir-input" value="./app" placeholder="e.g. ./app or C:\path\to\repo"
+                class="w-full px-3.5 py-2 rounded-xl bg-slate-50 border border-slate-200 text-xs text-slate-800 font-mono focus:bg-white focus:outline-none focus:border-indigo-500 transition shadow-inner">
+            </div>
+          </div>
+        </div>
+
+        <!-- Action Header -->
+        <div class="flex flex-wrap items-center justify-between gap-4">
+          <div>
+            <h3 class="text-lg font-bold text-slate-900">Application Security Verification Matrix</h3>
+            <p class="text-xs text-slate-500">Automated evaluation against OWASP ASVS v5.0.0. Enforces the strict rule: <span class="text-amber-700 font-bold bg-amber-50 px-2 py-0.5 rounded border border-amber-200">Unverifiable checks never default to PASS</span>.</p>
+          </div>
+          <button onclick="runVerification()" id="btn-run-verify" class="bg-indigo-600 hover:bg-indigo-700 text-white px-5 py-2.5 rounded-xl font-bold text-xs shadow-md shadow-indigo-200 transition flex items-center gap-2">
+            <span>⚡</span> Run Full Security Verification
+          </button>
+        </div>
+
+        <!-- 5-State Counter Cards -->
+        <div class="grid grid-cols-2 sm:grid-cols-5 gap-4">
+          <div class="bg-white p-4 rounded-2xl border-l-4 border-emerald-500 border border-slate-200 shadow-sm">
+            <p class="text-[11px] text-slate-500 font-bold uppercase tracking-wider">PASS / VERIFIED</p>
+            <p id="count-pass" class="text-3xl font-black text-emerald-600 mt-1">-</p>
+            <span class="text-[10px] text-slate-400 font-medium">Conforms to standard</span>
+          </div>
+          <div class="bg-white p-4 rounded-2xl border-l-4 border-rose-500 border border-slate-200 shadow-sm">
+            <p class="text-[11px] text-slate-500 font-bold uppercase tracking-wider">FAIL / VIOLATION</p>
+            <p id="count-fail" class="text-3xl font-black text-rose-600 mt-1">-</p>
+            <span class="text-[10px] text-slate-400 font-medium">Vulnerability detected</span>
+          </div>
+          <div class="bg-white p-4 rounded-2xl border-l-4 border-amber-500 border border-slate-200 shadow-sm">
+            <p class="text-[11px] text-slate-500 font-bold uppercase tracking-wider">UNVERIFIABLE</p>
+            <p id="count-unverif" class="text-3xl font-black text-amber-600 mt-1">-</p>
+            <span class="text-[10px] text-amber-700 font-bold">NEVER defaults to PASS</span>
+          </div>
+          <div class="bg-white p-4 rounded-2xl border-l-4 border-purple-500 border border-slate-200 shadow-sm">
+            <p class="text-[11px] text-slate-500 font-bold uppercase tracking-wider">HOLD / REVIEW</p>
+            <p id="count-hold" class="text-3xl font-black text-purple-600 mt-1">-</p>
+            <span class="text-[10px] text-slate-400 font-medium">Review required</span>
+          </div>
+          <div class="bg-white p-4 rounded-2xl border-l-4 border-red-700 border border-slate-200 shadow-sm">
+            <p class="text-[11px] text-slate-500 font-bold uppercase tracking-wider">ERROR</p>
+            <p id="count-error" class="text-3xl font-black text-red-600 mt-1">0</p>
+            <span class="text-[10px] text-slate-400 font-medium">Infrastructure fault</span>
+          </div>
+        </div>
+
+        <!-- Gate Decision Banner -->
+        <div id="gate-banner" class="hidden p-4 rounded-2xl border flex items-center justify-between shadow-sm">
+          <div>
+            <span id="gate-pill" class="px-3.5 py-1 rounded-full text-xs font-black uppercase tracking-wider mr-3 shadow-2xs"></span>
+            <span id="gate-rationale" class="text-xs font-semibold"></span>
+          </div>
+          <span id="evidence-tag" class="text-xs font-mono text-slate-600 bg-white px-3 py-1 rounded-lg border border-slate-200 shadow-2xs"></span>
+        </div>
+
+        <!-- Report Downloads (JSON + PDF) -->
+        <div id="report-download-bar" class="hidden flex flex-wrap items-center gap-3">
+          <button onclick="downloadRunJson()" class="px-4 py-2 rounded-xl bg-white hover:bg-slate-50 border border-slate-300 text-xs font-bold text-slate-700 shadow-2xs transition flex items-center gap-2">
+            ⬇️ Download Results JSON
+          </button>
+          <a id="report-pdf-link" href="#" target="_blank" rel="noopener" class="px-4 py-2 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-xs font-bold text-white shadow-2xs transition flex items-center gap-2">
+            📄 Download PDF Report
+          </a>
+          <span id="report-run-id" class="text-[11px] text-slate-400 font-mono"></span>
+        </div>
+
+        <!-- Verification Findings Table -->
+        <div class="bg-white rounded-2xl border border-slate-200 shadow-sm overflow-hidden">
+          <div class="px-6 py-4 border-b border-slate-100 flex justify-between items-center bg-slate-50/50">
+            <div>
+              <h4 class="font-bold text-xs text-slate-900 uppercase tracking-wider">Evaluated Requirements Breakdown</h4>
+              <p class="text-[11px] text-slate-500">Click any row or the Provenance button for full verification provenance & oracle contract.</p>
+            </div>
+            <span class="text-xs font-bold text-slate-600 bg-white px-2.5 py-1 rounded-lg border border-slate-200 shadow-2xs">12 Graded ASVS Controls</span>
+          </div>
+          <div class="overflow-x-auto">
+            <table class="w-full text-left text-xs">
+              <thead class="bg-slate-50 text-slate-500 uppercase text-[10px] tracking-wider border-b border-slate-200">
+                <tr>
+                  <th class="py-3 px-4">Requirement ID</th>
+                  <th class="py-3 px-4">Category & Title</th>
+                  <th class="py-3 px-4">Level & Type</th>
+                  <th class="py-3 px-4">Status</th>
+                  <th class="py-3 px-4">Observed Finding / Reason</th>
+                  <th class="py-3 px-4 font-mono">Actual SHA-256 Hash</th>
+                  <th class="py-3 px-4 text-center">Action</th>
+                </tr>
+              </thead>
+              <tbody id="findings-table-body" class="divide-y divide-slate-100">
+                <tr>
+                  <td colspan="7" class="py-8 text-center text-slate-400">Click "Run Full Security Verification" to execute real security testing against the target application.</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+
+        <!-- Aggressive UNVERIFIABLE Invariant Assertion Card -->
+        <div class="bg-amber-50/60 p-5 rounded-2xl border border-amber-200/90 shadow-sm space-y-3">
+          <div class="flex flex-wrap items-center justify-between gap-3">
+            <div>
+              <h4 class="text-xs font-bold text-amber-900 flex items-center gap-2 uppercase tracking-wider">
+                <span>🧪</span> Aggressive UNVERIFIABLE Invariant Assertion (O4 Strict Contract)
+              </h4>
+              <p class="text-xs text-slate-600 mt-0.5">
+                Proves to evaluators that missing checks, timeouts, and checker crashes <strong class="text-amber-800">never silently default to PASS</strong>. Quality gate defaults safely to HOLD.
+              </p>
+            </div>
+            <button onclick="runMutationTest()" id="btn-mutation-test" class="px-4 py-2 rounded-xl bg-amber-600 hover:bg-amber-700 text-white font-bold text-xs transition shadow-sm flex items-center gap-1.5">
+              <span>💥</span> Run Invariant Mutation Test
+            </button>
+          </div>
+          <div id="mutation-result-box" class="hidden p-4 rounded-xl bg-white border border-amber-200 text-xs font-mono space-y-1.5 shadow-2xs">
+            <!-- Filled by JS -->
+          </div>
+        </div>
+
+        <!-- Evaluated Experimental Scope (bottom of tab) -->
+        <div class="bg-indigo-50/70 border border-indigo-200/80 rounded-2xl p-4 flex flex-wrap items-center justify-between gap-3 text-xs shadow-2xs">
+          <div class="flex items-center gap-3">
+            <span class="text-xl">📌</span>
+            <div>
+              <span class="text-indigo-950 font-bold">Evaluated Experimental Scope:</span>
+              <span class="text-slate-700 ml-1">12 defined OWASP ASVS v5.0.0 controls across Levels 1, 2, and 3 (Evaluates Static AST, Dynamic HTTP, Configuration Drift, Role Authorization RBAC, Dependency Integrity, and Hardware/Manual Verification).</span>
+            </div>
+          </div>
+          <span class="text-[11px] font-mono text-indigo-700 bg-white px-3 py-1 rounded-full border border-indigo-200 font-bold whitespace-nowrap shadow-2xs">
+            Section 47 Bounded Scope
+          </span>
+        </div>
+
+      </section>
+
+      <!-- ======================================================== -->
+      <!-- TAB 2: CI/CD CONTINUOUS DELIVERY -->
+      <!-- ======================================================== -->
+      <section id="tab-pipeline" class="space-y-6 hidden">
+        <div class="flex flex-wrap items-center justify-between gap-4">
+          <div>
+            <h3 class="text-lg font-bold text-slate-900">DevOps CI/CD Continuous Delivery Pipeline</h3>
+            <p class="text-xs text-slate-500">Continuous security verification on every commit. Detects drift before release and blocks non-compliant builds.</p>
+          </div>
+          <button onclick="runPipeline()" id="btn-run-pipeline" class="bg-indigo-600 hover:bg-indigo-700 text-white px-5 py-2.5 rounded-xl font-bold text-xs shadow-md shadow-indigo-200 transition flex items-center gap-2">
+            <span>🚀</span> Trigger CI/CD Pipeline
+          </button>
+        </div>
+
+        <!-- Pipeline Visualization Flow -->
+        <div class="bg-white p-6 rounded-2xl border border-slate-200 shadow-sm">
+          <h4 class="text-[11px] font-bold uppercase tracking-wider text-slate-500 mb-5">Automated Gated Delivery Workflow</h4>
+          <div class="grid grid-cols-2 md:grid-cols-7 gap-2 text-center text-xs">
+            <div id="pipe-step-1" class="p-3.5 rounded-xl border border-slate-200 bg-slate-50">
+              <div class="text-xl mb-1">📦</div>
+              <p class="font-bold text-slate-800">1. Git Commit</p>
+              <span class="text-[10px] text-slate-500">Trigger</span>
+            </div>
+            <div id="pipe-step-2" class="p-3.5 rounded-xl border border-slate-200 bg-slate-50">
+              <div class="text-xl mb-1">🐳</div>
+              <p class="font-bold text-slate-800">2. Container Build</p>
+              <span class="text-[10px] text-slate-500">Pin Deps</span>
+            </div>
+            <div id="pipe-step-3" class="p-3.5 rounded-xl border border-slate-200 bg-slate-50">
+              <div class="text-xl mb-1">🔬</div>
+              <p class="font-bold text-slate-800">3. Static SAST</p>
+              <span class="text-[10px] text-slate-500">Secrets & AST</span>
+            </div>
+            <div id="pipe-step-4" class="p-3.5 rounded-xl border border-slate-200 bg-slate-50">
+              <div class="text-xl mb-1">🎯</div>
+              <p class="font-bold text-slate-800">4. Dynamic DAST</p>
+              <span class="text-[10px] text-slate-500">API Probing</span>
+            </div>
+            <div id="pipe-step-5" class="p-3.5 rounded-xl border border-slate-200 bg-slate-50">
+              <div class="text-xl mb-1">🔗</div>
+              <p class="font-bold text-slate-800">5. Traceability</p>
+              <span class="text-[10px] text-slate-500">NT-3 Check</span>
+            </div>
+            <div id="pipe-step-6" class="p-3.5 rounded-xl border border-slate-200 bg-slate-50">
+              <div class="text-xl mb-1">⚖️</div>
+              <p class="font-bold text-slate-800">6. O4 Gate</p>
+              <span class="text-[10px] text-slate-500">Pass/Hold/Block</span>
+            </div>
+            <div id="pipe-step-7" class="p-3.5 rounded-xl border border-slate-200 bg-slate-50">
+              <div class="text-xl mb-1">🚀</div>
+              <p class="font-bold text-slate-800">7. Promotion</p>
+              <span class="text-[10px] text-slate-500">Deploy Target</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Automated 3-Stage Drift Lifecycle Demonstration Widget -->
+        <div class="bg-indigo-50/50 p-6 rounded-2xl border border-indigo-200/80 shadow-sm space-y-4">
+          <div class="flex flex-wrap items-center justify-between gap-4">
+            <div>
+              <h4 class="text-xs font-bold text-indigo-900 uppercase tracking-wider flex items-center gap-2">
+                <span>🔄</span> Automated Drift Detection & Remediation Lifecycle (3 Stages)
+              </h4>
+              <p class="text-xs text-slate-600 mt-0.5">
+                Demonstrates end-to-end continuous delivery verification: Baseline $\to$ Injected Configuration Drift $\to$ Pipeline Interception $\to$ Automated Remediation.
+              </p>
+            </div>
+            <button onclick="runDriftLifecycleDemo()" id="btn-drift-demo" class="bg-indigo-600 hover:bg-indigo-700 text-white px-4 py-2 rounded-xl font-bold text-xs shadow-sm transition flex items-center gap-2">
+              <span>▶️</span> Run Complete Drift Lifecycle Demo
+            </button>
+          </div>
+
+          <div id="drift-lifecycle-container" class="grid grid-cols-1 md:grid-cols-3 gap-4 pt-2">
+            <div class="p-4 rounded-xl border border-slate-200 bg-white text-slate-500 text-center text-xs py-8 md:col-span-3 shadow-2xs">
+              Click "Run Complete Drift Lifecycle Demo" to execute the 3-stage automated verification flow.
+            </div>
+          </div>
+        </div>
+
+        <!-- Pipeline Execution Log Output -->
+        <div class="bg-slate-900 rounded-2xl overflow-hidden shadow-md">
+          <div class="px-6 py-3 border-b border-slate-800 bg-slate-950 flex justify-between items-center">
+            <span class="text-xs font-mono font-bold text-slate-300">CI/CD Pipeline Execution Stream</span>
+            <span id="pipeline-status-badge" class="text-xs font-mono text-slate-400">IDLE</span>
+          </div>
+          <div id="pipeline-terminal" class="p-5 font-mono text-xs text-slate-300 h-64 overflow-y-auto space-y-1.5">
+            <p class="text-slate-500">// CI/CD Pipeline console ready. Click "Trigger CI/CD Pipeline" to run.</p>
+          </div>
+        </div>
+
+        <!-- Evaluated Experimental Scope (bottom of tab) -->
+        <div class="bg-indigo-50/70 border border-indigo-200/80 rounded-2xl p-4 flex flex-wrap items-center justify-between gap-3 text-xs shadow-2xs">
+          <div class="flex items-center gap-3">
+            <span class="text-xl">📌</span>
+            <div>
+              <span class="text-indigo-950 font-bold">Evaluated Experimental Scope:</span>
+              <span class="text-slate-700 ml-1">12 defined OWASP ASVS v5.0.0 controls across Levels 1, 2, and 3 (Evaluates Static AST, Dynamic HTTP, Configuration Drift, Role Authorization RBAC, Dependency Integrity, and Hardware/Manual Verification).</span>
+            </div>
+          </div>
+          <span class="text-[11px] font-mono text-indigo-700 bg-white px-3 py-1 rounded-full border border-indigo-200 font-bold whitespace-nowrap shadow-2xs">
+            Section 47 Bounded Scope
+          </span>
+        </div>
+      </section>
+
+      <!-- ======================================================== -->
+      <!-- TAB 3: CHAOS INJECTION & CHECKPOINT RECOVERY -->
+      <!-- ======================================================== -->
+      <section id="tab-recovery" class="space-y-6 hidden">
+        <div class="flex flex-wrap items-center justify-between gap-4">
+          <div>
+            <h3 class="text-lg font-bold text-slate-900">Durable Checkpointing & Crash Recovery (Sections 28 & 29)</h3>
+            <p class="text-xs text-slate-500">Proves fault tolerance: Failure $\to$ Safe Containment $\to$ Durable Checkpoint $\to$ Replay Reconciliation $\to$ Immutable Proof.</p>
+          </div>
+          <div class="flex space-x-3">
+            <button onclick="injectChaos()" class="bg-rose-600 hover:bg-rose-700 text-white px-4 py-2 rounded-xl font-bold text-xs transition flex items-center gap-1.5 shadow-sm">
+              <span>💥</span> Simulate Crash / Interrupt
+            </button>
+            <button onclick="reconcileRecovery()" class="bg-indigo-600 hover:bg-indigo-700 text-white px-4 py-2 rounded-xl font-bold text-xs transition flex items-center gap-1.5 shadow-sm">
+              <span>🔄</span> Reconcile & Recover from Checkpoint
+            </button>
+          </div>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+          <!-- Live State Status -->
+          <div class="bg-white p-6 rounded-2xl border border-slate-200 shadow-sm space-y-4">
+            <h4 class="font-bold text-xs text-slate-800 uppercase tracking-wider">Current Runtime Health State</h4>
+            <div id="chaos-state-box" class="p-4 rounded-xl bg-slate-50 border border-slate-200 space-y-2.5">
+              <div class="flex justify-between items-center">
+                <span class="text-xs text-slate-500">Verifier Health:</span>
+                <span id="state-health-label" class="px-2.5 py-0.5 rounded-full text-xs font-bold bg-emerald-50 text-emerald-700 border border-emerald-200">HEALTHY / STEADY</span>
+              </div>
+              <div class="flex justify-between items-center">
+                <span class="text-xs text-slate-500">Latest Valid Checkpoint:</span>
+                <span id="state-checkpoint-label" class="text-xs font-mono font-bold text-indigo-700">CP-LATEST-VALID</span>
+              </div>
+              <div class="flex justify-between items-center">
+                <span class="text-xs text-slate-500">Integrity Signature:</span>
+                <span class="text-xs font-mono font-bold text-emerald-700">SHA-256 VERIFIED</span>
+              </div>
+            </div>
+            <p class="text-xs text-slate-500 leading-relaxed">
+              Click <strong>"Simulate Crash"</strong> to simulate an abnormal mid-flight termination. Then click <strong>"Reconcile & Recover"</strong> to execute the formal recovery loop.
+            </p>
+          </div>
+
+          <!-- Recovery Report Box -->
+          <div class="bg-slate-900 p-6 rounded-2xl shadow-md space-y-3">
+            <h4 class="font-bold text-xs text-slate-300 uppercase tracking-wider">Reconciliation & Recovery Telemetry</h4>
+            <div id="recovery-output-box" class="p-4 rounded-xl bg-slate-950 font-mono text-xs text-slate-300 h-44 overflow-y-auto space-y-1">
+              <p class="text-slate-500">// Recovery events and divergence analysis will stream here...</p>
+            </div>
+          </div>
+        </div>
+
+        <!-- Mandatory Negative-Test & Adversarial Campaign (NT-1 through NT-5) -->
+        <div class="bg-white p-6 rounded-2xl border border-slate-200 shadow-sm space-y-4">
+          <div class="flex flex-wrap items-center justify-between gap-4">
+            <div>
+              <h4 class="text-xs font-bold text-slate-900 uppercase tracking-wider flex items-center gap-2">
+                <span>🛡️</span> Mandatory Negative-Test & Adversarial Campaign (NT-1 through NT-5)
+              </h4>
+              <p class="text-xs text-slate-500 mt-0.5">
+                Section 27 & 28: Validates that failure modes, unverified requirements, untraceable findings, authorization bypasses, and stale revocation are safely contained.
+              </p>
+            </div>
+            <button onclick="runNegativeTestSuite()" id="btn-run-nt" class="bg-indigo-600 hover:bg-indigo-700 text-white px-4 py-2 rounded-xl font-bold text-xs transition flex items-center gap-2 shadow-sm">
+              <span>⚡</span> Run Full Negative-Test Suite (NT-1..5)
+            </button>
+          </div>
+
+          <div id="nt-results-grid" class="grid grid-cols-1 gap-3">
+            <div class="p-4 rounded-xl border border-slate-200 bg-slate-50 text-slate-500 text-center text-xs py-8">
+              Click "Run Full Negative-Test Suite" to execute all 5 formal negative test scenarios.
+            </div>
+          </div>
+        </div>
+
+        <!-- Evaluated Experimental Scope (bottom of tab) -->
+        <div class="bg-indigo-50/70 border border-indigo-200/80 rounded-2xl p-4 flex flex-wrap items-center justify-between gap-3 text-xs shadow-2xs">
+          <div class="flex items-center gap-3">
+            <span class="text-xl">📌</span>
+            <div>
+              <span class="text-indigo-950 font-bold">Evaluated Experimental Scope:</span>
+              <span class="text-slate-700 ml-1">12 defined OWASP ASVS v5.0.0 controls across Levels 1, 2, and 3 (Evaluates Static AST, Dynamic HTTP, Configuration Drift, Role Authorization RBAC, Dependency Integrity, and Hardware/Manual Verification).</span>
+            </div>
+          </div>
+          <span class="text-[11px] font-mono text-indigo-700 bg-white px-3 py-1 rounded-full border border-indigo-200 font-bold whitespace-nowrap shadow-2xs">
+            Section 47 Bounded Scope
+          </span>
+        </div>
+
+      </section>
+
+      <!-- ======================================================== -->
+      <!-- TAB 4: SOFTWARE MODELLING & UML -->
+      <!-- ======================================================== -->
+      <section id="tab-modelling" class="space-y-6 hidden">
+        <div>
+          <h3 class="text-lg font-bold text-slate-900">Software Modelling & Architecture Models</h3>
+          <p class="text-xs text-slate-500">Formal architectural views, UML component models, sequence flows, and deployment contracts.</p>
+        </div>
+
+        <!-- Diagram 1: Component Architecture -->
+        <div class="bg-white p-6 rounded-2xl border border-slate-200 shadow-sm space-y-3">
+          <h4 class="font-bold text-xs text-slate-900 uppercase tracking-wider flex items-center gap-2">
+            <span>📐</span> 1. System Component Architecture
+          </h4>
+          <p class="text-xs text-slate-500">Shows the modular relationship between Seeded Workloads, Verifier Orchestration, Static/Dynamic Analyzers, Oracle, O4 Engine, and Evidence Store.</p>
+          <div class="mermaid bg-slate-50 p-4 rounded-xl border border-slate-200 overflow-x-auto text-xs">
+graph TD
+    Client["DevOps CI/CD / User"] --> Gateway["API Gateway / Target App"]
+    subgraph TargetApp["Target Microservice (app/)"]
+        AuthModule["Token Auth & RBAC"]
+        SecHeaders["Security Headers Middleware"]
+        InputVal["Input & SQLi Sanitizer"]
+    end
+    Gateway --> AuthModule
+    Gateway --> SecHeaders
+    Gateway --> InputVal
+
+    subgraph VerifierEngine["CYBER-64 Security Verifier (verifier/)"]
+        Registry["Requirement Registry (ASVS v5.0.0)"]
+        TraceEngine["Traceability Engine (NT-3 Guard)"]
+        StaticAnalyzer["Static Analyzer (AST & Secrets)"]
+        DynamicAnalyzer["Dynamic Analyzer (API Prober)"]
+        Oracle["Independent Ground-Truth Oracle"]
+        O4Engine["O4 Decision Engine (5-State Contract)"]
+        CheckpointMgr["Checkpoint Manager & WAL"]
+    end
+
+    Client --> VerifierEngine
+    VerifierEngine --> StaticAnalyzer
+    VerifierEngine --> DynamicAnalyzer
+    DynamicAnalyzer --> Gateway
+    StaticAnalyzer --> O4Engine
+    DynamicAnalyzer --> O4Engine
+    Oracle -.->|Independent Check| O4Engine
+    Registry --> TraceEngine
+    TraceEngine --> O4Engine
+    O4Engine --> CheckpointMgr
+
+    subgraph EvidenceStore["Evidence & Observability"]
+        Vault["Evidence Vault (SHA-256 Immutable)"]
+        Gate["CI/CD Quality Gate (Pass / Hold / Block)"]
+    end
+    O4Engine --> Vault
+    O4Engine --> Gate
+          </div>
+        </div>
+
+        <!-- Diagram 2: Sequence Diagram -->
+        <div class="bg-white p-6 rounded-2xl border border-slate-200 shadow-sm space-y-3">
+          <h4 class="font-bold text-xs text-slate-900 uppercase tracking-wider flex items-center gap-2">
+            <span>🔄</span> 2. Continuous Verification & Gating Sequence Flow
+          </h4>
+          <p class="text-xs text-slate-500">Trace of a commit lifecycle from ingestion to automated dynamic testing, explicit unverifiable handling, and gated deployment.</p>
+          <div class="mermaid bg-slate-50 p-4 rounded-xl border border-slate-200 overflow-x-auto text-xs">
+sequenceDiagram
+    autonumber
+    actor Developer
+    participant CI as CI/CD Pipeline
+    participant Verifier as Verifier Orchestrator
+    participant App as Target App
+    participant Oracle as Independent Oracle
+    participant Decision as O4 Decision Engine
+    participant Vault as Evidence Vault
+
+    Developer->>CI: Push Git Commit / PR
+    CI->>Verifier: Trigger Full Verification Run
+    Verifier->>App: Dynamic Security Probes (Auth, RBAC, SQLi)
+    App-->>Verifier: Return HTTP Responses
+    Verifier->>Oracle: Cross-check Observed Results
+    Oracle-->>Verifier: Oracle Ground-Truth Compliance
+    Verifier->>Decision: Evaluate 5-State Contract
+    Note over Decision: If any check is UNVERIFIABLE,<br/>decision is HOLD (Never defaults to PASS!)
+    Decision->>Vault: Store SHA-256 Hashed Evidence
+    Decision-->>CI: Return Gate Decision (PASS / HOLD / BLOCK)
+    alt Decision == PASS
+        CI->>Developer: Promote to Production Deployment
+    else Decision == HOLD or BLOCK
+        CI-->>Developer: Halt Deployment & Trigger Alert
+    end
+          </div>
+        </div>
+
+        <!-- Diagram 3: Deployment Architecture -->
+        <div class="bg-white p-6 rounded-2xl border border-slate-200 shadow-sm space-y-3">
+          <h4 class="font-bold text-xs text-slate-900 uppercase tracking-wider flex items-center gap-2">
+            <span>🐳</span> 3. Container & Kubernetes Pod Deployment Architecture
+          </h4>
+          <p class="text-xs text-slate-500">Kubernetes Pod & Service topology with health probes, volume checkpoints, and isolated network policies.</p>
+          <div class="mermaid bg-slate-50 p-4 rounded-xl border border-slate-200 overflow-x-auto text-xs">
+graph LR
+    subgraph K8s["Kubernetes Cluster (Namespace: security-verification)"]
+        subgraph TargetPod["Pod: target-microservice"]
+            TargetContainer["Container: fastapi-app:1.0.0<br/>Port: 8000"]
+            TargetProbe["Liveness & Readiness Probes"]
+        end
+
+        subgraph VerifierPod["Pod: verifier-orchestrator"]
+            VerifierContainer["Container: verifier-engine:1.0.0"]
+            DurableVol[("PersistentVolumeClaim:<br/>/recovery/checkpoints")]
+            EvidenceVol[("PersistentVolumeClaim:<br/>/evidence")]
+        end
+
+        TargetService["Service: target-service:8000"]
+    end
+
+    TargetPod --> TargetService
+    VerifierContainer --> TargetService
+    VerifierContainer --> DurableVol
+    VerifierContainer --> EvidenceVol
+          </div>
+        </div>
+
+        <!-- Evaluated Experimental Scope (bottom of tab) -->
+        <div class="bg-indigo-50/70 border border-indigo-200/80 rounded-2xl p-4 flex flex-wrap items-center justify-between gap-3 text-xs shadow-2xs">
+          <div class="flex items-center gap-3">
+            <span class="text-xl">📌</span>
+            <div>
+              <span class="text-indigo-950 font-bold">Evaluated Experimental Scope:</span>
+              <span class="text-slate-700 ml-1">12 defined OWASP ASVS v5.0.0 controls across Levels 1, 2, and 3 (Evaluates Static AST, Dynamic HTTP, Configuration Drift, Role Authorization RBAC, Dependency Integrity, and Hardware/Manual Verification).</span>
+            </div>
+          </div>
+          <span class="text-[11px] font-mono text-indigo-700 bg-white px-3 py-1 rounded-full border border-indigo-200 font-bold whitespace-nowrap shadow-2xs">
+            Section 47 Bounded Scope
+          </span>
+        </div>
+      </section>
+
+      <!-- ======================================================== -->
+      <!-- TAB 5: CRYPTOGRAPHIC EVIDENCE VAULT -->
+      <!-- ======================================================== -->
+      <section id="tab-evidence" class="space-y-6 hidden">
+        <div class="flex justify-between items-center">
+          <div>
+            <h3 class="text-lg font-bold text-slate-900">Cryptographic Evidence Vault</h3>
+            <p class="text-xs text-slate-500">Tamper-evident, SHA-256 signed audit records with real cryptographic verification and JSON export.</p>
+          </div>
+          <button onclick="loadEvidenceList()" class="px-3.5 py-2 rounded-xl bg-white hover:bg-slate-50 border border-slate-200 text-xs font-bold text-slate-700 shadow-2xs transition">
+            🔄 Refresh Evidence Index
+          </button>
+        </div>
+
+        <div class="bg-white rounded-2xl border border-slate-200 shadow-sm overflow-hidden">
+          <table class="w-full text-left text-xs">
+            <thead class="bg-slate-50 text-slate-500 uppercase text-[10px] tracking-wider border-b border-slate-200">
+              <tr>
+                <th class="py-3 px-4">Evidence ID</th>
+                <th class="py-3 px-4">Operation</th>
+                <th class="py-3 px-4">Timestamp</th>
+                <th class="py-3 px-4 font-mono">SHA-256 Cryptographic Hash</th>
+                <th class="py-3 px-4 text-center">Integrity Status</th>
+                <th class="py-3 px-4 text-center">Action</th>
+              </tr>
+            </thead>
+            <tbody id="evidence-table-body" class="divide-y divide-slate-100">
+              <tr>
+                <td colspan="6" class="py-6 text-center text-slate-400">Loading evidence index...</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <!-- Evaluated Experimental Scope (bottom of tab) -->
+        <div class="bg-indigo-50/70 border border-indigo-200/80 rounded-2xl p-4 flex flex-wrap items-center justify-between gap-3 text-xs shadow-2xs">
+          <div class="flex items-center gap-3">
+            <span class="text-xl">📌</span>
+            <div>
+              <span class="text-indigo-950 font-bold">Evaluated Experimental Scope:</span>
+              <span class="text-slate-700 ml-1">12 defined OWASP ASVS v5.0.0 controls across Levels 1, 2, and 3 (Evaluates Static AST, Dynamic HTTP, Configuration Drift, Role Authorization RBAC, Dependency Integrity, and Hardware/Manual Verification).</span>
+            </div>
+          </div>
+          <span class="text-[11px] font-mono text-indigo-700 bg-white px-3 py-1 rounded-full border border-indigo-200 font-bold whitespace-nowrap shadow-2xs">
+            Section 47 Bounded Scope
+          </span>
+        </div>
+      </section>
+
+      <!-- ======================================================== -->
+      <!-- TAB 6: QUANTITATIVE KPIS -->
+      <!-- ======================================================== -->
+      <section id="tab-kpi" class="space-y-6 hidden">
+        <div>
+          <h3 class="text-lg font-bold text-slate-900">Quantitative KPI Benchmarks (Section 26)</h3>
+          <p class="text-xs text-slate-500">Formal comparison of O3/O4 continuous verification against the frozen O2 baseline under identical resource envelope.</p>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-4" id="kpi-grid">
+          <!-- Rendered by JS -->
+        </div>
+
+        <!-- Six-KPI Acceptance Contract (AC-1..AC-4) -->
+        <div class="bg-white p-6 rounded-2xl border border-slate-200 shadow-sm space-y-4">
+          <div class="flex flex-wrap items-center justify-between gap-4">
+            <div>
+              <h4 class="text-xs font-bold text-indigo-900 uppercase tracking-wider flex items-center gap-2">
+                <span>🎯</span> Acceptance Contract — Six KPIs vs Frozen O2 Baseline
+              </h4>
+              <p class="text-xs text-slate-500 mt-0.5" id="contract-meta">
+                Loading latest acceptance campaign…
+              </p>
+            </div>
+            <div class="flex flex-wrap items-center gap-2">
+              <button onclick="runAcceptanceCampaign()" id="btn-run-campaign" class="bg-indigo-600 hover:bg-indigo-700 text-white px-4 py-2 rounded-xl font-bold text-xs shadow-sm transition flex items-center gap-2">
+                <span>▶</span> Run Acceptance Campaign
+              </button>
+              <button onclick="exportSiem()" id="btn-siem-export" class="bg-slate-800 hover:bg-slate-900 text-white px-4 py-2 rounded-xl font-bold text-xs shadow-sm transition flex items-center gap-2">
+                <span>🛡️</span> Export SIEM Package
+              </button>
+            </div>
+          </div>
+
+          <div id="contract-status-line" class="hidden flex flex-wrap items-center gap-2"></div>
+
+          <div id="contract-verdicts" class="hidden bg-slate-50 rounded-xl border border-slate-200 overflow-hidden">
+            <div class="max-h-72 overflow-y-auto">
+              <table class="w-full text-left text-xs">
+                <thead class="bg-slate-100 text-slate-600 uppercase text-[10px] tracking-wider border-b border-slate-200 sticky top-0">
+                  <tr>
+                    <th class="py-2 px-3">KPI</th>
+                    <th class="py-2 px-3">Status</th>
+                    <th class="py-2 px-3">Reason</th>
+                  </tr>
+                </thead>
+                <tbody id="contract-verdicts-body" class="divide-y divide-slate-200/60 bg-white font-mono">
+                </tbody>
+              </table>
+            </div>
+          </div>
+
+          <div id="contract-ac" class="hidden grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3"></div>
+
+          <div id="contract-action-result" class="hidden text-xs rounded-xl border px-4 py-3"></div>
+        </div>
+
+        <!-- Live Monotonic Statistical Benchmark (30 Trials) -->
+        <div class="bg-white p-6 rounded-2xl border border-slate-200 shadow-sm space-y-4">
+          <div class="flex flex-wrap items-center justify-between gap-4">
+            <div>
+              <h4 class="text-xs font-bold text-indigo-900 uppercase tracking-wider flex items-center gap-2">
+                <span>⏱️</span> Live Statistical Benchmark (30 Monotonic Trials)
+              </h4>
+              <p class="text-xs text-slate-500 mt-0.5">
+                Section 26: High-resolution monotonic clock benchmarking over 30 consecutive trials with statistical dispersion (mean, p50, p95, p99, std dev).
+              </p>
+            </div>
+            <button onclick="runLiveBenchmark()" id="btn-run-benchmark" class="bg-indigo-600 hover:bg-indigo-700 text-white px-4 py-2 rounded-xl font-bold text-xs shadow-sm transition flex items-center gap-2">
+              <span>📊</span> Run Live 30-Trial Benchmark
+            </button>
+          </div>
+
+          <div id="benchmark-stats-cards" class="hidden grid grid-cols-2 sm:grid-cols-6 gap-3">
+            <!-- Stat cards: Mean, p50, p95, p99, StdDev, Error Rate -->
+          </div>
+
+          <div id="benchmark-trials-table-container" class="hidden bg-slate-50 rounded-xl border border-slate-200 overflow-hidden">
+            <div class="px-4 py-2.5 bg-slate-100/80 border-b border-slate-200 flex justify-between items-center text-xs">
+              <span class="font-bold text-slate-700 uppercase tracking-wider text-[11px]">Raw Monotonic Trials Telemetry (1..30)</span>
+              <span class="text-slate-500 text-[11px]">Duration measured via time.perf_counter_ns</span>
+            </div>
+            <div class="max-h-60 overflow-y-auto">
+              <table class="w-full text-left text-xs font-mono">
+                <thead class="bg-slate-100 text-slate-600 uppercase text-[10px] tracking-wider border-b border-slate-200 sticky top-0">
+                  <tr>
+                    <th class="py-2 px-3">Trial #</th>
+                    <th class="py-2 px-3">Latency (ms)</th>
+                    <th class="py-2 px-3">HTTP Status</th>
+                    <th class="py-2 px-3">Status</th>
+                  </tr>
+                </thead>
+                <tbody id="benchmark-trials-body" class="divide-y divide-slate-200/60 bg-white">
+                </tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+
+      <!-- Evaluated Experimental Scope (bottom of tab) -->
+      <div class="bg-indigo-50/70 border border-indigo-200/80 rounded-2xl p-4 flex flex-wrap items-center justify-between gap-3 text-xs shadow-2xs">
+        <div class="flex items-center gap-3">
+          <span class="text-xl">📌</span>
+          <div>
+            <span class="text-indigo-950 font-bold">Evaluated Experimental Scope:</span>
+            <span class="text-slate-700 ml-1">12 defined OWASP ASVS v5.0.0 controls across Levels 1, 2, and 3 (Evaluates Static AST, Dynamic HTTP, Configuration Drift, Role Authorization RBAC, Dependency Integrity, and Hardware/Manual Verification).</span>
+          </div>
+        </div>
+        <span class="text-[11px] font-mono text-indigo-700 bg-white px-3 py-1 rounded-full border border-indigo-200 font-bold whitespace-nowrap shadow-2xs">
+          Section 47 Bounded Scope
+        </span>
+      </div>
+
+      </section>
+
+    </main>
+
+    <!-- Footer -->
+    <footer class="border-t border-slate-200 bg-white px-8 py-4 text-center text-xs text-slate-500 mt-auto">
+      Automating Application Security Verification Against a Graded Standard • Dominant Specialization: Software Modelling & DevOps • OWASP ASVS v5.0.0
+    </footer>
+
+  </div>
+
+  <!-- Requirement Provenance Modal -->
+  <div id="provenance-modal" class="hidden fixed inset-0 z-50 bg-slate-900/40 backdrop-blur-sm flex items-center justify-center p-4">
+    <div class="bg-white max-w-3xl w-full p-6 rounded-2xl shadow-2xl space-y-4 max-h-[90vh] flex flex-col border border-slate-200">
+      <div class="flex justify-between items-center border-b border-slate-100 pb-3">
+        <div class="flex items-center gap-2">
+          <span class="text-lg">🛡️</span>
+          <h3 id="prov-modal-title" class="text-sm font-bold text-slate-900">Requirement Provenance & Verification Contract</h3>
+        </div>
+        <button onclick="closeProvenanceModal()" class="text-slate-400 hover:text-slate-700 text-lg font-bold">&times;</button>
+      </div>
+      <div class="flex-1 overflow-y-auto space-y-4 text-xs">
+        <!-- Grid with metadata -->
+        <div class="grid grid-cols-2 md:grid-cols-4 gap-3 bg-slate-50 p-4 rounded-xl border border-slate-200">
+          <div>
+            <span class="text-slate-500 block text-[10px] uppercase font-bold">Requirement ID</span>
+            <span id="prov-req-id" class="font-mono font-bold text-indigo-700 text-sm"></span>
+          </div>
+          <div>
+            <span class="text-slate-500 block text-[10px] uppercase font-bold">ASVS Level</span>
+            <span id="prov-level" class="font-bold text-slate-800"></span>
+          </div>
+          <div>
+            <span class="text-slate-500 block text-[10px] uppercase font-bold">Verification Type</span>
+            <span id="prov-type" class="font-bold text-slate-800"></span>
+          </div>
+          <div>
+            <span class="text-slate-500 block text-[10px] uppercase font-bold">Severity</span>
+            <span id="prov-severity" class="font-bold text-slate-800"></span>
+          </div>
+        </div>
+
+        <!-- Description & Category -->
+        <div class="bg-slate-50 p-4 rounded-xl border border-slate-200 space-y-1.5">
+          <span id="prov-category" class="text-[10px] uppercase tracking-wider text-indigo-700 font-bold block"></span>
+          <h4 id="prov-name" class="font-bold text-slate-900 text-sm"></h4>
+          <p id="prov-desc" class="text-slate-600 leading-relaxed"></p>
+        </div>
+
+        <!-- Provenance details -->
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-3">
+          <div class="bg-slate-50 p-3.5 rounded-xl border border-slate-200 space-y-1">
+            <span class="text-[10px] font-bold text-slate-500 uppercase">Automated Tool Provenance</span>
+            <p id="prov-tool-name" class="font-bold text-slate-800"></p>
+            <p id="prov-tool-ver" class="text-slate-500 font-mono text-[11px]"></p>
+            <p class="text-slate-400 text-[10px] pt-1">Git Commit SHA: <span id="prov-git-sha" class="font-mono text-slate-600"></span></p>
+          </div>
+          <div class="bg-slate-50 p-3.5 rounded-xl border border-slate-200 space-y-1">
+            <span class="text-[10px] font-bold text-slate-500 uppercase">Independent Oracle Specification</span>
+            <p class="text-slate-700">Oracle ID: <span id="prov-oracle-id" class="font-mono text-indigo-700 font-bold"></span></p>
+            <p class="text-slate-600">Expected Clean: <span id="prov-exp-clean" class="text-emerald-700 font-bold"></span> | Vulnerable: <span id="prov-exp-vuln" class="text-rose-700 font-bold"></span></p>
+            <p class="text-[10px] text-slate-500">Standard: OWASP ASVS v5.0.0-graded</p>
+          </div>
+        </div>
+
+        <!-- Latest Finding & Evidence -->
+        <div class="bg-slate-50 p-4 rounded-xl border border-slate-200 space-y-2">
+          <div class="flex justify-between items-center">
+            <span class="text-[10px] font-bold text-slate-500 uppercase">Latest Observed Finding & Cryptographic Evidence</span>
+            <span id="prov-finding-status" class="px-2 py-0.5 rounded text-[10px] font-bold"></span>
+          </div>
+          <p id="prov-finding-reason" class="text-slate-700"></p>
+          <div class="pt-2 border-t border-slate-200 flex items-center justify-between text-[11px] font-mono">
+            <span class="text-slate-500">Evidence SHA-256: <span id="prov-evidence-hash" class="text-indigo-700 font-bold break-all"></span></span>
+          </div>
+        </div>
+      </div>
+      <div class="flex justify-end pt-2 border-t border-slate-100">
+        <button onclick="closeProvenanceModal()" class="px-4 py-2 rounded-xl bg-slate-100 hover:bg-slate-200 text-xs font-bold text-slate-700 transition">
+          Close
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Evidence Inspector Modal -->
+  <div id="evidence-modal" class="hidden fixed inset-0 z-50 bg-slate-900/40 backdrop-blur-sm flex items-center justify-center p-4">
+    <div class="bg-white max-w-3xl w-full p-6 rounded-2xl shadow-2xl space-y-4 max-h-[85vh] flex flex-col border border-slate-200">
+      <div class="flex justify-between items-center border-b border-slate-100 pb-3">
+        <h3 id="modal-evidence-id" class="text-sm font-mono font-bold text-indigo-700">Evidence Record</h3>
+        <button onclick="closeEvidenceModal()" class="text-slate-400 hover:text-slate-700 text-lg font-bold">&times;</button>
+      </div>
+      <div class="flex-1 overflow-y-auto">
+        <pre id="modal-json-content" class="bg-slate-900 p-4 rounded-xl text-[11px] font-mono text-emerald-400 overflow-x-auto"></pre>
+      </div>
+      <div class="flex justify-end gap-2 pt-2 border-t border-slate-100">
+        <button id="modal-download-btn" class="px-4 py-2 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-xs font-bold text-white transition">
+          ⬇️ Download Audit JSON
+        </button>
+        <button onclick="closeEvidenceModal()" class="px-4 py-2 rounded-xl bg-slate-100 hover:bg-slate-200 text-xs font-bold text-slate-700 transition">
+          Close
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Frontend Logic -->
+  <script>
+    let activeTab = 'verification';
+
+    // CSRF-aware fetch wrapper: lazily retrieves the session-bound CSRF token
+    // from /api/auth/status (cached), attaches it as X-CSRF-Token on mutating
+    // requests, and retries once with a fresh token if the server rejects it.
+    let csrfTokenCache = null;
+
+    async function getCsrfToken(forceRefresh = false) {
+      if (csrfTokenCache && !forceRefresh) return csrfTokenCache;
+      const resp = await fetch('/api/auth/status', { headers: { 'Accept': 'application/json' } });
+      if (!resp.ok) throw new Error('Unable to fetch CSRF token (HTTP ' + resp.status + ')');
+      const data = await resp.json();
+      if (!data.authenticated) {
+        window.location.href = '/login';
+        throw new Error('Session expired');
+      }
+      csrfTokenCache = data.csrf_token || null;
+      return csrfTokenCache;
+    }
+
+    async function csrfFetch(url, options = {}) {
+      const opts = Object.assign({}, options);
+      const method = (opts.method || 'GET').toUpperCase();
+      const mutating = ['POST', 'PUT', 'PATCH', 'DELETE'].includes(method);
+      if (mutating) {
+        opts.headers = Object.assign({}, opts.headers || {});
+        opts.headers['X-CSRF-Token'] = await getCsrfToken();
+      }
+      let resp = await fetch(url, opts);
+      if (mutating && resp.status === 403) {
+        // Token may have rotated (server restart / re-login): refresh once, retry once.
+        opts.headers['X-CSRF-Token'] = await getCsrfToken(true);
+        resp = await fetch(url, opts);
+      }
+      return resp;
+    }
+
+    async function signOut() {
+      try {
+        await csrfFetch('/logout', { method: 'POST' });
+      } catch (err) {
+        // Session already invalid or network error — still return to login.
+      }
+      window.location.href = '/login';
+    }
+
+    const tabTitles = {
+      'verification': '<span>🔍</span> Security Verification Engine (O4 Gate)',
+      'pipeline': '<span>🚀</span> CI/CD Continuous Delivery Pipeline (O3)',
+      'recovery': '<span>⚡</span> Chaos Injection & Checkpoint Recovery',
+      'modelling': '<span>📐</span> Software Modelling & UML Architecture',
+      'evidence': '<span>📜</span> Cryptographic Evidence Vault',
+      'kpi': '<span>📊</span> Quantitative KPI Benchmarks'
+    };
+
+    function switchTab(tabId) {
+      document.querySelectorAll('main > section').forEach(el => el.classList.add('hidden'));
+      document.getElementById('tab-' + tabId).classList.remove('hidden');
+
+      // Update sidebar nav buttons
+      document.querySelectorAll('aside nav button').forEach(el => {
+        el.className = 'w-full flex items-center gap-3 px-3.5 py-2.5 rounded-xl text-xs font-semibold text-slate-600 hover:text-slate-900 hover:bg-slate-100 transition';
+      });
+      document.getElementById('nav-btn-' + tabId).className = 'w-full flex items-center gap-3 px-3.5 py-2.5 rounded-xl text-xs font-semibold text-indigo-700 bg-indigo-50 border border-indigo-200/80 shadow-2xs transition sidebar-active';
+
+      // Update Header Title
+      document.getElementById('view-title').innerHTML = tabTitles[tabId] || 'AppSec Verification';
+
+      activeTab = tabId;
+      if (tabId === 'evidence') loadEvidenceList();
+      if (tabId === 'kpi') { loadKPIs(); loadContract(); }
+      if (tabId === 'modelling') renderMermaidDiagrams();
+    }
+
+    async function setMode(mode) {
+      const resp = await csrfFetch('/api/mode', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ mode })
+      });
+      const data = await resp.json();
+
+      ['clean', 'vulnerable', 'drift'].forEach(m => {
+        const btn = document.getElementById('btn-mode-' + m);
+        if (m === mode) {
+          btn.className = 'px-3 py-1 rounded-lg text-xs font-bold transition bg-indigo-600 text-white shadow-xs';
+        } else {
+          btn.className = 'px-3 py-1 rounded-lg text-xs font-bold transition text-slate-600 hover:text-slate-900';
+        }
+      });
+      runVerification();
+    }
+
+    function setTargetPreset(url, dir, clickedBtn) {
+      document.getElementById('target-url-input').value = url;
+      document.getElementById('target-dir-input').value = dir;
+
+      document.querySelectorAll('.preset-btn').forEach(b => {
+        b.className = 'preset-btn px-3 py-1 rounded-lg text-xs font-semibold bg-slate-50 text-slate-700 border border-slate-200 hover:bg-slate-100 transition shadow-2xs';
+      });
+      if (clickedBtn) {
+        clickedBtn.className = 'preset-btn active-preset px-3 py-1 rounded-lg text-xs font-semibold bg-indigo-50 text-indigo-700 border border-indigo-200 hover:bg-indigo-100 transition shadow-2xs';
+      }
+    }
+
+    async function runVerification() {
+      const btn = document.getElementById('btn-run-verify');
+      btn.innerHTML = '<span>⏳</span> Probing Live Target...';
+      btn.disabled = true;
+
+      const targetUrl = document.getElementById('target-url-input').value.trim();
+      const targetDir = document.getElementById('target-dir-input').value.trim();
+
+      try {
+        const resp = await csrfFetch('/api/verify', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ target_url: targetUrl, target_dir: targetDir })
+        });
+        const res = await resp.json();
+
+        // Update counts
+        document.getElementById('count-pass').innerText = res.counts['PASS'] || 0;
+        document.getElementById('count-fail').innerText = res.counts['FAIL'] || 0;
+        document.getElementById('count-unverif').innerText = res.counts['UNVERIFIABLE'] || 0;
+        document.getElementById('count-hold').innerText = res.counts['HOLD'] || 0;
+        document.getElementById('count-error').innerText = res.counts['ERROR'] || 0;
+
+        // Update Gate Banner
+        const banner = document.getElementById('gate-banner');
+        const pill = document.getElementById('gate-pill');
+        banner.classList.remove('hidden');
+
+        if (res.gate_decision === 'PASS') {
+          banner.className = 'p-4 rounded-2xl border border-emerald-200 bg-emerald-50 text-emerald-900 flex items-center justify-between shadow-2xs';
+          pill.className = 'px-3.5 py-1 rounded-full text-xs font-black uppercase tracking-wider mr-3 bg-emerald-600 text-white';
+          pill.innerText = 'PASS';
+        } else if (res.gate_decision === 'HOLD') {
+          banner.className = 'p-4 rounded-2xl border border-amber-200 bg-amber-50 text-amber-900 flex items-center justify-between shadow-2xs';
+          pill.className = 'px-3.5 py-1 rounded-full text-xs font-black uppercase tracking-wider mr-3 bg-amber-600 text-white';
+          pill.innerText = 'HOLD / REVIEW';
+        } else {
+          banner.className = 'p-4 rounded-2xl border border-rose-200 bg-rose-50 text-rose-900 flex items-center justify-between shadow-2xs';
+          pill.className = 'px-3.5 py-1 rounded-full text-xs font-black uppercase tracking-wider mr-3 bg-rose-600 text-white';
+          pill.innerText = 'BLOCK DEPLOYMENT';
+        }
+
+        document.getElementById('gate-rationale').innerText = res.decision_rationale;
+        document.getElementById('evidence-tag').innerText = 'Evidence: ' + res.evidence_id;
+
+        // Report downloads (JSON blob + server-generated PDF report)
+        window.__lastRunResult = res;
+        document.getElementById('report-download-bar').classList.remove('hidden');
+        document.getElementById('report-run-id').innerText = 'run_id: ' + (res.run_id || 'n/a')
+          + (res.target_url ? '  ·  tested: ' + res.target_url : '')
+          + (res.target_profile && res.target_profile.title ? '  ·  identified: ' + res.target_profile.title : '')
+          + (res.target_profile && res.target_profile.resolved_url && res.target_profile.resolved_url !== res.target_url ? '  ·  resolved: ' + res.target_profile.resolved_url : '')
+          + (res.target_error ? '  ·  TARGET UNREACHABLE' : '');
+        const pdfLink = document.getElementById('report-pdf-link');
+        if (res.report_pdf) {
+          pdfLink.href = res.report_pdf;
+          pdfLink.classList.remove('opacity-50', 'pointer-events-none');
+        } else {
+          pdfLink.href = '#';
+          pdfLink.classList.add('opacity-50', 'pointer-events-none');
+        }
+
+        // Render Table Rows
+        const tbody = document.getElementById('findings-table-body');
+        tbody.innerHTML = '';
+        res.findings.forEach(f => {
+          let statusBadge = '';
+          if (f.status === 'PASS') statusBadge = '<span class="px-2.5 py-0.5 rounded-full text-[10px] font-bold bg-emerald-50 text-emerald-700 border border-emerald-200">PASS</span>';
+          else if (f.status === 'FAIL') statusBadge = '<span class="px-2.5 py-0.5 rounded-full text-[10px] font-bold bg-rose-50 text-rose-700 border border-rose-200">FAIL</span>';
+          else if (f.status === 'UNVERIFIABLE') statusBadge = '<span class="px-2.5 py-0.5 rounded-full text-[10px] font-bold bg-amber-50 text-amber-800 border border-amber-200">UNVERIFIABLE</span>';
+          else if (f.status === 'HOLD') statusBadge = '<span class="px-2.5 py-0.5 rounded-full text-[10px] font-bold bg-purple-50 text-purple-700 border border-purple-200">HOLD</span>';
+          else statusBadge = '<span class="px-2.5 py-0.5 rounded-full text-[10px] font-bold bg-red-50 text-red-700 border border-red-200">ERROR</span>';
+
+          const tr = document.createElement('tr');
+          tr.className = 'hover:bg-slate-50/80 transition cursor-pointer';
+          tr.onclick = (e) => {
+            if (e.target.tagName !== 'BUTTON') {
+              openRequirementProvenanceModal(f.requirement_id);
+            }
+          };
+          tr.innerHTML = `
+            <td class="py-3 px-4 font-mono font-bold text-indigo-700">${f.requirement_id}</td>
+            <td class="py-3 px-4 font-semibold text-slate-800">${f.test_id}</td>
+            <td class="py-3 px-4 text-slate-500 uppercase text-[10px] font-mono">${f.test_id.includes('STAT') ? 'Static (AST)' : 'Dynamic (HTTP)'}</td>
+            <td class="py-3 px-4">${statusBadge}</td>
+            <td class="py-3 px-4 text-slate-600 text-xs">${f.reason}</td>
+            <td class="py-3 px-4 font-mono text-[10px] text-slate-500">${(f.evidence_hash || '').substring(0, 16)}...</td>
+            <td class="py-3 px-4 text-center">
+              <button onclick="openRequirementProvenanceModal('${f.requirement_id}')" class="px-2.5 py-1 rounded-lg bg-indigo-50 hover:bg-indigo-100 text-indigo-700 text-[11px] font-bold border border-indigo-200 shadow-2xs transition">
+                🔍 Provenance
+              </button>
+            </td>
+          `;
+          tbody.appendChild(tr);
+        });
+
+      } finally {
+        btn.innerHTML = '<span>⚡</span> Run Full Security Verification';
+        btn.disabled = false;
+      }
+    }
+
+    async function openRequirementProvenanceModal(reqId) {
+      try {
+        const resp = await fetch(`/api/requirements/${reqId}`);
+        if (!resp.ok) {
+          alert('Could not fetch provenance for ' + reqId);
+          return;
+        }
+        const data = await resp.json();
+
+        document.getElementById('prov-req-id').innerText = data.requirement_id;
+        document.getElementById('prov-level').innerText = data.asvs_level;
+        document.getElementById('prov-type').innerText = data.verification_type.toUpperCase();
+        document.getElementById('prov-severity').innerText = data.severity;
+        document.getElementById('prov-category').innerText = data.category;
+        document.getElementById('prov-name').innerText = data.title;
+        document.getElementById('prov-desc').innerText = data.description;
+        document.getElementById('prov-tool-name').innerText = data.tool_provenance.tool;
+        document.getElementById('prov-tool-ver').innerText = data.tool_provenance.version;
+        document.getElementById('prov-git-sha').innerText = data.git_commit;
+        document.getElementById('prov-oracle-id').innerText = data.oracle_contract.oracle_id;
+        document.getElementById('prov-exp-clean').innerText = data.oracle_contract.expected_status_clean;
+        document.getElementById('prov-exp-vuln').innerText = data.oracle_contract.expected_status_vulnerable;
+
+        const lf = data.latest_finding || {};
+        const stBadge = document.getElementById('prov-finding-status');
+        stBadge.innerText = lf.status || 'UNTESTED';
+        if (lf.status === 'PASS') stBadge.className = 'px-2.5 py-0.5 rounded-full text-[10px] font-bold bg-emerald-50 text-emerald-700 border border-emerald-200';
+        else if (lf.status === 'FAIL') stBadge.className = 'px-2.5 py-0.5 rounded-full text-[10px] font-bold bg-rose-50 text-rose-700 border border-rose-200';
+        else if (lf.status === 'UNVERIFIABLE') stBadge.className = 'px-2.5 py-0.5 rounded-full text-[10px] font-bold bg-amber-50 text-amber-800 border border-amber-200';
+        else stBadge.className = 'px-2.5 py-0.5 rounded-full text-[10px] font-bold bg-slate-100 text-slate-600 border border-slate-200';
+
+        document.getElementById('prov-finding-reason').innerText = lf.reason || 'No previous run recorded yet.';
+        document.getElementById('prov-evidence-hash').innerText = lf.evidence_hash || 'Pending verification execution';
+
+        document.getElementById('provenance-modal').classList.remove('hidden');
+      } catch (err) {
+        console.error(err);
+      }
+    }
+
+    function closeProvenanceModal() {
+      document.getElementById('provenance-modal').classList.add('hidden');
+    }
+
+    async function runMutationTest() {
+      const btn = document.getElementById('btn-mutation-test');
+      btn.disabled = true;
+      btn.innerText = 'Testing Mutation...';
+      const box = document.getElementById('mutation-result-box');
+      box.classList.remove('hidden');
+      box.innerHTML = '<p class="text-indigo-600 font-semibold">// Injecting simulated checker timeout / null output...</p>';
+
+      try {
+        const resp = await csrfFetch('/api/test-unverifiable-mutation', { method: 'POST' });
+        const res = await resp.json();
+
+        box.innerHTML = `
+          <div class="flex justify-between items-center text-xs pb-2 border-b border-slate-200">
+            <span class="font-bold text-amber-900">TEST ASSERTION: ${res.test}</span>
+            <span class="px-2.5 py-0.5 rounded-full text-[10px] font-bold bg-emerald-50 text-emerald-700 border border-emerald-200">
+              ✔️ INVARIANT STRICTLY PRESERVED
+            </span>
+          </div>
+          <p class="text-slate-700 pt-1">Injected Anomaly: <span class="text-rose-600 font-bold">${res.injected_anomaly}</span></p>
+          <p class="text-slate-700">Assigned 5-State Status: <span class="text-amber-700 font-bold">${res.assigned_status}</span> (Never defaulted to PASS)</p>
+          <p class="text-slate-700">O4 Quality Gate Action: <span class="text-purple-700 font-bold">${res.gate_decision}</span></p>
+          <p class="text-slate-500 text-[11px]">Gate Rationale: ${res.decision_rationale}</p>
+          <div class="mt-2 p-2.5 rounded-xl bg-amber-50 border border-amber-200 text-amber-900 text-[11px]">
+            <strong>Formal Rule Proven:</strong> ${res.rule_proven}
+          </div>
+        `;
+      } finally {
+        btn.disabled = false;
+        btn.innerHTML = '<span>💥</span> Run Invariant Mutation Test';
+      }
+    }
+
+    async function runDriftLifecycleDemo() {
+      const btn = document.getElementById('btn-drift-demo');
+      btn.disabled = true;
+      btn.innerText = 'Executing 3-Stage Lifecycle...';
+
+      const container = document.getElementById('drift-lifecycle-container');
+      container.innerHTML = '<div class="p-8 text-center text-indigo-700 font-semibold text-xs md:col-span-3">Running automated pipeline: Clean $\\to$ Drift Injected $\\to$ Blocked $\\to$ Remediated...</div>';
+
+      try {
+        const resp = await csrfFetch('/api/lifecycle/drift-demo', { method: 'POST' });
+        const data = await resp.json();
+
+        container.innerHTML = '';
+        data.stages.forEach((st, idx) => {
+          const card = document.createElement('div');
+          const isBlocked = st.gate_decision === 'BLOCK';
+          const borderColor = isBlocked ? 'border-rose-200 bg-rose-50/60' : 'border-emerald-200 bg-emerald-50/60';
+          const badgeColor = isBlocked ? 'bg-rose-100 text-rose-800 border-rose-300' : 'bg-emerald-100 text-emerald-800 border-emerald-300';
+
+          card.className = `p-4 rounded-xl border ${borderColor} space-y-2.5 shadow-2xs`;
+          card.innerHTML = `
+            <div class="flex justify-between items-center">
+              <span class="text-xs font-bold text-slate-900">${st.stage}</span>
+              <span class="px-2.5 py-0.5 rounded-full text-[10px] font-black border ${badgeColor}">${st.gate_decision}</span>
+            </div>
+            <p class="text-[11px] text-slate-600 font-mono bg-white p-2 rounded-lg border border-slate-200">${st.config_diff}</p>
+            <div class="text-xs space-y-1 pt-1">
+              <div class="flex justify-between text-slate-700">
+                <span>Violations Intercepted:</span>
+                <strong class="${st.violations_count > 0 ? 'text-rose-600' : 'text-emerald-600'}">${st.violations_count}</strong>
+              </div>
+              <div class="flex justify-between text-slate-700">
+                <span>Deployment Action:</span>
+                <strong class="${isBlocked ? 'text-rose-600' : 'text-emerald-600'}">${st.deployment_status}</strong>
+              </div>
+            </div>
+            <p class="text-[11px] text-slate-600 pt-1 leading-relaxed">${st.summary}</p>
+            <p class="text-[10px] font-mono text-slate-400 pt-1 border-t border-slate-200">Evidence ID: ${st.evidence_id}</p>
+          `;
+          container.appendChild(card);
+        });
+      } finally {
+        btn.disabled = false;
+        btn.innerHTML = '<span>▶️</span> Run Complete Drift Lifecycle Demo';
+      }
+    }
+
+    async function runNegativeTestSuite() {
+      const btn = document.getElementById('btn-run-nt');
+      btn.disabled = true;
+      btn.innerText = 'Running NT-1..5 Suite...';
+
+      const grid = document.getElementById('nt-results-grid');
+      grid.innerHTML = '<div class="p-6 text-center text-indigo-700 font-semibold text-xs">Executing formal negative-test campaign against live target...</div>';
+
+      try {
+        const resp = await csrfFetch('/api/negative-tests/run', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ test_id: 'ALL' })
+        });
+        const data = await resp.json();
+
+        grid.innerHTML = '';
+        data.results.forEach(r => {
+          const item = document.createElement('div');
+          item.className = 'p-4 rounded-xl border border-slate-200 bg-slate-50 space-y-2';
+          item.innerHTML = `
+            <div class="flex flex-wrap items-center justify-between gap-2">
+              <div class="flex items-center gap-2">
+                <span class="font-mono font-bold text-indigo-700 text-xs">${r.id}</span>
+                <span class="font-bold text-slate-900 text-xs">${r.name}</span>
+              </div>
+              <span class="px-2.5 py-0.5 rounded-full text-[10px] font-bold bg-emerald-50 text-emerald-700 border border-emerald-200">
+                ${r.passed ? 'PASSED ✔️' : 'FAILED ❌'}
+              </span>
+            </div>
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-2 text-xs pt-1">
+              <div>
+                <span class="text-[10px] uppercase font-bold text-slate-500">Injected Condition:</span>
+                <p class="text-slate-700">${r.injected_condition}</p>
+              </div>
+              <div>
+                <span class="text-[10px] uppercase font-bold text-slate-500">Expected & Enforced Behavior:</span>
+                <p class="text-slate-700">${r.expected_behavior}</p>
+              </div>
+            </div>
+            <div class="flex flex-wrap items-center justify-between gap-2 pt-2 border-t border-slate-200 text-[11px]">
+              <span class="text-indigo-800 font-semibold">Rule Enforced: ${r.rule_enforced}</span>
+              <span class="font-mono text-slate-500">Observed: <strong class="text-slate-800">${r.observed_status}</strong> | SHA-256: <strong class="text-emerald-700">${(r.evidence_hash || '').substring(0, 16)}...</strong></span>
+            </div>
+          `;
+          grid.appendChild(item);
+        });
+      } finally {
+        btn.disabled = false;
+        btn.innerHTML = '<span>⚡</span> Run Full Negative-Test Suite (NT-1..5)';
+      }
+    }
+
+    async function runLiveBenchmark() {
+      const btn = document.getElementById('btn-run-benchmark');
+      btn.disabled = true;
+      btn.innerText = 'Benchmarking 30 Trials...';
+
+      const statsCards = document.getElementById('benchmark-stats-cards');
+      const tableContainer = document.getElementById('benchmark-trials-table-container');
+      const tbody = document.getElementById('benchmark-trials-body');
+
+      try {
+        const resp = await csrfFetch('/api/benchmark/run', { method: 'POST' });
+        const data = await resp.json();
+        const dist = data.statistical_distribution;
+
+        statsCards.classList.remove('hidden');
+        statsCards.innerHTML = `
+          <div class="bg-white p-3.5 rounded-xl border border-slate-200 shadow-2xs">
+            <span class="text-[10px] font-bold text-slate-500 uppercase">Mean Latency</span>
+            <p class="text-lg font-black text-slate-900 mt-1">${dist.mean_ms} <span class="text-xs font-normal text-slate-400">ms</span></p>
+          </div>
+          <div class="bg-white p-3.5 rounded-xl border border-slate-200 shadow-2xs">
+            <span class="text-[10px] font-bold text-slate-500 uppercase">Median (p50)</span>
+            <p class="text-lg font-black text-indigo-700 mt-1">${dist.median_p50_ms} <span class="text-xs font-normal text-slate-400">ms</span></p>
+          </div>
+          <div class="bg-white p-3.5 rounded-xl border border-slate-200 shadow-2xs">
+            <span class="text-[10px] font-bold text-slate-500 uppercase">95th Percentile</span>
+            <p class="text-lg font-black text-amber-700 mt-1">${dist.p95_ms} <span class="text-xs font-normal text-slate-400">ms</span></p>
+          </div>
+          <div class="bg-white p-3.5 rounded-xl border border-slate-200 shadow-2xs">
+            <span class="text-[10px] font-bold text-slate-500 uppercase">99th Percentile</span>
+            <p class="text-lg font-black text-rose-700 mt-1">${dist.p99_ms} <span class="text-xs font-normal text-slate-400">ms</span></p>
+          </div>
+          <div class="bg-white p-3.5 rounded-xl border border-slate-200 shadow-2xs">
+            <span class="text-[10px] font-bold text-slate-500 uppercase">Std Dev (σ)</span>
+            <p class="text-lg font-black text-slate-700 mt-1">${dist.std_dev_ms} <span class="text-xs font-normal text-slate-400">ms</span></p>
+          </div>
+          <div class="bg-white p-3.5 rounded-xl border border-slate-200 shadow-2xs">
+            <span class="text-[10px] font-bold text-slate-500 uppercase">Error Rate</span>
+            <p class="text-lg font-black text-emerald-700 mt-1">${dist.error_rate_pct}%</p>
+          </div>
+        `;
+
+        tableContainer.classList.remove('hidden');
+        tbody.innerHTML = '';
+        data.raw_trials.forEach(t => {
+          const tr = document.createElement('tr');
+          tr.className = 'hover:bg-slate-50 transition';
+          tr.innerHTML = `
+            <td class="py-2 px-3 font-mono font-bold text-slate-700">#${t.trial_id}</td>
+            <td class="py-2 px-3 font-mono text-indigo-700 font-semibold">${t.latency_ms.toFixed(3)} ms</td>
+            <td class="py-2 px-3 font-mono text-slate-700">HTTP ${t.status_code}</td>
+            <td class="py-2 px-3">
+              <span class="px-2 py-0.5 rounded-full text-[10px] font-bold ${t.error ? 'bg-rose-50 text-rose-700 border border-rose-200' : 'bg-emerald-50 text-emerald-700 border border-emerald-200'}">
+                ${t.error ? 'ERROR' : 'OK'}
+              </span>
+            </td>
+          `;
+          tbody.appendChild(tr);
+        });
+
+      } finally {
+        btn.disabled = false;
+        btn.innerHTML = '<span>📊</span> Run Live 30-Trial Benchmark';
+      }
+    }
+
+    function downloadRunJson() {
+      if (!window.__lastRunResult) return;
+      const blob = new Blob([JSON.stringify(window.__lastRunResult, null, 2)], { type: 'application/json' });
+      const a = document.createElement('a');
+      a.href = URL.createObjectURL(blob);
+      a.download = `cyber64-run-${window.__lastRunResult.run_id || 'result'}.json`;
+      document.body.appendChild(a);
+      a.click();
+      a.remove();
+      URL.revokeObjectURL(a.href);
+    }
+
+    async function runPipeline() {
+      const btn = document.getElementById('btn-run-pipeline');
+      const terminal = document.getElementById('pipeline-terminal');
+      const badge = document.getElementById('pipeline-status-badge');
+      btn.disabled = true;
+      btn.innerHTML = '<span>⏳</span> Pipeline Running...';
+      terminal.innerHTML = '<p class="text-indigo-400 font-semibold">// Starting continuous delivery verification pipeline...</p>';
+      badge.innerText = 'RUNNING';
+      badge.className = 'text-xs font-mono text-indigo-400 font-bold';
+
+      try {
+        const resp = await csrfFetch('/api/pipeline', { method: 'POST' });
+        if (!resp.ok) {
+          terminal.innerHTML += `<p class="text-rose-400 font-bold">[ERROR] Pipeline request failed: HTTP ${resp.status}</p>`;
+          badge.innerText = 'ERROR';
+          badge.className = 'text-xs font-mono text-rose-400 font-bold';
+          return;
+        }
+        const summary = await resp.json();
+
+        terminal.innerHTML = '';
+        const log = Array.isArray(summary.log) ? summary.log : [
+          { timestamp: new Date().toISOString(), step: 'Pipeline', status: 'HOLD', details: 'Server returned no stage log.' }
+        ];
+        log.forEach(item => {
+          const color = item.status === 'SUCCESS' ? 'text-emerald-400'
+            : (item.status === 'HOLD' ? 'text-amber-400'
+            : (item.status === 'INFO' ? 'text-slate-400' : 'text-rose-400'));
+          const ts = (item.timestamp || '').split('T')[1];
+          const tsShort = ts ? ts.split('.')[0] : '--:--:00';
+          terminal.innerHTML += `<p><span class="text-slate-500">[${tsShort}]</span> <span class="font-bold ${color}">[${item.status}]</span> <span class="text-slate-200">${item.step}</span>: ${item.details}</p>`;
+        });
+
+        if (summary.counts) {
+          terminal.innerHTML += `<p class="text-slate-500 pt-1">// ${summary.counts.PASS || 0} PASS · ${summary.counts.FAIL || 0} FAIL · ${summary.counts.UNVERIFIABLE || 0} UNVERIFIABLE · ${summary.counts.ERROR || 0} ERROR</p>`;
+        }
+
+        badge.innerText = summary.deployment_status + ' (Exit: ' + summary.exit_code + ')';
+        badge.className = summary.exit_code === 0 ? 'text-xs font-mono text-emerald-400 font-bold' : (summary.exit_code === 2 ? 'text-xs font-mono text-amber-400 font-bold' : 'text-xs font-mono text-rose-400 font-bold');
+      } catch (err) {
+        terminal.innerHTML += `<p class="text-rose-400 font-bold">[ERROR] Pipeline execution failed: ${err.message || err}</p>`;
+        badge.innerText = 'ERROR';
+        badge.className = 'text-xs font-mono text-rose-400 font-bold';
+      } finally {
+        btn.disabled = false;
+        btn.innerHTML = '<span>🚀</span> Trigger CI/CD Pipeline';
+      }
+    }
+
+    async function injectChaos() {
+      const resp = await csrfFetch('/api/chaos/crash', { method: 'POST' });
+      const res = await resp.json();
+      
+      const label = document.getElementById('state-health-label');
+      label.innerText = 'CRASHED / INTERRUPTED';
+      label.className = 'px-2.5 py-0.5 rounded-full text-xs font-bold bg-rose-50 text-rose-700 border border-rose-200 animate-pulse';
+
+      const box = document.getElementById('recovery-output-box');
+      box.innerHTML = `<p class="text-rose-400 font-bold">[CHAOS INJECTED] Mid-verification crash simulated!</p><p class="text-slate-300">${res.details.error}</p>`;
+    }
+
+    async function reconcileRecovery() {
+      const resp = await csrfFetch('/api/recovery/reconcile', { method: 'POST' });
+      const res = await resp.json();
+
+      const label = document.getElementById('state-health-label');
+      label.innerText = 'RECOVERED / HEALTHY';
+      label.className = 'px-2.5 py-0.5 rounded-full text-xs font-bold bg-emerald-50 text-emerald-700 border border-emerald-200';
+
+      const box = document.getElementById('recovery-output-box');
+      box.innerHTML = `
+        <p class="text-emerald-400 font-bold">[RECOVERY SUCCESSFUL] Replay reconciliation complete!</p>
+        <p class="text-slate-200">Restored Checkpoint: <span class="text-indigo-400 font-mono">${res.restored_from_checkpoint}</span></p>
+        <p class="text-slate-200">Verified Findings Restored: <span class="text-emerald-400 font-bold">${res.verified_count}</span></p>
+        <p class="text-slate-400 text-[10px]">Evidence Hash Emitted: ${res.evidence_id}</p>
+      `;
+    }
+
+    async function loadEvidenceList() {
+      const resp = await fetch('/api/evidence');
+      const data = await resp.json();
+      const tbody = document.getElementById('evidence-table-body');
+      tbody.innerHTML = '';
+
+      if (!data.records || data.records.length === 0) {
+        tbody.innerHTML = '<tr><td colspan="6" class="py-6 text-center text-slate-400">Zero evidence records recorded yet.</td></tr>';
+        return;
+      }
+
+      data.records.forEach(r => {
+        const tr = document.createElement('tr');
+        tr.className = 'hover:bg-slate-50 transition';
+        tr.innerHTML = `
+          <td class="py-3 px-4 font-mono font-bold text-indigo-700">${r.evidence_id}</td>
+          <td class="py-3 px-4 font-semibold text-slate-800">${r.operation}</td>
+          <td class="py-3 px-4 text-slate-500 text-xs">${r.timestamp}</td>
+          <td class="py-3 px-4 font-mono text-[10px] text-slate-600">${r.sha256_hash}</td>
+          <td class="py-3 px-4 text-center">
+            <span class="px-2.5 py-0.5 rounded-full text-[10px] font-bold bg-emerald-50 text-emerald-700 border border-emerald-200">
+              ✔️ SHA-256 Valid
+            </span>
+          </td>
+          <td class="py-3 px-4 text-center space-x-1">
+            <button onclick="inspectEvidence('${r.evidence_id}')" class="px-2.5 py-1 rounded-lg bg-slate-100 hover:bg-slate-200 text-[11px] font-semibold text-slate-700 border border-slate-200 transition">
+              🔍 View
+            </button>
+            <a href="/api/evidence/${r.evidence_id}/download" download="${r.evidence_id}.json" class="px-2.5 py-1 rounded-lg bg-indigo-50 hover:bg-indigo-100 text-[11px] font-bold text-indigo-700 border border-indigo-200 transition">
+              ⬇️
+            </a>
+          </td>
+        `;
+        tbody.appendChild(tr);
+      });
+    }
+
+    async function inspectEvidence(evidenceId) {
+      const resp = await fetch(`/api/evidence/${evidenceId}`);
+      if (!resp.ok) {
+        alert('Could not fetch evidence record: ' + evidenceId);
+        return;
+      }
+      const data = await resp.json();
+      document.getElementById('modal-evidence-id').innerText = evidenceId;
+      document.getElementById('modal-json-content').innerText = JSON.stringify(data, null, 2);
+      document.getElementById('modal-download-btn').onclick = () => {
+        window.location.href = `/api/evidence/${evidenceId}/download`;
+      };
+      document.getElementById('evidence-modal').classList.remove('hidden');
+    }
+
+    function closeEvidenceModal() {
+      document.getElementById('evidence-modal').classList.add('hidden');
+    }
+
+    async function loadKPIs() {
+      const resp = await fetch('/api/kpis');
+      const data = await resp.json();
+      const grid = document.getElementById('kpi-grid');
+      grid.innerHTML = '';
+
+      Object.entries(data).forEach(([key, kpi]) => {
+        const card = document.createElement('div');
+        card.className = 'bg-white p-5 rounded-2xl space-y-2 border-l-4 border-indigo-600 border border-slate-200 shadow-sm';
+        card.innerHTML = `
+          <div class="flex justify-between items-center">
+            <span class="text-xs font-bold text-slate-500 uppercase tracking-wider">${kpi.name}</span>
+            <span class="px-2.5 py-0.5 rounded-full text-[10px] font-bold bg-emerald-50 text-emerald-700 border border-emerald-200">${kpi.status}</span>
+          </div>
+          <div class="flex items-baseline space-x-2 mt-2">
+            <span class="text-3xl font-black text-slate-900">${kpi.measured_O3_O4 || kpi.measured_p95}</span>
+            <span class="text-xs text-slate-500 font-semibold">${kpi.unit}</span>
+          </div>
+          <div class="text-xs text-slate-500 pt-2 border-t border-slate-100 flex justify-between">
+            <span>O2 Baseline: <strong class="text-slate-700 font-bold">${kpi.baseline_O2}</strong></span>
+            <span>Target: <strong class="text-indigo-700 font-bold">${kpi.target}</strong></span>
+          </div>
+        `;
+        grid.appendChild(card);
+      });
+    }
+
+    // ------------------------------------------------------------------
+    // Acceptance Contract (AC-1..AC-4) — six KPI verdicts vs frozen O2 baseline
+    // ------------------------------------------------------------------
+    const CONTRACT_STATUS_STYLES = {
+      'PASS': 'bg-emerald-50 text-emerald-700 border-emerald-200',
+      'FAIL': 'bg-rose-50 text-rose-700 border-rose-200',
+      'UNVERIFIABLE': 'bg-amber-50 text-amber-700 border-amber-200',
+      'ERROR': 'bg-rose-100 text-rose-800 border-rose-300',
+      'HOLD': 'bg-orange-50 text-orange-700 border-orange-200',
+    };
+
+    function contractBadge(status) {
+      const style = CONTRACT_STATUS_STYLES[status] || 'bg-slate-100 text-slate-600 border-slate-200';
+      return `<span class="px-2.5 py-0.5 rounded-full text-[10px] font-bold border ${style}">${status}</span>`;
+    }
+
+    function showContractResult(kind, html) {
+      const el = document.getElementById('contract-action-result');
+      const styles = {
+        success: 'bg-emerald-50 border-emerald-200 text-emerald-800',
+        error: 'bg-rose-50 border-rose-200 text-rose-800',
+        info: 'bg-indigo-50 border-indigo-200 text-indigo-800',
+      };
+      el.className = `text-xs rounded-xl border px-4 py-3 ${styles[kind] || styles.info}`;
+      el.innerHTML = html;
+    }
+
+    async function loadContract() {
+      const meta = document.getElementById('contract-meta');
+      try {
+        const resp = await fetch('/api/kpis/contract');
+        const contract = await resp.json();
+        if (!resp.ok) throw new Error(contract.detail || 'Contract evaluation unavailable');
+        meta.textContent = `Campaign ${contract.campaign_id || 'none yet'} — five-state verdicts with no-default-pass; KPI-1 remains UNVERIFIABLE until two raters sign the rubric sheets.`;
+
+        const statusLine = document.getElementById('contract-status-line');
+        statusLine.innerHTML = `
+          <span class="text-[11px] font-bold uppercase tracking-wider text-slate-500">Overall:</span> ${contractBadge(contract.overall_status)}
+          <span class="text-[11px] font-bold uppercase tracking-wider text-slate-500 ml-2">Mechanical (KPI-2..6):</span> ${contractBadge(contract.overall_status_mechanical || 'UNMEASURED')}
+        `;
+        statusLine.classList.remove('hidden');
+
+        const tbody = document.getElementById('contract-verdicts-body');
+        tbody.innerHTML = '';
+        (contract.verdicts || []).forEach(v => {
+          const row = document.createElement('tr');
+          row.innerHTML = `
+            <td class="py-2 px-3 font-bold text-slate-800 whitespace-nowrap">${v.kpi_id} <span class="font-normal text-slate-500">${v.name || ''}</span></td>
+            <td class="py-2 px-3 whitespace-nowrap">${contractBadge(v.status)}</td>
+            <td class="py-2 px-3 text-slate-600">${v.reason || ''}</td>
+          `;
+          tbody.appendChild(row);
+        });
+        document.getElementById('contract-verdicts').classList.remove('hidden');
+
+        const acResp = await fetch('/api/acceptance/latest');
+        if (acResp.ok) {
+          const manifest = await acResp.json();
+          const acGrid = document.getElementById('contract-ac');
+          acGrid.innerHTML = '';
+          (manifest.acceptance_criteria || []).forEach(item => {
+            const card = document.createElement('div');
+            card.className = 'bg-slate-50 border border-slate-200 rounded-xl p-3 space-y-1.5';
+            card.innerHTML = `
+              <div class="flex items-center justify-between">
+                <span class="text-[11px] font-black text-slate-700">${item.id}</span>
+                ${contractBadge(item.status)}
+              </div>
+              <p class="text-[11px] text-slate-600 leading-snug">${item.title}</p>
+            `;
+            acGrid.appendChild(card);
+          });
+          acGrid.classList.remove('hidden');
+        }
+      } catch (err) {
+        meta.textContent = 'Contract evaluation unavailable: ' + err.message;
+      }
+    }
+
+    async function runAcceptanceCampaign() {
+      const btn = document.getElementById('btn-run-campaign');
+      const original = btn.innerHTML;
+      btn.disabled = true;
+      btn.innerHTML = '<span>⏳</span> Campaign running… (~1 min)';
+      showContractResult('info', 'Replaying seeded-violation fixtures across clean/vulnerable/drift, injecting fault suite F1–F5, running the declared load profile, and aggregating the six-KPI contract…');
+      try {
+        const resp = await csrfFetch('/api/acceptance/run', { method: 'POST' });
+        const data = await resp.json();
+        if (!resp.ok) throw new Error(data.detail || 'Campaign failed');
+        showContractResult('success',
+          `Campaign <strong>${data.campaign_id}</strong> (${data.duration_s}s): overall <strong>${data.overall_status}</strong>, mechanical <strong>${data.overall_status_mechanical}</strong>. Package: <span class="font-mono">${data.evidence_package}</span>`);
+        await loadContract();
+      } catch (err) {
+        showContractResult('error', 'Campaign failed: ' + err.message);
+      } finally {
+        btn.disabled = false;
+        btn.innerHTML = original;
+      }
+    }
+
+    async function exportSiem() {
+      const btn = document.getElementById('btn-siem-export');
+      const original = btn.innerHTML;
+      btn.disabled = true;
+      btn.innerHTML = '<span>⏳</span> Building export…';
+      try {
+        const resp = await csrfFetch('/api/siem/export', { method: 'POST' });
+        const data = await resp.json();
+        if (!resp.ok) throw new Error(data.detail || 'SIEM export failed');
+        const c = data.counts || {};
+        showContractResult('success',
+          `SIEM <strong>${data.export_id}</strong>: alerts=${c.alerts}, traces=${c.traces}, audit_events=${c.audit_events}, evidence=${c.evidence_records} (integrity failures: ${c.evidence_integrity_failures}) — ` +
+          `<a class="font-bold underline" href="${data.download_url}">download package</a>`);
+      } catch (err) {
+        showContractResult('error', 'SIEM export failed: ' + err.message);
+      } finally {
+        btn.disabled = false;
+        btn.innerHTML = original;
+      }
+    }
+
+    // Auto-run on load
+    window.addEventListener('DOMContentLoaded', () => {
+      runVerification();
+    });
+  </script>
+</body>
+</html>

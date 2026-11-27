@@ -1,0 +1,78 @@
+{
+  "rubric_id": "AUTOMATION-RUBRIC-v1.0.0",
+  "rubric_version": "1.0.0",
+  "frozen_at": "2026-10-04",
+  "standard": "OWASP ASVS v5.0.0",
+  "purpose": "Versioned, criterion-anchored rubric used by two independent raters to score how much of the requirement set is mechanically automatable. Feeds KPI-1 together with machine-computed supporting metrics. Anchors are named at 0/50/80/100; scores are only valid at these anchor values.",
+  "anchors": {
+    "0": "Absent — capability does not exist.",
+    "50": "Partial — present but manual, incomplete, or unreliable.",
+    "80": "Meets threshold — fully mechanical for the covered scope with recorded evidence.",
+    "100": "Exceeds — additionally proven by negative tests / independent checks and traceable end-to-end."
+  },
+  "criteria": [
+    {
+      "id": "C1",
+      "name": "Requirement Identification & Freeze",
+      "description": "Target requirements are enumerated with stable IDs and a frozen, versioned, hash-addressable source of truth.",
+      "anchors": {
+        "0": "No requirement list exists; scope changes silently.",
+        "50": "A partial or prose-only list exists without stable IDs or a freeze record.",
+        "80": "Complete requirement set with stable IDs, recorded version, and freeze date.",
+        "100": "As 80, plus immutable content hash and traceability to the source standard clause."
+      }
+    },
+    {
+      "id": "C2",
+      "name": "Machine-Checkable Oracle Contract",
+      "description": "Each automatable requirement carries an expected-result contract that a machine evaluator can check independently of the implementation.",
+      "anchors": {
+        "0": "No expected results are recorded.",
+        "50": "Expectations exist only as prose reviewed by a human.",
+        "80": "Machine-checkable oracle contract per automatable requirement.",
+        "100": "As 80, plus oracle independence is validated (independent evaluator, cross-checked verdicts)."
+      }
+    },
+    {
+      "id": "C3",
+      "name": "Deterministic Execution",
+      "description": "Checks execute without manual steps and produce repeatable verdicts with recorded timing.",
+      "anchors": {
+        "0": "Verification is manual only.",
+        "50": "Scripted but flaky, or requires manual glue steps to run.",
+        "80": "Automated, repeatable execution with per-check durations recorded.",
+        "100": "As 80, plus repeated-trial stability reported with dispersion statistics."
+      }
+    },
+    {
+      "id": "C4",
+      "name": "Evidence Traceability",
+      "description": "Every verdict emits immutable, integrity-verifiable evidence linked bidirectionally requirement to test to adapter.",
+      "anchors": {
+        "0": "No evidence is retained.",
+        "50": "Free-text logs only; not addressable per verdict.",
+        "80": "Per-finding evidence records with integrity hashing.",
+        "100": "As 80, plus a tamper-evident chain with a signed root anchor and bidirectional traceability links."
+      }
+    },
+    {
+      "id": "C5",
+      "name": "Failure Semantics & No-Default-Pass",
+      "description": "Violations and unverifiable items route explicitly to FAIL / UNVERIFIABLE / HOLD; nothing silently passes.",
+      "anchors": {
+        "0": "Failures are not reported at all.",
+        "50": "Failures are logged, but unverifiable items silently default to pass.",
+        "80": "Explicit five-state routing; unverifiable items hold the release.",
+        "100": "As 80, plus negative tests prove each failure path and enforcement is evidenced."
+      }
+    }
+  ],
+  "scoring": {
+    "scale": [0, 50, 80, 100],
+    "aggregation": "criterion_mean",
+    "rater_total_formula": "mean of the five criterion anchor scores (0..100)",
+    "min_raters": 2,
+    "max_rater_disagreement_points": 10.0,
+    "kpi1_rule": "PASS iff mean(rater totals) >= 80 AND mean - score_o2 >= +5 points AND |rater A - rater B| <= 10 points. Missing or incomplete sheets => UNVERIFIABLE (never a default pass). Disagreement beyond tolerance => HOLD pending adjudication."
+  }
+}

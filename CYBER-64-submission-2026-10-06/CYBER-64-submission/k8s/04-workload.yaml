@@ -1,0 +1,74 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: target-workload
+  namespace: security-verification
+  labels:
+    app: target-workload
+    role: security-sut
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: target-workload
+  template:
+    metadata:
+      labels:
+        app: target-workload
+    spec:
+      containers:
+        - name: target-workload
+          image: appsec-verification-system:latest
+          imagePullPolicy: IfNotPresent
+          command: ["python", "-m", "uvicorn", "app.main:app", "--host", "0.0.0.0", "--port", "8000"]
+          ports:
+            - containerPort: 8000
+              name: http
+          envFrom:
+            - configMapRef:
+                name: asvs-verifier-config
+          securityContext:
+            runAsNonRoot: true
+            runAsUser: 10001
+            runAsGroup: 10001
+            allowPrivilegeEscalation: false
+            capabilities:
+              drop: ["ALL"]
+            seccompProfile:
+              type: RuntimeDefault
+          resources:
+            limits:
+              cpu: "500m"
+              memory: "512Mi"
+            requests:
+              cpu: "100m"
+              memory: "128Mi"
+          livenessProbe:
+            httpGet:
+              path: /health
+              port: 8000
+            initialDelaySeconds: 5
+            periodSeconds: 10
+          readinessProbe:
+            httpGet:
+              path: /ready
+              port: 8000
+            initialDelaySeconds: 2
+            periodSeconds: 5
+            timeoutSeconds: 3
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: target-service
+  namespace: security-verification
+  labels:
+    app: target-workload
+spec:
+  type: ClusterIP
+  selector:
+    app: target-workload
+  ports:
+    - port: 8000
+      targetPort: 8000
+      name: http

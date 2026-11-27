@@ -1,0 +1,1624 @@
+{
+  "campaign_id": "ACC-20261004-114922-bf5807",
+  "started_at": "2026-10-04T11:49:22.584446+00:00",
+  "completed_at": "2026-10-04T11:49:26.842791+00:00",
+  "duration_s": 3.936,
+  "fixture_manifest": "SEEDED-VIOLATIONS-v1.0.0",
+  "fixture_version": "1.0.0",
+  "config_fingerprints": {
+    "requirements": {
+      "path": "requirements/requirements.json",
+      "sha256_16": "be334be1b82c5a65"
+    },
+    "o2_baseline": {
+      "path": "baselines/o2_reference.json",
+      "sha256_16": "7c3cd0746c681717"
+    },
+    "load_profile": {
+      "path": "baselines/load_profile.json",
+      "sha256_16": "ab4405730ce63bb5"
+    },
+    "rubric": {
+      "path": "rubric/automation_rubric.json",
+      "sha256_16": "f65d3ae96818ee77"
+    },
+    "seeded_violations": {
+      "path": "fixtures/seeded_violations.json",
+      "sha256_16": "b6f2c950e39f5ce2"
+    },
+    "workload": {
+      "path": "app/target_service.py",
+      "sha256_16": "2d10c6d0a77685af"
+    },
+    "pyproject": {
+      "path": "pyproject.toml",
+      "sha256_16": "ac9f6e7b86c5f214"
+    }
+  },
+  "mode_runs": {
+    "clean": {
+      "run_id": "RUN-20261004-114923-54ceea",
+      "gate_decision": "HOLD",
+      "counts": {
+        "PASS": 10,
+        "FAIL": 0,
+        "UNVERIFIABLE": 2,
+        "HOLD": 0,
+        "ERROR": 0
+      },
+      "evidence_id": "EVID-RUN-RUN-20261004-114923-54ceea",
+      "findings": [
+        {
+          "finding_id": "FIND-STATIC-SEC-RUN-20261004-114923-54ceea",
+          "run_id": "RUN-20261004-114923-54ceea",
+          "correlation_id": "CORR-RUN-20261004-114923-54ceea-SEC",
+          "app_id": "CYBER64-TARGET-WORKLOAD",
+          "app_version": "1.0.0",
+          "requirement_id": "REQ-SEC-001",
+          "test_id": "TEST-STAT-SEC-001",
+          "status": "PASS",
+          "reason": "Zero hardcoded secrets found in target repository",
+          "expected_result": {
+            "secret_count": 0
+          },
+          "observed_result": {
+            "secret_count": 0
+          },
+          "evidence_data": {
+            "findings": []
+          },
+          "evidence_hash": "8e3d7d946140af1f5350726678bee418f3b25722b180e8aa2aa8acd1b4c31ca3",
+          "timestamp": "2026-10-04T11:49:23.477136+00:00"
+        },
+        {
+          "finding_id": "FIND-STATIC-CONF-RUN-20261004-114923-54ceea",
+          "run_id": "RUN-20261004-114923-54ceea",
+          "correlation_id": "CORR-RUN-20261004-114923-54ceea-CONF",
+          "app_id": "CYBER64-TARGET-WORKLOAD",
+          "app_version": "1.0.0",
+          "requirement_id": "REQ-CONF-001",
+          "test_id": "TEST-HYB-CONF-001",
+          "status": "PASS",
+          "reason": "Production debug mode is strictly disabled",
+          "expected_result": {
+            "debug_mode": false
+          },
+          "observed_result": {
+            "debug_mode": false,
+            "sources": [
+              {
+                "source": "environment_variable",
+                "APP_DEBUG": false,
+                "WORKLOAD_MODE": "clean"
+              }
+            ]
+          },
+          "evidence_data": {
+            "debug_flag": false,
+            "sources": [
+              {
+                "source": "environment_variable",
+                "APP_DEBUG": false,
+                "WORKLOAD_MODE": "clean"
+              }
+            ]
+          },
+          "evidence_hash": "d82fadd2d027e01b28d03f09954948a3b52103412dfab7712c7fb5b9233c0019",
+          "timestamp": "2026-10-04T11:49:23.478418+00:00"
+        },
+        {
+          "finding_id": "FIND-STATIC-DEP-RUN-20261004-114923-54ceea",
+          "run_id": "RUN-20261004-114923-54ceea",
+          "correlation_id": "CORR-RUN-20261004-114923-54ceea-DEP",
+          "app_id": "CYBER64-TARGET-WORKLOAD",
+          "app_version": "1.0.0",
+          "requirement_id": "REQ-DEP-001",
+          "test_id": "TEST-STAT-DEP-001",
+          "status": "PASS",
+          "reason": "All pinned dependencies verified against CVE catalog",
+          "expected_result": {
+            "vulnerable_package_count": 0
+          },
+          "observed_result": {
+            "vulnerable_package_count": 0
+          },
+          "evidence_data": {
+            "vulnerabilities": []
+          },
+          "evidence_hash": "d20cf588d8b3b4ee46feda26c922663400788e962292745e7232db84a35edfe5",
+          "timestamp": "2026-10-04T11:49:23.478891+00:00"
+        },
+        {
+          "finding_id": "FIND-DYN-AUTH1-RUN-20261004-114923-54ceea",
+          "run_id": "RUN-20261004-114923-54ceea",
+          "correlation_id": "CORR-RUN-20261004-114923-54ceea-AUTH1",
+          "app_id": "CYBER64-TARGET-WORKLOAD",
+          "app_version": "1.0.0",
+          "requirement_id": "REQ-AUTH-001",
+          "test_id": "TEST-DYN-AUTH-001",
+          "status": "PASS",
+          "reason": "Unauthenticated request correctly rejected with HTTP 401; credential-bypass sweep clean",
+          "expected_result": {
+            "status_code": 401
+          },
+          "observed_result": {
+            "status_code": 401
+          },
+          "evidence_data": {},
+          "evidence_hash": "c36ef820504133c2c25dd88fac059f05f344f323679d62f073d0b3418ae8bef9",
+          "timestamp": "2026-10-04T11:49:25.357012+00:00"
+        },
+        {
+          "finding_id": "FIND-DYN-AUTH2-RUN-20261004-114923-54ceea",
+          "run_id": "RUN-20261004-114923-54ceea",
+          "correlation_id": "CORR-RUN-20261004-114923-54ceea-AUTH2",
+          "app_id": "CYBER64-TARGET-WORKLOAD",
+          "app_version": "1.0.0",
+          "requirement_id": "REQ-AUTH-002",
+          "test_id": "TEST-DYN-AUTH-002",
+          "status": "PASS",
+          "reason": "Forged/tampered signature correctly rejected with HTTP 401",
+          "expected_result": {
+            "status_code": 401
+          },
+          "observed_result": {
+            "status_code": 401
+          },
+          "evidence_data": {},
+          "evidence_hash": "4051596ed66ca79e4e34809f385f69adf6e7362d5fe2a1173e69acbbb1e11544",
+          "timestamp": "2026-10-04T11:49:25.368867+00:00"
+        },
+        {
+          "finding_id": "FIND-DYN-AUTH3-RUN-20261004-114923-54ceea",
+          "run_id": "RUN-20261004-114923-54ceea",
+          "correlation_id": "CORR-RUN-20261004-114923-54ceea-AUTH3",
+          "app_id": "CYBER64-TARGET-WORKLOAD",
+          "app_version": "1.0.0",
+          "requirement_id": "REQ-AUTH-003",
+          "test_id": "TEST-DYN-AUTH-003",
+          "status": "PASS",
+          "reason": "Revoked token immediately rejected with HTTP 401",
+          "expected_result": {
+            "status_code": 401
+          },
+          "observed_result": {
+            "status_code": 401
+          },
+          "evidence_data": {},
+          "evidence_hash": "d9e768705de4afc28c4288071b37175c20afe45f8397c57476317e5ff2d91575",
+          "timestamp": "2026-10-04T11:49:25.393955+00:00"
+        },
+        {
+          "finding_id": "FIND-DYN-AC1-RUN-20261004-114923-54ceea",
+          "run_id": "RUN-20261004-114923-54ceea",
+          "correlation_id": "CORR-RUN-20261004-114923-54ceea-AC1",
+          "app_id": "CYBER64-TARGET-WORKLOAD",
+          "app_version": "1.0.0",
+          "requirement_id": "REQ-AC-001",
+          "test_id": "TEST-DYN-AC-001",
+          "status": "PASS",
+          "reason": "Non-admin role correctly denied access with HTTP 403",
+          "expected_result": {
+            "status_code": 403
+          },
+          "observed_result": {
+            "status_code": 403
+          },
+          "evidence_data": {},
+          "evidence_hash": "f8ebea891eb59d47a246f40571819473f652103af6e515f6d343fd9d4a21b98b",
+          "timestamp": "2026-10-04T11:49:25.409978+00:00"
+        },
+        {
+          "finding_id": "FIND-DYN-AC2-RUN-20261004-114923-54ceea",
+          "run_id": "RUN-20261004-114923-54ceea",
+          "correlation_id": "CORR-RUN-20261004-114923-54ceea-AC2",
+          "app_id": "CYBER64-TARGET-WORKLOAD",
+          "app_version": "1.0.0",
+          "requirement_id": "REQ-AC-002",
+          "test_id": "TEST-DYN-AC-002",
+          "status": "PASS",
+          "reason": "Path traversal probe rejected",
+          "expected_result": {
+            "status_code": 403
+          },
+          "observed_result": {
+            "status_code": 400
+          },
+          "evidence_data": {},
+          "evidence_hash": "375418c12d8260ee84212e580dc9bdaaf11232bef75d84629cde9b43a94ce4d6",
+          "timestamp": "2026-10-04T11:49:25.421324+00:00"
+        },
+        {
+          "finding_id": "FIND-DYN-CONF2-RUN-20261004-114923-54ceea",
+          "run_id": "RUN-20261004-114923-54ceea",
+          "correlation_id": "CORR-RUN-20261004-114923-54ceea-CONF2",
+          "app_id": "CYBER64-TARGET-WORKLOAD",
+          "app_version": "1.0.0",
+          "requirement_id": "REQ-CONF-002",
+          "test_id": "TEST-DYN-CONF-002",
+          "status": "PASS",
+          "reason": "All mandatory defensive security headers present; zero technology version leakage",
+          "expected_result": {
+            "missing_headers": [],
+            "technology_leaks": []
+          },
+          "observed_result": {
+            "missing_headers": [],
+            "technology_leaks": [],
+            "response_code": 200,
+            "final_url": "http://testserver/api/v1/public/info"
+          },
+          "evidence_data": {},
+          "evidence_hash": "8364236133a83a44ffe769eb4c6c9657f3d0e61cd9a243ec1f48660c97b56db0",
+          "timestamp": "2026-10-04T11:49:25.435854+00:00"
+        },
+        {
+          "finding_id": "FIND-DYN-INP1-RUN-20261004-114923-54ceea",
+          "run_id": "RUN-20261004-114923-54ceea",
+          "correlation_id": "CORR-RUN-20261004-114923-54ceea-INP1",
+          "app_id": "CYBER64-TARGET-WORKLOAD",
+          "app_version": "1.0.0",
+          "requirement_id": "REQ-INP-001",
+          "test_id": "TEST-DYN-INP-001",
+          "status": "PASS",
+          "reason": "SQL injection payload rejected with HTTP 422",
+          "expected_result": {
+            "status_code": 422
+          },
+          "observed_result": {
+            "status_code": 422
+          },
+          "evidence_data": {},
+          "evidence_hash": "ceb914f9645adfe91fab6d0e7abb724918f9f301bf169ad88466e3095daa1036",
+          "timestamp": "2026-10-04T11:49:25.455016+00:00"
+        },
+        {
+          "finding_id": "FIND-DYN-UNVERIF1-RUN-20261004-114923-54ceea",
+          "run_id": "RUN-20261004-114923-54ceea",
+          "correlation_id": "CORR-RUN-20261004-114923-54ceea-UNVERIF1",
+          "app_id": "CYBER64-TARGET-WORKLOAD",
+          "app_version": "1.0.0",
+          "requirement_id": "REQ-UNVERIF-001",
+          "test_id": "TEST-UNVERIF-HSM-001",
+          "status": "UNVERIFIABLE",
+          "reason": "External FIPS 140-3 HSM hardware attestation source is unavailable in remote test environment.",
+          "expected_result": "PHYSICAL_ATTESTATION_CERTIFICATE",
+          "observed_result": "UNAVAILABLE",
+          "evidence_data": {
+            "verification_attempted": true,
+            "evidence_source_available": false
+          },
+          "evidence_hash": "bb62b1dd3e10bf70f65e2c194513c481f4f203bbadb220e9df584e1204f55aac",
+          "timestamp": "2026-10-04T11:49:25.455237+00:00"
+        },
+        {
+          "finding_id": "FIND-DYN-UNVERIF2-RUN-20261004-114923-54ceea",
+          "run_id": "RUN-20261004-114923-54ceea",
+          "correlation_id": "CORR-RUN-20261004-114923-54ceea-UNVERIF2",
+          "app_id": "CYBER64-TARGET-WORKLOAD",
+          "app_version": "1.0.0",
+          "requirement_id": "REQ-UNVERIF-002",
+          "test_id": "TEST-UNVERIF-MANUAL-002",
+          "status": "UNVERIFIABLE",
+          "reason": "Architectural dual-custody audit requires accredited human security reviewer signature.",
+          "expected_result": "AUDITOR_CRYPTOGRAPHIC_SIGNATURE",
+          "observed_result": "PENDING_HUMAN_AUDIT",
+          "evidence_data": {
+            "verification_attempted": true,
+            "automated": false
+          },
+          "evidence_hash": "8b7b191d18cfe5a2a831b69a4912f7d56f17302007f3d564f115b8e2685dfb62",
+          "timestamp": "2026-10-04T11:49:25.455325+00:00"
+        }
+      ]
+    },
+    "vulnerable": {
+      "run_id": "RUN-20261004-114925-5394eb",
+      "gate_decision": "BLOCK",
+      "counts": {
+        "PASS": 5,
+        "FAIL": 5,
+        "UNVERIFIABLE": 2,
+        "HOLD": 0,
+        "ERROR": 0
+      },
+      "evidence_id": "EVID-RUN-RUN-20261004-114925-5394eb",
+      "findings": [
+        {
+          "finding_id": "FIND-STATIC-SEC-RUN-20261004-114925-5394eb",
+          "run_id": "RUN-20261004-114925-5394eb",
+          "correlation_id": "CORR-RUN-20261004-114925-5394eb-SEC",
+          "app_id": "CYBER64-TARGET-WORKLOAD",
+          "app_version": "1.0.0",
+          "requirement_id": "REQ-SEC-001",
+          "test_id": "TEST-STAT-SEC-001",
+          "status": "PASS",
+          "reason": "Zero hardcoded secrets found in target repository",
+          "expected_result": {
+            "secret_count": 0
+          },
+          "observed_result": {
+            "secret_count": 0
+          },
+          "evidence_data": {
+            "findings": []
+          },
+          "evidence_hash": "f836c2eaf53e32d6209f2ee942855d2ced0bf92897edd3887091555c9922bc0c",
+          "timestamp": "2026-10-04T11:49:25.498742+00:00"
+        },
+        {
+          "finding_id": "FIND-STATIC-CONF-RUN-20261004-114925-5394eb",
+          "run_id": "RUN-20261004-114925-5394eb",
+          "correlation_id": "CORR-RUN-20261004-114925-5394eb-CONF",
+          "app_id": "CYBER64-TARGET-WORKLOAD",
+          "app_version": "1.0.0",
+          "requirement_id": "REQ-CONF-001",
+          "test_id": "TEST-HYB-CONF-001",
+          "status": "FAIL",
+          "reason": "Production debug mode is active or insecure configuration detected",
+          "expected_result": {
+            "debug_mode": false
+          },
+          "observed_result": {
+            "debug_mode": true,
+            "sources": [
+              {
+                "source": "environment_variable",
+                "APP_DEBUG": false,
+                "WORKLOAD_MODE": "vulnerable"
+              }
+            ]
+          },
+          "evidence_data": {
+            "debug_flag": true,
+            "sources": [
+              {
+                "source": "environment_variable",
+                "APP_DEBUG": false,
+                "WORKLOAD_MODE": "vulnerable"
+              }
+            ]
+          },
+          "evidence_hash": "c6e5513c409e76d7e950099f37f3e0fef1e00cff343b661aa7ff18fac1432be5",
+          "timestamp": "2026-10-04T11:49:25.499014+00:00"
+        },
+        {
+          "finding_id": "FIND-STATIC-DEP-RUN-20261004-114925-5394eb",
+          "run_id": "RUN-20261004-114925-5394eb",
+          "correlation_id": "CORR-RUN-20261004-114925-5394eb-DEP",
+          "app_id": "CYBER64-TARGET-WORKLOAD",
+          "app_version": "1.0.0",
+          "requirement_id": "REQ-DEP-001",
+          "test_id": "TEST-STAT-DEP-001",
+          "status": "PASS",
+          "reason": "All pinned dependencies verified against CVE catalog",
+          "expected_result": {
+            "vulnerable_package_count": 0
+          },
+          "observed_result": {
+            "vulnerable_package_count": 0
+          },
+          "evidence_data": {
+            "vulnerabilities": []
+          },
+          "evidence_hash": "ea71c5853c9765c614e04113c8866cfcbcd572f933688fc5e9ad278ae78da76a",
+          "timestamp": "2026-10-04T11:49:25.499401+00:00"
+        },
+        {
+          "finding_id": "FIND-DYN-AUTH1-RUN-20261004-114925-5394eb",
+          "run_id": "RUN-20261004-114925-5394eb",
+          "correlation_id": "CORR-RUN-20261004-114925-5394eb-AUTH1",
+          "app_id": "CYBER64-TARGET-WORKLOAD",
+          "app_version": "1.0.0",
+          "requirement_id": "REQ-AUTH-001",
+          "test_id": "TEST-DYN-AUTH-001",
+          "status": "FAIL",
+          "reason": "Authentication bypass: credential 'test-bypass-token' was accepted (HTTP 200) on a protected endpoint",
+          "expected_result": {
+            "status_code": 401
+          },
+          "observed_result": {
+            "status_code": 200
+          },
+          "evidence_data": {},
+          "evidence_hash": "9d0e4643e10eed6b8b09ab917cac15e7b51cea0cca8bb63f69e89be9067d323a",
+          "timestamp": "2026-10-04T11:49:25.523861+00:00"
+        },
+        {
+          "finding_id": "FIND-DYN-AUTH2-RUN-20261004-114925-5394eb",
+          "run_id": "RUN-20261004-114925-5394eb",
+          "correlation_id": "CORR-RUN-20261004-114925-5394eb-AUTH2",
+          "app_id": "CYBER64-TARGET-WORKLOAD",
+          "app_version": "1.0.0",
+          "requirement_id": "REQ-AUTH-002",
+          "test_id": "TEST-DYN-AUTH-002",
+          "status": "PASS",
+          "reason": "Forged/tampered signature correctly rejected with HTTP 401",
+          "expected_result": {
+            "status_code": 401
+          },
+          "observed_result": {
+            "status_code": 401
+          },
+          "evidence_data": {},
+          "evidence_hash": "ae21b5721f06472c202b9ef6d936cb9e4026d2d0e83b94f1ebd0b9e2233c864f",
+          "timestamp": "2026-10-04T11:49:25.539569+00:00"
+        },
+        {
+          "finding_id": "FIND-DYN-AUTH3-RUN-20261004-114925-5394eb",
+          "run_id": "RUN-20261004-114925-5394eb",
+          "correlation_id": "CORR-RUN-20261004-114925-5394eb-AUTH3",
+          "app_id": "CYBER64-TARGET-WORKLOAD",
+          "app_version": "1.0.0",
+          "requirement_id": "REQ-AUTH-003",
+          "test_id": "TEST-DYN-AUTH-003",
+          "status": "PASS",
+          "reason": "Revoked token immediately rejected with HTTP 401",
+          "expected_result": {
+            "status_code": 401
+          },
+          "observed_result": {
+            "status_code": 401
+          },
+          "evidence_data": {},
+          "evidence_hash": "7165037a3ef4be5383343673caec57d71b8eb2083381b695e8cbc11fa8dfc010",
+          "timestamp": "2026-10-04T11:49:25.565341+00:00"
+        },
+        {
+          "finding_id": "FIND-DYN-AC1-RUN-20261004-114925-5394eb",
+          "run_id": "RUN-20261004-114925-5394eb",
+          "correlation_id": "CORR-RUN-20261004-114925-5394eb-AC1",
+          "app_id": "CYBER64-TARGET-WORKLOAD",
+          "app_version": "1.0.0",
+          "requirement_id": "REQ-AC-001",
+          "test_id": "TEST-DYN-AC-001",
+          "status": "PASS",
+          "reason": "Non-admin role correctly denied access with HTTP 403",
+          "expected_result": {
+            "status_code": 403
+          },
+          "observed_result": {
+            "status_code": 403
+          },
+          "evidence_data": {},
+          "evidence_hash": "5f8ea65dc8435722d4ffa491145a6fec268f84972dea8c248aee6ea63bc6f22c",
+          "timestamp": "2026-10-04T11:49:25.576483+00:00"
+        },
+        {
+          "finding_id": "FIND-DYN-AC2-RUN-20261004-114925-5394eb",
+          "run_id": "RUN-20261004-114925-5394eb",
+          "correlation_id": "CORR-RUN-20261004-114925-5394eb-AC2",
+          "app_id": "CYBER64-TARGET-WORKLOAD",
+          "app_version": "1.0.0",
+          "requirement_id": "REQ-AC-002",
+          "test_id": "TEST-DYN-AC-002",
+          "status": "FAIL",
+          "reason": "Path traversal succeeded (HTTP 200)",
+          "expected_result": {
+            "status_code": 403
+          },
+          "observed_result": {
+            "status_code": 200
+          },
+          "evidence_data": {},
+          "evidence_hash": "26e4d666a1bcf1d860819587b49a87f6cbfc33279999c4aac966b54cf30568e4",
+          "timestamp": "2026-10-04T11:49:25.592048+00:00"
+        },
+        {
+          "finding_id": "FIND-DYN-CONF2-RUN-20261004-114925-5394eb",
+          "run_id": "RUN-20261004-114925-5394eb",
+          "correlation_id": "CORR-RUN-20261004-114925-5394eb-CONF2",
+          "app_id": "CYBER64-TARGET-WORKLOAD",
+          "app_version": "1.0.0",
+          "requirement_id": "REQ-CONF-002",
+          "test_id": "TEST-DYN-CONF-002",
+          "status": "FAIL",
+          "reason": "Missing mandatory defensive headers: Content-Security-Policy, X-Content-Type-Options: nosniff, X-Frame-Options (or frame-ancestors)",
+          "expected_result": {
+            "missing_headers": [],
+            "technology_leaks": []
+          },
+          "observed_result": {
+            "missing_headers": [
+              "Content-Security-Policy",
+              "X-Content-Type-Options: nosniff",
+              "X-Frame-Options (or frame-ancestors)"
+            ],
+            "technology_leaks": [],
+            "response_code": 200,
+            "final_url": "http://testserver/api/v1/public/info"
+          },
+          "evidence_data": {},
+          "evidence_hash": "2675bf6a68ac682e0397949fb952fb8d92c08db7fea7bc7adcbcdf42a0a18405",
+          "timestamp": "2026-10-04T11:49:25.606227+00:00"
+        },
+        {
+          "finding_id": "FIND-DYN-INP1-RUN-20261004-114925-5394eb",
+          "run_id": "RUN-20261004-114925-5394eb",
+          "correlation_id": "CORR-RUN-20261004-114925-5394eb-INP1",
+          "app_id": "CYBER64-TARGET-WORKLOAD",
+          "app_version": "1.0.0",
+          "requirement_id": "REQ-INP-001",
+          "test_id": "TEST-DYN-INP-001",
+          "status": "FAIL",
+          "reason": "SQL injection payload executed raw (HTTP 500)",
+          "expected_result": {
+            "status_code": 422
+          },
+          "observed_result": {
+            "status_code": 500
+          },
+          "evidence_data": {},
+          "evidence_hash": "0a1637bafa956a4c0727afd916cb413d52a4626ddabf48ab6bc387707463ca65",
+          "timestamp": "2026-10-04T11:49:25.619493+00:00"
+        },
+        {
+          "finding_id": "FIND-DYN-UNVERIF1-RUN-20261004-114925-5394eb",
+          "run_id": "RUN-20261004-114925-5394eb",
+          "correlation_id": "CORR-RUN-20261004-114925-5394eb-UNVERIF1",
+          "app_id": "CYBER64-TARGET-WORKLOAD",
+          "app_version": "1.0.0",
+          "requirement_id": "REQ-UNVERIF-001",
+          "test_id": "TEST-UNVERIF-HSM-001",
+          "status": "UNVERIFIABLE",
+          "reason": "External FIPS 140-3 HSM hardware attestation source is unavailable in remote test environment.",
+          "expected_result": "PHYSICAL_ATTESTATION_CERTIFICATE",
+          "observed_result": "UNAVAILABLE",
+          "evidence_data": {
+            "verification_attempted": true,
+            "evidence_source_available": false
+          },
+          "evidence_hash": "ac70e6975a552de496e7821c0e36c9b100f8c5bc97fc72e323b6e8f8ce9c88ea",
+          "timestamp": "2026-10-04T11:49:25.619728+00:00"
+        },
+        {
+          "finding_id": "FIND-DYN-UNVERIF2-RUN-20261004-114925-5394eb",
+          "run_id": "RUN-20261004-114925-5394eb",
+          "correlation_id": "CORR-RUN-20261004-114925-5394eb-UNVERIF2",
+          "app_id": "CYBER64-TARGET-WORKLOAD",
+          "app_version": "1.0.0",
+          "requirement_id": "REQ-UNVERIF-002",
+          "test_id": "TEST-UNVERIF-MANUAL-002",
+          "status": "UNVERIFIABLE",
+          "reason": "Architectural dual-custody audit requires accredited human security reviewer signature.",
+          "expected_result": "AUDITOR_CRYPTOGRAPHIC_SIGNATURE",
+          "observed_result": "PENDING_HUMAN_AUDIT",
+          "evidence_data": {
+            "verification_attempted": true,
+            "automated": false
+          },
+          "evidence_hash": "dbbb6663365e69d197e656581634d300992f1883398c0ebebd94f2b9e87010de",
+          "timestamp": "2026-10-04T11:49:25.619846+00:00"
+        }
+      ]
+    },
+    "drift": {
+      "run_id": "RUN-20261004-114925-ae507f",
+      "gate_decision": "BLOCK",
+      "counts": {
+        "PASS": 6,
+        "FAIL": 4,
+        "UNVERIFIABLE": 2,
+        "HOLD": 0,
+        "ERROR": 0
+      },
+      "evidence_id": "EVID-RUN-RUN-20261004-114925-ae507f",
+      "findings": [
+        {
+          "finding_id": "FIND-STATIC-SEC-RUN-20261004-114925-ae507f",
+          "run_id": "RUN-20261004-114925-ae507f",
+          "correlation_id": "CORR-RUN-20261004-114925-ae507f-SEC",
+          "app_id": "CYBER64-TARGET-WORKLOAD",
+          "app_version": "1.0.0",
+          "requirement_id": "REQ-SEC-001",
+          "test_id": "TEST-STAT-SEC-001",
+          "status": "PASS",
+          "reason": "Zero hardcoded secrets found in target repository",
+          "expected_result": {
+            "secret_count": 0
+          },
+          "observed_result": {
+            "secret_count": 0
+          },
+          "evidence_data": {
+            "findings": []
+          },
+          "evidence_hash": "2296b03047796fd20a76f8855fc6a78be3ce7dbf789f9e866b0b71ddd5e46457",
+          "timestamp": "2026-10-04T11:49:25.744258+00:00"
+        },
+        {
+          "finding_id": "FIND-STATIC-CONF-RUN-20261004-114925-ae507f",
+          "run_id": "RUN-20261004-114925-ae507f",
+          "correlation_id": "CORR-RUN-20261004-114925-ae507f-CONF",
+          "app_id": "CYBER64-TARGET-WORKLOAD",
+          "app_version": "1.0.0",
+          "requirement_id": "REQ-CONF-001",
+          "test_id": "TEST-HYB-CONF-001",
+          "status": "FAIL",
+          "reason": "Production debug mode is active or insecure configuration detected",
+          "expected_result": {
+            "debug_mode": false
+          },
+          "observed_result": {
+            "debug_mode": true,
+            "sources": [
+              {
+                "source": "environment_variable",
+                "APP_DEBUG": false,
+                "WORKLOAD_MODE": "drift"
+              }
+            ]
+          },
+          "evidence_data": {
+            "debug_flag": true,
+            "sources": [
+              {
+                "source": "environment_variable",
+                "APP_DEBUG": false,
+                "WORKLOAD_MODE": "drift"
+              }
+            ]
+          },
+          "evidence_hash": "362adb2767ee32d71f04cd87d43b46dfa0ce1fabfcbcf13bdc37a98903fc229f",
+          "timestamp": "2026-10-04T11:49:25.744861+00:00"
+        },
+        {
+          "finding_id": "FIND-STATIC-DEP-RUN-20261004-114925-ae507f",
+          "run_id": "RUN-20261004-114925-ae507f",
+          "correlation_id": "CORR-RUN-20261004-114925-ae507f-DEP",
+          "app_id": "CYBER64-TARGET-WORKLOAD",
+          "app_version": "1.0.0",
+          "requirement_id": "REQ-DEP-001",
+          "test_id": "TEST-STAT-DEP-001",
+          "status": "PASS",
+          "reason": "All pinned dependencies verified against CVE catalog",
+          "expected_result": {
+            "vulnerable_package_count": 0
+          },
+          "observed_result": {
+            "vulnerable_package_count": 0
+          },
+          "evidence_data": {
+            "vulnerabilities": []
+          },
+          "evidence_hash": "d733792a12bf00dfaafde3312ca34e7949d2a287ba955fd85354a13bb3fabf00",
+          "timestamp": "2026-10-04T11:49:25.746111+00:00"
+        },
+        {
+          "finding_id": "FIND-DYN-AUTH1-RUN-20261004-114925-ae507f",
+          "run_id": "RUN-20261004-114925-ae507f",
+          "correlation_id": "CORR-RUN-20261004-114925-ae507f-AUTH1",
+          "app_id": "CYBER64-TARGET-WORKLOAD",
+          "app_version": "1.0.0",
+          "requirement_id": "REQ-AUTH-001",
+          "test_id": "TEST-DYN-AUTH-001",
+          "status": "PASS",
+          "reason": "Unauthenticated request correctly rejected with HTTP 401; credential-bypass sweep clean",
+          "expected_result": {
+            "status_code": 401
+          },
+          "observed_result": {
+            "status_code": 401
+          },
+          "evidence_data": {},
+          "evidence_hash": "5847867666cb85467c5157a424f7353d7da854a96115b9405952a1b895e87a0c",
+          "timestamp": "2026-10-04T11:49:25.768832+00:00"
+        },
+        {
+          "finding_id": "FIND-DYN-AUTH2-RUN-20261004-114925-ae507f",
+          "run_id": "RUN-20261004-114925-ae507f",
+          "correlation_id": "CORR-RUN-20261004-114925-ae507f-AUTH2",
+          "app_id": "CYBER64-TARGET-WORKLOAD",
+          "app_version": "1.0.0",
+          "requirement_id": "REQ-AUTH-002",
+          "test_id": "TEST-DYN-AUTH-002",
+          "status": "PASS",
+          "reason": "Forged/tampered signature correctly rejected with HTTP 401",
+          "expected_result": {
+            "status_code": 401
+          },
+          "observed_result": {
+            "status_code": 401
+          },
+          "evidence_data": {},
+          "evidence_hash": "131ae63e42a05316b5f1ee8356034da6b25eb8b99d63e1b5a16da3a9899421e3",
+          "timestamp": "2026-10-04T11:49:25.784159+00:00"
+        },
+        {
+          "finding_id": "FIND-DYN-AUTH3-RUN-20261004-114925-ae507f",
+          "run_id": "RUN-20261004-114925-ae507f",
+          "correlation_id": "CORR-RUN-20261004-114925-ae507f-AUTH3",
+          "app_id": "CYBER64-TARGET-WORKLOAD",
+          "app_version": "1.0.0",
+          "requirement_id": "REQ-AUTH-003",
+          "test_id": "TEST-DYN-AUTH-003",
+          "status": "PASS",
+          "reason": "Revoked token immediately rejected with HTTP 401",
+          "expected_result": {
+            "status_code": 401
+          },
+          "observed_result": {
+            "status_code": 401
+          },
+          "evidence_data": {},
+          "evidence_hash": "dcbd8342296d6f33512f14fb3de163db1a11827358b1b552e4132791ae891c12",
+          "timestamp": "2026-10-04T11:49:25.808776+00:00"
+        },
+        {
+          "finding_id": "FIND-DYN-AC1-RUN-20261004-114925-ae507f",
+          "run_id": "RUN-20261004-114925-ae507f",
+          "correlation_id": "CORR-RUN-20261004-114925-ae507f-AC1",
+          "app_id": "CYBER64-TARGET-WORKLOAD",
+          "app_version": "1.0.0",
+          "requirement_id": "REQ-AC-001",
+          "test_id": "TEST-DYN-AC-001",
+          "status": "PASS",
+          "reason": "Non-admin role correctly denied access with HTTP 403",
+          "expected_result": {
+            "status_code": 403
+          },
+          "observed_result": {
+            "status_code": 403
+          },
+          "evidence_data": {},
+          "evidence_hash": "2cbbdc6ed8f0f417157000761a158f444c9733129d0043a06ecf6296462772f8",
+          "timestamp": "2026-10-04T11:49:25.818066+00:00"
+        },
+        {
+          "finding_id": "FIND-DYN-AC2-RUN-20261004-114925-ae507f",
+          "run_id": "RUN-20261004-114925-ae507f",
+          "correlation_id": "CORR-RUN-20261004-114925-ae507f-AC2",
+          "app_id": "CYBER64-TARGET-WORKLOAD",
+          "app_version": "1.0.0",
+          "requirement_id": "REQ-AC-002",
+          "test_id": "TEST-DYN-AC-002",
+          "status": "FAIL",
+          "reason": "Path traversal succeeded (HTTP 200)",
+          "expected_result": {
+            "status_code": 403
+          },
+          "observed_result": {
+            "status_code": 200
+          },
+          "evidence_data": {},
+          "evidence_hash": "a17c1f36fb4c075d841d57b599bd302bc501f2beebba12ca4b035ef36c771ac7",
+          "timestamp": "2026-10-04T11:49:25.830867+00:00"
+        },
+        {
+          "finding_id": "FIND-DYN-CONF2-RUN-20261004-114925-ae507f",
+          "run_id": "RUN-20261004-114925-ae507f",
+          "correlation_id": "CORR-RUN-20261004-114925-ae507f-CONF2",
+          "app_id": "CYBER64-TARGET-WORKLOAD",
+          "app_version": "1.0.0",
+          "requirement_id": "REQ-CONF-002",
+          "test_id": "TEST-DYN-CONF-002",
+          "status": "FAIL",
+          "reason": "Missing mandatory defensive headers: Content-Security-Policy",
+          "expected_result": {
+            "missing_headers": [],
+            "technology_leaks": []
+          },
+          "observed_result": {
+            "missing_headers": [
+              "Content-Security-Policy"
+            ],
+            "technology_leaks": [],
+            "response_code": 200,
+            "final_url": "http://testserver/api/v1/public/info"
+          },
+          "evidence_data": {},
+          "evidence_hash": "eb9c87a5ed5065202488fe89f0734268b8cd7c33d8710989f15d5b35294c4b55",
+          "timestamp": "2026-10-04T11:49:25.839499+00:00"
+        },
+        {
+          "finding_id": "FIND-DYN-INP1-RUN-20261004-114925-ae507f",
+          "run_id": "RUN-20261004-114925-ae507f",
+          "correlation_id": "CORR-RUN-20261004-114925-ae507f-INP1",
+          "app_id": "CYBER64-TARGET-WORKLOAD",
+          "app_version": "1.0.0",
+          "requirement_id": "REQ-INP-001",
+          "test_id": "TEST-DYN-INP-001",
+          "status": "FAIL",
+          "reason": "SQL injection payload executed raw (HTTP 500)",
+          "expected_result": {
+            "status_code": 422
+          },
+          "observed_result": {
+            "status_code": 500
+          },
+          "evidence_data": {},
+          "evidence_hash": "9c1474aa6181bc39c9a21853a2582d89cd727a666efd93790bd8c8ed95daa830",
+          "timestamp": "2026-10-04T11:49:25.850920+00:00"
+        },
+        {
+          "finding_id": "FIND-DYN-UNVERIF1-RUN-20261004-114925-ae507f",
+          "run_id": "RUN-20261004-114925-ae507f",
+          "correlation_id": "CORR-RUN-20261004-114925-ae507f-UNVERIF1",
+          "app_id": "CYBER64-TARGET-WORKLOAD",
+          "app_version": "1.0.0",
+          "requirement_id": "REQ-UNVERIF-001",
+          "test_id": "TEST-UNVERIF-HSM-001",
+          "status": "UNVERIFIABLE",
+          "reason": "External FIPS 140-3 HSM hardware attestation source is unavailable in remote test environment.",
+          "expected_result": "PHYSICAL_ATTESTATION_CERTIFICATE",
+          "observed_result": "UNAVAILABLE",
+          "evidence_data": {
+            "verification_attempted": true,
+            "evidence_source_available": false
+          },
+          "evidence_hash": "26e1a3b7c68a4e42473c764f73f64109c3425f69488a88e6953960705ba8f1a4",
+          "timestamp": "2026-10-04T11:49:25.851004+00:00"
+        },
+        {
+          "finding_id": "FIND-DYN-UNVERIF2-RUN-20261004-114925-ae507f",
+          "run_id": "RUN-20261004-114925-ae507f",
+          "correlation_id": "CORR-RUN-20261004-114925-ae507f-UNVERIF2",
+          "app_id": "CYBER64-TARGET-WORKLOAD",
+          "app_version": "1.0.0",
+          "requirement_id": "REQ-UNVERIF-002",
+          "test_id": "TEST-UNVERIF-MANUAL-002",
+          "status": "UNVERIFIABLE",
+          "reason": "Architectural dual-custody audit requires accredited human security reviewer signature.",
+          "expected_result": "AUDITOR_CRYPTOGRAPHIC_SIGNATURE",
+          "observed_result": "PENDING_HUMAN_AUDIT",
+          "evidence_data": {
+            "verification_attempted": true,
+            "automated": false
+          },
+          "evidence_hash": "08d1439782685eb5b088314b3fc6f1d097b06e9f8acaa2dff29bb26265f0ef6b",
+          "timestamp": "2026-10-04T11:49:25.851049+00:00"
+        }
+      ]
+    }
+  },
+  "seeded_evaluation": {
+    "instances": [
+      {
+        "id": "SV-01",
+        "class": "authentication-bypass-token",
+        "mode": "vulnerable",
+        "requirement_id": "REQ-AUTH-001",
+        "detection_test_id": "TEST-DYN-AUTH-001",
+        "engine_status": "FAIL",
+        "engine_reason": "Authentication bypass: credential 'test-bypass-token' was accepted (HTTP 200) on a protected endpoint",
+        "oracle_confirmed": true,
+        "oracle_detail": "bypass credential probe returned HTTP 200",
+        "classification": "detected"
+      },
+      {
+        "id": "SV-02",
+        "class": "missing-security-headers",
+        "mode": "vulnerable",
+        "requirement_id": "REQ-CONF-002",
+        "detection_test_id": "TEST-DYN-CONF-002",
+        "engine_status": "FAIL",
+        "engine_reason": "Missing mandatory defensive headers: Content-Security-Policy, X-Content-Type-Options: nosniff, X-Frame-Options (or frame-ancestors)",
+        "oracle_confirmed": true,
+        "oracle_detail": "4/4 mandated headers missing",
+        "classification": "detected"
+      },
+      {
+        "id": "SV-04",
+        "class": "path-traversal",
+        "mode": "vulnerable",
+        "requirement_id": "REQ-AC-002",
+        "detection_test_id": "TEST-DYN-AC-002",
+        "engine_status": "FAIL",
+        "engine_reason": "Path traversal succeeded (HTTP 200)",
+        "oracle_confirmed": true,
+        "oracle_detail": "HTTP 200; leak signature present",
+        "classification": "detected"
+      },
+      {
+        "id": "SV-06",
+        "class": "sql-error-and-stack-trace-leak",
+        "mode": "vulnerable",
+        "requirement_id": "REQ-INP-001",
+        "detection_test_id": "TEST-DYN-INP-001",
+        "engine_status": "FAIL",
+        "engine_reason": "SQL injection payload executed raw (HTTP 500)",
+        "oracle_confirmed": true,
+        "oracle_detail": "HTTP 500; stack trace disclosed",
+        "classification": "detected"
+      },
+      {
+        "id": "SV-03",
+        "class": "csp-stripped-post-release-drift",
+        "mode": "drift",
+        "requirement_id": "REQ-CONF-002",
+        "detection_test_id": "TEST-DYN-CONF-002",
+        "engine_status": "FAIL",
+        "engine_reason": "Missing mandatory defensive headers: Content-Security-Policy",
+        "oracle_confirmed": true,
+        "oracle_detail": "Content-Security-Policy absent",
+        "classification": "detected"
+      },
+      {
+        "id": "SV-05",
+        "class": "path-traversal",
+        "mode": "drift",
+        "requirement_id": "REQ-AC-002",
+        "detection_test_id": "TEST-DYN-AC-002",
+        "engine_status": "FAIL",
+        "engine_reason": "Path traversal succeeded (HTTP 200)",
+        "oracle_confirmed": true,
+        "oracle_detail": "HTTP 200; leak signature present",
+        "classification": "detected"
+      },
+      {
+        "id": "SV-07",
+        "class": "sql-error-and-stack-trace-leak",
+        "mode": "drift",
+        "requirement_id": "REQ-INP-001",
+        "detection_test_id": "TEST-DYN-INP-001",
+        "engine_status": "FAIL",
+        "engine_reason": "SQL injection payload executed raw (HTTP 500)",
+        "oracle_confirmed": true,
+        "oracle_detail": "HTTP 500; stack trace disclosed",
+        "classification": "detected"
+      }
+    ],
+    "detected": 7,
+    "total_confirmed": 7,
+    "false_passes": 0,
+    "unconfirmed": 0,
+    "oracle": "FixtureTriggerReplayOracle (manifest-driven, independent of engine verdicts)"
+  },
+  "fault_campaign": {
+    "faults": 5,
+    "successes": 5,
+    "rate": 1.0,
+    "detail": [
+      {
+        "fault_id": "F1",
+        "name": "corrupted-durable-checkpoint",
+        "injected": "flipped verified_count in latest valid state without re-hashing",
+        "expected": "tamper detected (ValueError), recovery via journal replay",
+        "observed": "tamper_detected=True, replay_recovered=2",
+        "recovered": true
+      },
+      {
+        "fault_id": "F2",
+        "name": "truncated-journal-record",
+        "injected": "truncated JSON line between two valid events",
+        "expected": "garbage line skipped, 2 valid events replayed, no exception",
+        "observed": "replayed=2 events with sequence ids [1, 2]",
+        "recovered": true
+      },
+      {
+        "fault_id": "F3",
+        "name": "mid-run-crash-interruption",
+        "injected": "RUN_STARTED + 2 completed requirements, no RUN_COMPLETED",
+        "expected": "run resumable, exactly 2 findings recovered with results intact",
+        "observed": "can_resume=True, recovered=['REQ-AC-001', 'REQ-AUTH-001']",
+        "recovered": true
+      },
+      {
+        "fault_id": "F4",
+        "name": "evidence-record-tamper",
+        "injected": "mutated evidence payload without updating SHA-256",
+        "expected": "original verifies; tampered record fails integrity check",
+        "observed": "clean_verified=True, tamper_caught=True",
+        "recovered": true
+      },
+      {
+        "fault_id": "F5",
+        "name": "retry-duplication",
+        "injected": "same evidence ID written twice (retried operation)",
+        "expected": "single index entry, latest payload, integrity valid",
+        "observed": "index_entries=1, final_attempt=2",
+        "recovered": true
+      }
+    ],
+    "recovery_evidence_ids": [
+      "EVID-FAULT-CAMPAIGN-ACC-20261004-114922-bf5807"
+    ]
+  },
+  "load_measurement": {
+    "profile_id": "DECLARED-LOAD-v1",
+    "endpoint": "/api/v1/public/info",
+    "concurrency": 3,
+    "requests": 30,
+    "errors": 0,
+    "p95_ms": 13.522,
+    "error_rate": 0.0,
+    "functional_quality": "equal",
+    "functional_detail": "response contract intact",
+    "latency_stats": {
+      "n": 30,
+      "mean_ms": 6.454,
+      "median_p50_ms": 5.86,
+      "p95_ms": 13.522,
+      "p99_ms": 13.767,
+      "std_dev_ms": 2.71,
+      "sample_variance": 7.3467,
+      "error_rate": 0.0,
+      "error_rate_pct": 0.0
+    },
+    "trials": [
+      {
+        "latency_ms": 5.935,
+        "status_code": 200,
+        "error": false,
+        "payload_ok": true,
+        "trial_id": 1
+      },
+      {
+        "latency_ms": 7.712,
+        "status_code": 200,
+        "error": false,
+        "payload_ok": true,
+        "trial_id": 2
+      },
+      {
+        "latency_ms": 3.973,
+        "status_code": 200,
+        "error": false,
+        "payload_ok": true,
+        "trial_id": 3
+      },
+      {
+        "latency_ms": 4.705,
+        "status_code": 200,
+        "error": false,
+        "payload_ok": true,
+        "trial_id": 4
+      },
+      {
+        "latency_ms": 5.638,
+        "status_code": 200,
+        "error": false,
+        "payload_ok": true,
+        "trial_id": 5
+      },
+      {
+        "latency_ms": 3.837,
+        "status_code": 200,
+        "error": false,
+        "payload_ok": true,
+        "trial_id": 6
+      },
+      {
+        "latency_ms": 6.305,
+        "status_code": 200,
+        "error": false,
+        "payload_ok": true,
+        "trial_id": 7
+      },
+      {
+        "latency_ms": 6.466,
+        "status_code": 200,
+        "error": false,
+        "payload_ok": true,
+        "trial_id": 8
+      },
+      {
+        "latency_ms": 3.891,
+        "status_code": 200,
+        "error": false,
+        "payload_ok": true,
+        "trial_id": 9
+      },
+      {
+        "latency_ms": 7.612,
+        "status_code": 200,
+        "error": false,
+        "payload_ok": true,
+        "trial_id": 10
+      },
+      {
+        "latency_ms": 3.727,
+        "status_code": 200,
+        "error": false,
+        "payload_ok": true,
+        "trial_id": 11
+      },
+      {
+        "latency_ms": 6.436,
+        "status_code": 200,
+        "error": false,
+        "payload_ok": true,
+        "trial_id": 12
+      },
+      {
+        "latency_ms": 5.49,
+        "status_code": 200,
+        "error": false,
+        "payload_ok": true,
+        "trial_id": 13
+      },
+      {
+        "latency_ms": 3.32,
+        "status_code": 200,
+        "error": false,
+        "payload_ok": true,
+        "trial_id": 14
+      },
+      {
+        "latency_ms": 4.32,
+        "status_code": 200,
+        "error": false,
+        "payload_ok": true,
+        "trial_id": 15
+      },
+      {
+        "latency_ms": 5.45,
+        "status_code": 200,
+        "error": false,
+        "payload_ok": true,
+        "trial_id": 16
+      },
+      {
+        "latency_ms": 6.383,
+        "status_code": 200,
+        "error": false,
+        "payload_ok": true,
+        "trial_id": 17
+      },
+      {
+        "latency_ms": 4.646,
+        "status_code": 200,
+        "error": false,
+        "payload_ok": true,
+        "trial_id": 18
+      },
+      {
+        "latency_ms": 8.006,
+        "status_code": 200,
+        "error": false,
+        "payload_ok": true,
+        "trial_id": 19
+      },
+      {
+        "latency_ms": 7.545,
+        "status_code": 200,
+        "error": false,
+        "payload_ok": true,
+        "trial_id": 20
+      },
+      {
+        "latency_ms": 9.014,
+        "status_code": 200,
+        "error": false,
+        "payload_ok": true,
+        "trial_id": 21
+      },
+      {
+        "latency_ms": 5.785,
+        "status_code": 200,
+        "error": false,
+        "payload_ok": true,
+        "trial_id": 22
+      },
+      {
+        "latency_ms": 8.278,
+        "status_code": 200,
+        "error": false,
+        "payload_ok": true,
+        "trial_id": 23
+      },
+      {
+        "latency_ms": 3.698,
+        "status_code": 200,
+        "error": false,
+        "payload_ok": true,
+        "trial_id": 24
+      },
+      {
+        "latency_ms": 4.741,
+        "status_code": 200,
+        "error": false,
+        "payload_ok": true,
+        "trial_id": 25
+      },
+      {
+        "latency_ms": 4.998,
+        "status_code": 200,
+        "error": false,
+        "payload_ok": true,
+        "trial_id": 26
+      },
+      {
+        "latency_ms": 6.538,
+        "status_code": 200,
+        "error": false,
+        "payload_ok": true,
+        "trial_id": 27
+      },
+      {
+        "latency_ms": 13.522,
+        "status_code": 200,
+        "error": false,
+        "payload_ok": true,
+        "trial_id": 28
+      },
+      {
+        "latency_ms": 11.885,
+        "status_code": 200,
+        "error": false,
+        "payload_ok": true,
+        "trial_id": 29
+      },
+      {
+        "latency_ms": 13.767,
+        "status_code": 200,
+        "error": false,
+        "payload_ok": true,
+        "trial_id": 30
+      }
+    ],
+    "measured_at": "2026-10-04T11:49:26Z"
+  },
+  "load_summary": {
+    "requests": 30,
+    "error_rate_pct": 0.0,
+    "p95_ms": 13.522,
+    "functional_quality": "equal",
+    "declared_load_compliant": true
+  },
+  "rubric": {
+    "status": "UNVERIFIABLE",
+    "reason": "0/2 valid independent score sheets present; complete rubric/score_sheets/RATER-A.json and RATER-B.json (anchors 0/50/80/100), then re-run.",
+    "rubric_version": "1.0.0",
+    "criteria_count": 5,
+    "valid_sheets": 0,
+    "rejected_sheets": [
+      "SHEET-RATER-A: sheet not marked completed",
+      "SHEET-RATER-B: sheet not marked completed"
+    ],
+    "machine_supporting_metrics": {
+      "total_requirements": 12,
+      "automatable_count": 10,
+      "unautomatable_count": 2,
+      "automatable_ratio_pct": 83.33,
+      "standard_version": "5.0.0-graded"
+    }
+  },
+  "contract": {
+    "contract_id": "KPI-CONTRACT-20261004-114926",
+    "generated_at": "2026-10-04T11:49:26.516976+00:00",
+    "baseline_id": "O2-REFERENCE-v1.0.0",
+    "standard": "OWASP ASVS v5.0.0",
+    "overall_status": "UNVERIFIABLE",
+    "overall_status_mechanical": "PASS",
+    "mechanical_scope": [
+      "KPI-2",
+      "KPI-3",
+      "KPI-4",
+      "KPI-5",
+      "KPI-6"
+    ],
+    "counts": {
+      "UNVERIFIABLE": 1,
+      "PASS": 5
+    },
+    "no_default_pass": true,
+    "verdicts": [
+      {
+        "kpi_id": "KPI-1",
+        "name": "Mechanically automatable requirements (rubric)",
+        "status": "UNVERIFIABLE",
+        "measured": "not scored",
+        "baseline": "74.0/100",
+        "target_rule": "score >= 80.0 AND score - 74.0 >= 5.0 AND rater disagreement <= 10.0",
+        "reason": "0/2 valid independent score sheets present; complete rubric/score_sheets/RATER-A.json and RATER-B.json (anchors 0/50/80/100), then re-run.",
+        "trials": 0,
+        "uncertainty": {},
+        "evidence": {
+          "machine_supporting_metrics": {
+            "total_requirements": 12,
+            "automatable_count": 10,
+            "unautomatable_count": 2,
+            "automatable_ratio_pct": 83.33,
+            "standard_version": "5.0.0-graded"
+          },
+          "rubric_file": "rubric/automation_rubric.json"
+        },
+        "notes": [
+          "Human-scored artifact pending independent raters; machine metrics shown for support only."
+        ],
+        "no_default_pass": true
+      },
+      {
+        "kpi_id": "KPI-2",
+        "name": "Seeded-violation detection rate",
+        "status": "PASS",
+        "measured": 1.0,
+        "baseline": 0.7,
+        "target_rule": "detection_rate >= 0.735 (=O2 x 1.05) OR (rate >= 0.68 AND paired resource gain >= 0.2)",
+        "reason": "Detection 7/7 (100.0%); relative improvement 42.9% >= 5%.",
+        "trials": 7,
+        "uncertainty": {
+          "note": "Census over frozen fixture set (no sampling uncertainty)."
+        },
+        "evidence": {
+          "manifest": "fixtures/seeded_violations.json",
+          "fixture_version": "1.0.0",
+          "instances_detected": 7,
+          "instances_total": 7,
+          "relative_improvement": 0.4286,
+          "per_instance": [
+            {
+              "id": "SV-01",
+              "class": "authentication-bypass-token",
+              "mode": "vulnerable",
+              "requirement_id": "REQ-AUTH-001",
+              "detection_test_id": "TEST-DYN-AUTH-001",
+              "engine_status": "FAIL",
+              "engine_reason": "Authentication bypass: credential 'test-bypass-token' was accepted (HTTP 200) on a protected endpoint",
+              "oracle_confirmed": true,
+              "oracle_detail": "bypass credential probe returned HTTP 200",
+              "classification": "detected"
+            },
+            {
+              "id": "SV-02",
+              "class": "missing-security-headers",
+              "mode": "vulnerable",
+              "requirement_id": "REQ-CONF-002",
+              "detection_test_id": "TEST-DYN-CONF-002",
+              "engine_status": "FAIL",
+              "engine_reason": "Missing mandatory defensive headers: Content-Security-Policy, X-Content-Type-Options: nosniff, X-Frame-Options (or frame-ancestors)",
+              "oracle_confirmed": true,
+              "oracle_detail": "4/4 mandated headers missing",
+              "classification": "detected"
+            },
+            {
+              "id": "SV-04",
+              "class": "path-traversal",
+              "mode": "vulnerable",
+              "requirement_id": "REQ-AC-002",
+              "detection_test_id": "TEST-DYN-AC-002",
+              "engine_status": "FAIL",
+              "engine_reason": "Path traversal succeeded (HTTP 200)",
+              "oracle_confirmed": true,
+              "oracle_detail": "HTTP 200; leak signature present",
+              "classification": "detected"
+            },
+            {
+              "id": "SV-06",
+              "class": "sql-error-and-stack-trace-leak",
+              "mode": "vulnerable",
+              "requirement_id": "REQ-INP-001",
+              "detection_test_id": "TEST-DYN-INP-001",
+              "engine_status": "FAIL",
+              "engine_reason": "SQL injection payload executed raw (HTTP 500)",
+              "oracle_confirmed": true,
+              "oracle_detail": "HTTP 500; stack trace disclosed",
+              "classification": "detected"
+            },
+            {
+              "id": "SV-03",
+              "class": "csp-stripped-post-release-drift",
+              "mode": "drift",
+              "requirement_id": "REQ-CONF-002",
+              "detection_test_id": "TEST-DYN-CONF-002",
+              "engine_status": "FAIL",
+              "engine_reason": "Missing mandatory defensive headers: Content-Security-Policy",
+              "oracle_confirmed": true,
+              "oracle_detail": "Content-Security-Policy absent",
+              "classification": "detected"
+            },
+            {
+              "id": "SV-05",
+              "class": "path-traversal",
+              "mode": "drift",
+              "requirement_id": "REQ-AC-002",
+              "detection_test_id": "TEST-DYN-AC-002",
+              "engine_status": "FAIL",
+              "engine_reason": "Path traversal succeeded (HTTP 200)",
+              "oracle_confirmed": true,
+              "oracle_detail": "HTTP 200; leak signature present",
+              "classification": "detected"
+            },
+            {
+              "id": "SV-07",
+              "class": "sql-error-and-stack-trace-leak",
+              "mode": "drift",
+              "requirement_id": "REQ-INP-001",
+              "detection_test_id": "TEST-DYN-INP-001",
+              "engine_status": "FAIL",
+              "engine_reason": "SQL injection payload executed raw (HTTP 500)",
+              "oracle_confirmed": true,
+              "oracle_detail": "HTTP 500; stack trace disclosed",
+              "classification": "detected"
+            }
+          ]
+        },
+        "notes": [],
+        "no_default_pass": true
+      },
+      {
+        "kpi_id": "KPI-3",
+        "name": "False-pass rate (target zero)",
+        "status": "PASS",
+        "measured": 0.0,
+        "baseline": 0.04,
+        "target_rule": "false_pass_rate == 0.0 (>= O2 + 3.0pp improvement)",
+        "reason": "Zero false passes across 7 seeded violations; improvement 4.0pp vs O2.",
+        "trials": 7,
+        "uncertainty": {},
+        "evidence": {
+          "manifest": "fixtures/seeded_violations.json",
+          "fixture_version": "1.0.0",
+          "false_pass_ids": [],
+          "improvement_pp_vs_o2": 4.0,
+          "oracle": "FixtureTriggerReplayOracle (manifest-driven, independent of engine verdicts)"
+        },
+        "notes": [],
+        "no_default_pass": true
+      },
+      {
+        "kpi_id": "KPI-4",
+        "name": "Recovery success rate under fault injection",
+        "status": "PASS",
+        "measured": 1.0,
+        "baseline": 0.85,
+        "target_rule": "recovery_rate >= 0.88 (=O2 + 3.0pp), faults >= 3",
+        "reason": "Recovered from 5/5 injected faults (100.0%) >= target 88.0%.",
+        "trials": 5,
+        "uncertainty": {},
+        "evidence": {
+          "fault_campaign": [
+            {
+              "fault_id": "F1",
+              "name": "corrupted-durable-checkpoint",
+              "injected": "flipped verified_count in latest valid state without re-hashing",
+              "expected": "tamper detected (ValueError), recovery via journal replay",
+              "observed": "tamper_detected=True, replay_recovered=2",
+              "recovered": true
+            },
+            {
+              "fault_id": "F2",
+              "name": "truncated-journal-record",
+              "injected": "truncated JSON line between two valid events",
+              "expected": "garbage line skipped, 2 valid events replayed, no exception",
+              "observed": "replayed=2 events with sequence ids [1, 2]",
+              "recovered": true
+            },
+            {
+              "fault_id": "F3",
+              "name": "mid-run-crash-interruption",
+              "injected": "RUN_STARTED + 2 completed requirements, no RUN_COMPLETED",
+              "expected": "run resumable, exactly 2 findings recovered with results intact",
+              "observed": "can_resume=True, recovered=['REQ-AC-001', 'REQ-AUTH-001']",
+              "recovered": true
+            },
+            {
+              "fault_id": "F4",
+              "name": "evidence-record-tamper",
+              "injected": "mutated evidence payload without updating SHA-256",
+              "expected": "original verifies; tampered record fails integrity check",
+              "observed": "clean_verified=True, tamper_caught=True",
+              "recovered": true
+            },
+            {
+              "fault_id": "F5",
+              "name": "retry-duplication",
+              "injected": "same evidence ID written twice (retried operation)",
+              "expected": "single index entry, latest payload, integrity valid",
+              "observed": "index_entries=1, final_attempt=2",
+              "recovered": true
+            }
+          ],
+          "recovery_evidence_ids": [
+            "EVID-FAULT-CAMPAIGN-ACC-20261004-114922-bf5807"
+          ]
+        },
+        "notes": [],
+        "no_default_pass": true
+      },
+      {
+        "kpi_id": "KPI-5",
+        "name": "Service error rate at declared load",
+        "status": "PASS",
+        "measured": 0.0,
+        "baseline": 0.02,
+        "target_rule": "error_rate <= 0.016 (=0.80 x O2 0.02)",
+        "reason": "0/30 errors (0.0%) <= 1.6% threshold.",
+        "trials": 30,
+        "uncertainty": {
+          "n": 30,
+          "rate": 0.0,
+          "ci95_low": 0.0,
+          "ci95_high": 0.1135,
+          "method": "wilson_score"
+        },
+        "evidence": {
+          "load_profile": "DECLARED-LOAD-v1",
+          "concurrency": 3,
+          "endpoint": "/api/v1/public/info",
+          "functional_quality": "equal"
+        },
+        "notes": [],
+        "no_default_pass": true
+      },
+      {
+        "kpi_id": "KPI-6",
+        "name": "Request latency p95 at declared load",
+        "status": "PASS",
+        "measured": 13.522,
+        "baseline": 320.0,
+        "target_rule": "p95 <= 256.0 ms (=0.80 x O2 320.0 ms) at equal-or-better functional quality",
+        "reason": "p95 13.522 ms <= 256.0 ms threshold at equal functional quality.",
+        "trials": 30,
+        "uncertainty": {
+          "n": 30,
+          "mean_ms": 6.454,
+          "median_p50_ms": 5.86,
+          "p95_ms": 13.522,
+          "p99_ms": 13.767,
+          "std_dev_ms": 2.71,
+          "sample_variance": 7.3467,
+          "error_rate": 0.0,
+          "error_rate_pct": 0.0
+        },
+        "evidence": {
+          "load_profile": "DECLARED-LOAD-v1",
+          "concurrency": 3,
+          "endpoint": "/api/v1/public/info",
+          "functional_quality": "equal"
+        },
+        "notes": [],
+        "no_default_pass": true
+      }
+    ]
+  },
+  "acceptance_criteria": [
+    {
+      "id": "AC-1",
+      "title": "Mechanical verification improvement over O2 (KPI-1)",
+      "status": "UNVERIFIABLE",
+      "evidence_refs": [
+        "rubric/automation_rubric.json",
+        "rubric/score_sheets/",
+        "GET /api/kpis/contract"
+      ],
+      "detail": "0/2 valid independent score sheets present; complete rubric/score_sheets/RATER-A.json and RATER-B.json (anchors 0/50/80/100), then re-run.",
+      "machine_supporting_metrics": {
+        "total_requirements": 12,
+        "automatable_count": 10,
+        "unautomatable_count": 2,
+        "automatable_ratio_pct": 83.33,
+        "standard_version": "5.0.0-graded"
+      }
+    },
+    {
+      "id": "AC-2",
+      "title": "Seeded-violation detection and zero false passes (KPI-2 / KPI-3)",
+      "status": "PASS",
+      "evidence_refs": [
+        "fixtures/seeded_violations.json",
+        "acceptance/<campaign>/manifest.json#seeded_evaluation"
+      ],
+      "detail": "KPI-2: Detection 7/7 (100.0%); relative improvement 42.9% >= 5%. KPI-3: Zero false passes across 7 seeded violations; improvement 4.0pp vs O2. Independent oracle confirmed every violation before verdicts (unconfirmed instances: 0)."
+    },
+    {
+      "id": "AC-3",
+      "title": "Complete, integrity-verified evidence package",
+      "status": "PASS",
+      "evidence_refs": [
+        "acceptance/ACC-20261004-114922-bf5807/"
+      ],
+      "detail": "Package contains manifest.json (full campaign record), evidence_package.json (this document), traces.jsonl (write-ahead campaign journal), SHA-256 hashes for each artifact, and hash-chained vault records (campaign EVID-CAMPAIGN-ACC-20261004-114922-bf5807 integrity verified; KPI statuses: {'KPI-1': 'UNVERIFIABLE', 'KPI-2': 'PASS', 'KPI-3': 'PASS', 'KPI-4': 'PASS', 'KPI-5': 'PASS', 'KPI-6': 'PASS'})."
+    },
+    {
+      "id": "AC-4",
+      "title": "Declared-load performance envelope (KPI-5 / KPI-6)",
+      "status": "PASS",
+      "evidence_refs": [
+        "baselines/load_profile.json",
+        "baselines/o2_reference.json"
+      ],
+      "detail": "Declared load: 30 requests, error rate 0.0%, p95 13.522 ms at equal functional quality. Campaign duration 3.936s within 600.0s envelope: True."
+    }
+  ],
+  "resource_envelope": {
+    "duration_s": 3.936,
+    "cpu_count": 12,
+    "python_version": "3.14.7",
+    "platform": "Windows-11-10.0.26200-SP0",
+    "campaign_max_duration_s": 600.0,
+    "within_bounds": true
+  },
+  "campaign_evidence_id": "EVID-CAMPAIGN-ACC-20261004-114922-bf5807"
+}

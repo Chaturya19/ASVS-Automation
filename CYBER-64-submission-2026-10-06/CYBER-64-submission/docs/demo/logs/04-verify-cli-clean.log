@@ -1,0 +1,35 @@
+# 04-verify-cli-clean.log — 2026-10-04T20:35:48Z
+## Command: WORKLOAD_MODE=clean CYBER64_SIGNING_KEY=<demo-key-redacted> python run.py --cli  (in-process verification of the bundled clean workload)
+
+C:\Users\HARSHITH RAJ\Documents\Qoder\2026-10-03\chat-1\.venv\Lib\site-packages\fastapi\testclient.py:1: StarletteDeprecationWarning: Using `httpx` with `starlette.testclient` is deprecated; install `httpx2` instead.
+  from starlette.testclient import TestClient as TestClient  # noqa
+C:\Users\HARSHITH RAJ\Documents\Qoder\2026-10-03\chat-1\.venv\Lib\site-packages\anyio\_backends\_asyncio.py:1100: StarletteDeprecationWarning: 'HTTP_422_UNPROCESSABLE_ENTITY' is deprecated. Use 'HTTP_422_UNPROCESSABLE_CONTENT' instead.
+  result = context.run(func, *args)
+
+======================================================================
+  EXECUTING SECURITY VERIFICATION ENGINE (O4 5-STATE EVALUATION)
+======================================================================
+
+Run ID: RUN-20261004-203549-7fcda6
+Gate Decision: HOLD
+Rationale: Requirements could not be mechanically verified (2 UNVERIFIABLE). Deployment held for manual review.
+
+REQ ID           | STATUS         | TEST ID              | REASON
+---------------------------------------------------------------------------
+REQ-SEC-001      | PASS           | TEST-STAT-SEC-001    | Zero hardcoded secrets found in target r
+REQ-CONF-001     | PASS           | TEST-HYB-CONF-001    | Production debug mode is strictly disabl
+REQ-DEP-001      | PASS           | TEST-STAT-DEP-001    | All pinned dependencies verified against
+REQ-AUTH-001     | PASS           | TEST-DYN-AUTH-001    | Unauthenticated request correctly reject
+REQ-AUTH-002     | PASS           | TEST-DYN-AUTH-002    | Forged/tampered signature correctly reje
+REQ-AUTH-003     | PASS           | TEST-DYN-AUTH-003    | Revoked token immediately rejected with 
+REQ-AC-001       | PASS           | TEST-DYN-AC-001      | Non-admin role correctly denied access w
+REQ-AC-002       | PASS           | TEST-DYN-AC-002      | Path traversal probe rejected
+REQ-CONF-002     | PASS           | TEST-DYN-CONF-002    | All mandatory defensive security headers
+REQ-INP-001      | PASS           | TEST-DYN-INP-001     | SQL injection payload rejected with HTTP
+REQ-UNVERIF-001  | UNVERIFIABLE   | TEST-UNVERIF-HSM-001 | External FIPS 140-3 HSM hardware attesta
+REQ-UNVERIF-002  | UNVERIFIABLE   | TEST-UNVERIF-MANUAL-002 | Architectural dual-custody audit require
+
+======================================================================
+  Summary: PASS=10  FAIL=0  UNVERIFIABLE=2  HOLD=0
+======================================================================
+

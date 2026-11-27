@@ -1,0 +1,20 @@
+{
+  "profile_id": "DECLARED-LOAD-v1",
+  "declared_at": "2026-10-04",
+  "notes": "Declared load used for KPI-5 (error rate) and KPI-6 (p95 latency). Both metrics are measured against the same envelope and the same endpoint.",
+  "target": {
+    "endpoint": "/api/v1/public/info",
+    "method": "GET",
+    "source": "bundled reference workload (app/target_service.py)"
+  },
+  "load": {
+    "requests": 30,
+    "concurrency": 3,
+    "timeout_ms": 5000
+  },
+  "functional_probe": {
+    "endpoint": "/api/v1/public/info",
+    "expected_fields": ["service", "mode", "status"],
+    "expected_status": 200
+  }
+}

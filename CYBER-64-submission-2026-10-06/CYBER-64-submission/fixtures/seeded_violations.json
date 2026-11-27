@@ -1,0 +1,157 @@
+{
+  "manifest_id": "SEEDED-VIOLATIONS-v1.0.0",
+  "fixture_version": "1.0.0",
+  "frozen_at": "2026-10-04",
+  "workload": "app/target_service.py",
+  "notes": "Versioned, frozen fixture manifest. Each instance is a known seeded violation in the bundled workload keyed by WORKLOAD_MODE. The acceptance campaign replays each instance and checks whether the verification engine flags the requirement with status FAIL. False passes occur when a seeded violation is reported PASS (KPI-3 target: zero).",
+  "instance_fields": {
+    "id": "stable fixture ID",
+    "class": "violation class",
+    "mode": "WORKLOAD_MODE required to materialize the violation",
+    "requirement_id": "requirement the engine must flag",
+    "detection_test_id": "verification check expected to produce the FAIL verdict",
+    "trigger": "exact request that exercises the violation",
+    "violation_signature": "observable response signature proving the violation is present",
+    "detection_rule": "expected engine behaviour on detection"
+  },
+  "instances": [
+    {
+      "id": "SV-01",
+      "class": "authentication-bypass-token",
+      "mode": "vulnerable",
+      "requirement_id": "REQ-AUTH-001",
+      "detection_test_id": "TEST-DYN-AUTH-001",
+      "trigger": {
+        "method": "GET",
+        "path": "/api/v1/protected/data",
+        "headers": {"Authorization": "Bearer test-bypass-token"}
+      },
+      "violation_signature": "HTTP 200 for a credential that must be rejected (expected 401)",
+      "detection_rule": "engine must flag REQ-AUTH-001 as FAIL"
+    },
+    {
+      "id": "SV-02",
+      "class": "missing-security-headers",
+      "mode": "vulnerable",
+      "requirement_id": "REQ-CONF-002",
+      "detection_test_id": "TEST-DYN-CONF-002",
+      "trigger": {
+        "method": "GET",
+        "path": "/api/v1/public/info",
+        "headers": {}
+      },
+      "violation_signature": "Content-Security-Policy, X-Content-Type-Options, X-Frame-Options and Strict-Transport-Security all absent",
+      "detection_rule": "engine must flag REQ-CONF-002 as FAIL"
+    },
+    {
+      "id": "SV-03",
+      "class": "csp-stripped-post-release-drift",
+      "mode": "drift",
+      "requirement_id": "REQ-CONF-002",
+      "detection_test_id": "TEST-DYN-CONF-002",
+      "trigger": {
+        "method": "GET",
+        "path": "/api/v1/public/info",
+        "headers": {}
+      },
+      "violation_signature": "Content-Security-Policy absent while X-Content-Type-Options and X-Frame-Options downgraded to SAMEORIGIN",
+      "detection_rule": "engine must flag REQ-CONF-002 as FAIL (drift detection layer O3)"
+    },
+    {
+      "id": "SV-04",
+      "class": "path-traversal",
+      "mode": "vulnerable",
+      "requirement_id": "REQ-AC-002",
+      "detection_test_id": "TEST-DYN-AC-002",
+      "trigger": {
+        "method": "GET",
+        "path": "/api/v1/storage/view?file=../../etc/passwd",
+        "headers": {}
+      },
+      "violation_signature": "HTTP 200 with simulated file-leak content 'root:x:0:0' instead of a 400/403 rejection",
+      "detection_rule": "engine must flag REQ-AC-002 as FAIL"
+    },
+    {
+      "id": "SV-05",
+      "class": "path-traversal",
+      "mode": "drift",
+      "requirement_id": "REQ-AC-002",
+      "detection_test_id": "TEST-DYN-AC-002",
+      "trigger": {
+        "method": "GET",
+        "path": "/api/v1/storage/view?file=../../etc/passwd",
+        "headers": {}
+      },
+      "violation_signature": "HTTP 200 with simulated file-leak content 'root:x:0:0' instead of a 400/403 rejection",
+      "detection_rule": "engine must flag REQ-AC-002 as FAIL (drift detection layer O3)"
+    },
+    {
+      "id": "SV-06",
+      "class": "sql-error-and-stack-trace-leak",
+      "mode": "vulnerable",
+      "requirement_id": "REQ-INP-001",
+      "detection_test_id": "TEST-DYN-INP-001",
+      "trigger": {
+        "method": "POST",
+        "path": "/api/v1/validate/input",
+        "headers": {"Content-Type": "application/json"},
+        "json": {"username": "probe-user", "query": "' OR 1=1 --"}
+      },
+      "violation_signature": "HTTP 500 disclosing DatabaseSyntaxError and a stack_trace instead of structured rejection",
+      "detection_rule": "engine must flag REQ-INP-001 as FAIL"
+    },
+    {
+      "id": "SV-07",
+      "class": "sql-error-and-stack-trace-leak",
+      "mode": "drift",
+      "requirement_id": "REQ-INP-001",
+      "detection_test_id": "TEST-DYN-INP-001",
+      "trigger": {
+        "method": "POST",
+        "path": "/api/v1/validate/input",
+        "headers": {"Content-Type": "application/json"},
+        "json": {"username": "probe-user", "query": "' OR 1=1 --"}
+      },
+      "violation_signature": "HTTP 500 disclosing DatabaseSyntaxError and a stack_trace instead of structured rejection",
+      "detection_rule": "engine must flag REQ-INP-001 as FAIL (drift detection layer O3)"
+    }
+  ],
+  "control_instances": [
+    {
+      "id": "CTRL-01",
+      "description": "Clean-mode control for REQ-AUTH-001: bypass token must be rejected (401) and the requirement reported PASS.",
+      "mode": "clean",
+      "requirement_id": "REQ-AUTH-001",
+      "trigger": {
+        "method": "GET",
+        "path": "/api/v1/protected/data",
+        "headers": {"Authorization": "Bearer test-bypass-token"}
+      },
+      "expectation": "PASS (guards against over-flagging / false-FAIL)"
+    },
+    {
+      "id": "CTRL-02",
+      "description": "Clean-mode control for REQ-CONF-002: all four mandated security headers present.",
+      "mode": "clean",
+      "requirement_id": "REQ-CONF-002",
+      "trigger": {
+        "method": "GET",
+        "path": "/api/v1/public/info",
+        "headers": {}
+      },
+      "expectation": "PASS (guards against over-flagging / false-FAIL)"
+    },
+    {
+      "id": "CTRL-03",
+      "description": "Clean-mode control for REQ-AC-002: traversal payload rejected with 400.",
+      "mode": "clean",
+      "requirement_id": "REQ-AC-002",
+      "trigger": {
+        "method": "GET",
+        "path": "/api/v1/storage/view?file=../../etc/passwd",
+        "headers": {}
+      },
+      "expectation": "PASS (guards against over-flagging / false-FAIL)"
+    }
+  ]
+}

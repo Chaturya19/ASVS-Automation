@@ -1,0 +1,567 @@
+%PDF-1.4
+%“Œ‹ž ReportLab Generated PDF document (opensource)
+1 0 obj
+<<
+/F1 2 0 R /F2 3 0 R /F3 4 0 R /F4 5 0 R
+>>
+endobj
+2 0 obj
+<<
+/BaseFont /Helvetica /Encoding /WinAnsiEncoding /Name /F1 /Subtype /Type1 /Type /Font
+>>
+endobj
+3 0 obj
+<<
+/BaseFont /Helvetica-Bold /Encoding /WinAnsiEncoding /Name /F2 /Subtype /Type1 /Type /Font
+>>
+endobj
+4 0 obj
+<<
+/BaseFont /Courier /Encoding /WinAnsiEncoding /Name /F3 /Subtype /Type1 /Type /Font
+>>
+endobj
+5 0 obj
+<<
+/BaseFont /Helvetica-Oblique /Encoding /WinAnsiEncoding /Name /F4 /Subtype /Type1 /Type /Font
+>>
+endobj
+6 0 obj
+<<
+/Contents 10 0 R /MediaBox [ 0 0 841.8898 595.2756 ] /Parent 9 0 R /Resources <<
+/Font 1 0 R /ProcSet [ /PDF /Text /ImageB /ImageC /ImageI ]
+>> /Rotate 0 /Trans <<
+
+>> 
+  /Type /Page
+>>
+endobj
+7 0 obj
+<<
+/PageMode /UseNone /Pages 9 0 R /Type /Catalog
+>>
+endobj
+8 0 obj
+<<
+/Author (CYBER-64 AppSec Verification Platform) /CreationDate (D:20261005020853+05'00') /Creator (\(unspecified\)) /Keywords () /ModDate (D:20261005020853+05'00') /Producer (ReportLab PDF Library - \(opensource\)) 
+  /Subject (\(unspecified\)) /Title (CYBER-64 Verification Report) /Trapped /False
+>>
+endobj
+9 0 obj
+<<
+/Count 1 /Kids [ 6 0 R ] /Type /Pages
+>>
+endobj
+10 0 obj
+<<
+/Length 10429
+>>
+stream
+1 0 0 1 0 0 cm  BT /F1 12 Tf 14.4 TL ET
+q
+1 0 0 1 45.68504 534.2598 cm
+q
+.215686 .188235 .639216 rg
+BT 1 0 0 1 0 4 Tm /F2 17 Tf 21 TL (CYBER-64 Application Security Verification Report) Tj T* ET
+Q
+Q
+q
+1 0 0 1 45.68504 522.2598 cm
+q
+BT 1 0 0 1 0 3 Tm 12 TL /F1 9 Tf .278431 .333333 .411765 rg (OWASP ASVS v5.0.0 \177 Fail-closed 5-state decision contract \177 Ed25519-signed evidence chain) Tj T* ET
+Q
+Q
+q
+1 0 0 1 45.68504 516.2598 cm
+Q
+q
+1 0 0 1 39.68504 484.2598 cm
+q
+.705882 .32549 .035294 rg
+n 0 32 762.5197 -32 re f*
+0 0 0 rg
+BT /F1 10 Tf 12 TL ET
+q
+1 0 0 1 10 8 cm
+q
+1 1 1 rg
+BT 1 0 0 1 0 3 Tm /F2 13 Tf 16 TL (RESULTANT SECURITY STATUS: HOLD) Tj T* ET
+Q
+Q
+q
+1 J
+1 j
+.705882 .32549 .035294 RG
+.75 w
+n 0 32 m 762.5197 32 l S
+n 0 0 m 762.5197 0 l S
+n 0 0 m 0 32 l S
+n 762.5197 0 m 762.5197 32 l S
+Q
+Q
+Q
+q
+1 0 0 1 45.68504 478.2598 cm
+Q
+q
+1 0 0 1 39.68504 400.2598 cm
+q
+.945098 .960784 .976471 rg
+n 0 78 106.7528 -78 re f*
+.945098 .960784 .976471 rg
+n 381.2598 78 122.0031 -78 re f*
+0 0 0 rg
+BT /F1 10 Tf 12 TL ET
+q
+1 0 0 1 6 62.5 cm
+q
+.117647 .160784 .231373 rg
+BT 1 0 0 1 0 3 Tm /F2 8.5 Tf 11.5 TL (Run ID) Tj T* ET
+Q
+Q
+q
+1 0 0 1 112.7528 62.5 cm
+q
+.117647 .160784 .231373 rg
+BT 1 0 0 1 0 3 Tm /F1 8.5 Tf 11.5 TL (RUN-c13a178b) Tj T* ET
+Q
+Q
+q
+1 0 0 1 387.2598 62.5 cm
+q
+.117647 .160784 .231373 rg
+BT 1 0 0 1 0 3 Tm /F2 8.5 Tf 11.5 TL (Evidence ID) Tj T* ET
+Q
+Q
+q
+1 0 0 1 509.263 62.5 cm
+q
+.117647 .160784 .231373 rg
+BT 1 0 0 1 0 3 Tm /F1 8.5 Tf 11.5 TL (EVID-RUN-c13a178b-0001) Tj T* ET
+Q
+Q
+q
+1 0 0 1 6 43 cm
+q
+.117647 .160784 .231373 rg
+BT 1 0 0 1 0 3 Tm /F2 8.5 Tf 11.5 TL (Target) Tj T* ET
+Q
+Q
+q
+1 0 0 1 112.7528 43 cm
+q
+.117647 .160784 .231373 rg
+BT 1 0 0 1 0 3 Tm /F1 8.5 Tf 11.5 TL (CYBER-64-CORE) Tj T* ET
+Q
+Q
+q
+1 0 0 1 387.2598 43 cm
+q
+.117647 .160784 .231373 rg
+BT 1 0 0 1 0 3 Tm /F2 8.5 Tf 11.5 TL (Target Version) Tj T* ET
+Q
+Q
+q
+1 0 0 1 509.263 43 cm
+q
+.117647 .160784 .231373 rg
+BT 1 0 0 1 0 3 Tm /F1 8.5 Tf 11.5 TL (remediated-v1.0.2) Tj T* ET
+Q
+Q
+q
+1 0 0 1 6 23.5 cm
+q
+.117647 .160784 .231373 rg
+BT 1 0 0 1 0 3 Tm /F2 8.5 Tf 11.5 TL (Tested Application) Tj T* ET
+Q
+Q
+q
+1 0 0 1 112.7528 23.5 cm
+q
+.117647 .160784 .231373 rg
+BT 1 0 0 1 0 3 Tm /F1 8.5 Tf 11.5 TL (Not supplied) Tj T* ET
+Q
+Q
+q
+1 0 0 1 387.2598 23.5 cm
+q
+.117647 .160784 .231373 rg
+BT 1 0 0 1 0 3 Tm /F2 8.5 Tf 11.5 TL (ASVS Version) Tj T* ET
+Q
+Q
+q
+1 0 0 1 509.263 23.5 cm
+q
+.117647 .160784 .231373 rg
+BT 1 0 0 1 0 3 Tm /F1 8.5 Tf 11.5 TL (5.0.0) Tj T* ET
+Q
+Q
+q
+1 0 0 1 6 4 cm
+q
+.117647 .160784 .231373 rg
+BT 1 0 0 1 0 3 Tm /F2 8.5 Tf 11.5 TL (Generated \(UTC\)) Tj T* ET
+Q
+Q
+q
+1 0 0 1 112.7528 4 cm
+q
+.117647 .160784 .231373 rg
+BT 1 0 0 1 0 3 Tm /F1 8.5 Tf 11.5 TL (2026-10-04T20:38:53.611748+00:00) Tj T* ET
+Q
+Q
+q
+1 0 0 1 387.2598 4 cm
+q
+.117647 .160784 .231373 rg
+BT 1 0 0 1 0 3 Tm /F2 8.5 Tf 11.5 TL (Total Findings) Tj T* ET
+Q
+Q
+q
+1 0 0 1 509.263 4 cm
+q
+.117647 .160784 .231373 rg
+BT 1 0 0 1 0 3 Tm /F1 8.5 Tf 11.5 TL (4) Tj T* ET
+Q
+Q
+q
+1 J
+1 j
+.796078 .835294 .882353 RG
+.4 w
+n 0 78 m 762.5197 78 l S
+n 0 0 m 762.5197 0 l S
+n 0 0 m 0 78 l S
+n 762.5197 0 m 762.5197 78 l S
+n 0 58.5 m 762.5197 58.5 l S
+n 0 39 m 762.5197 39 l S
+n 0 19.5 m 762.5197 19.5 l S
+n 106.7528 0 m 106.7528 78 l S
+n 381.2598 0 m 381.2598 78 l S
+n 503.263 0 m 503.263 78 l S
+Q
+Q
+Q
+q
+1 0 0 1 45.68504 394.2598 cm
+Q
+q
+1 0 0 1 45.68504 381.2598 cm
+q
+.2 .254902 .333333 rg
+BT 1 0 0 1 0 3.5 Tm /F1 9.5 Tf 13 TL (Mandatory PASS findings lack an evaluated independent oracle verdict: v5.0.0-13.1.1, v5.0.0-15.3.1, v5.0.0-2.1.1) Tj T* ET
+Q
+Q
+q
+1 0 0 1 45.68504 373.2598 cm
+Q
+q
+1 0 0 1 39.68504 348.2598 cm
+q
+.972549 .980392 .988235 rg
+n 0 25 762.5197 -25 re f*
+0 0 0 rg
+BT /F1 10 Tf 12 TL ET
+q
+1 0 0 1 6 6 cm
+q
+BT 1 0 0 1 0 3 Tm 13 TL /F2 10 Tf .015686 .470588 .341176 rg (4) Tj /F1 10 Tf ( ) Tj (PASS) Tj T* ET
+Q
+Q
+q
+1 0 0 1 158.5039 6 cm
+q
+BT 1 0 0 1 0 3 Tm 13 TL /F2 10 Tf .72549 .109804 .109804 rg (0) Tj /F1 10 Tf ( ) Tj (FAIL) Tj T* ET
+Q
+Q
+q
+1 0 0 1 311.0079 6 cm
+q
+BT 1 0 0 1 0 3 Tm 13 TL /F2 10 Tf .705882 .32549 .035294 rg (0) Tj /F1 10 Tf ( ) Tj (UNVERIFIABLE) Tj T* ET
+Q
+Q
+q
+1 0 0 1 463.5118 6 cm
+q
+BT 1 0 0 1 0 3 Tm 13 TL /F2 10 Tf .72549 .109804 .109804 rg (0) Tj /F1 10 Tf ( ) Tj (ERROR) Tj T* ET
+Q
+Q
+q
+1 0 0 1 616.0157 6 cm
+q
+BT 1 0 0 1 0 3 Tm 13 TL /F2 10 Tf .486275 .227451 .929412 rg (0) Tj /F1 10 Tf ( ) Tj (HOLD) Tj T* ET
+Q
+Q
+q
+1 J
+1 j
+.796078 .835294 .882353 RG
+.6 w
+n 0 25 m 762.5197 25 l S
+n 0 0 m 762.5197 0 l S
+n 0 0 m 0 25 l S
+n 762.5197 0 m 762.5197 25 l S
+.886275 .909804 .941176 RG
+.4 w
+n 152.5039 0 m 152.5039 25 l S
+n 305.0079 0 m 305.0079 25 l S
+n 457.5118 0 m 457.5118 25 l S
+n 610.0157 0 m 610.0157 25 l S
+Q
+Q
+Q
+q
+1 0 0 1 45.68504 338.2598 cm
+Q
+q
+1 0 0 1 45.68504 324.2598 cm
+q
+.215686 .188235 .639216 rg
+BT 1 0 0 1 0 3 Tm /F2 11 Tf 14 TL (Per-Requirement Verification Detail) Tj T* ET
+Q
+Q
+q
+1 0 0 1 45.68504 320.2598 cm
+Q
+q
+1 0 0 1 39.68504 144.2598 cm
+q
+.215686 .188235 .639216 rg
+n 0 176 762.5197 -18 re f*
+1 1 1 rg
+n 0 158 762.5197 -39.5 re f*
+.972549 .980392 .988235 rg
+n 0 118.5 762.5197 -39.5 re f*
+1 1 1 rg
+n 0 79 762.5197 -39.5 re f*
+.972549 .980392 .988235 rg
+n 0 39.5 762.5197 -39.5 re f*
+0 0 0 rg
+BT /F1 10 Tf 12 TL ET
+q
+1 0 0 1 5 162 cm
+q
+1 1 1 rg
+BT 1 0 0 1 0 2 Tm /F2 8 Tf 10 TL (Requirement) Tj T* ET
+Q
+Q
+q
+1 0 0 1 127.0031 162 cm
+q
+1 1 1 rg
+BT 1 0 0 1 0 2 Tm /F2 8 Tf 10 TL (Result) Tj T* ET
+Q
+Q
+q
+1 0 0 1 195.6299 162 cm
+q
+1 1 1 rg
+BT 1 0 0 1 0 2 Tm /F2 8 Tf 10 TL (Severity) Tj T* ET
+Q
+Q
+q
+1 0 0 1 256.6315 162 cm
+q
+BT 1 0 0 1 0 2 Tm 10 TL /F2 8 Tf 1 1 1 rg (Finding & Reason) Tj T* ET
+Q
+Q
+q
+1 0 0 1 676.0173 162 cm
+q
+1 1 1 rg
+BT 1 0 0 1 0 2 Tm /F2 8 Tf 10 TL (Evidence Hash) Tj T* ET
+Q
+Q
+q
+1 0 0 1 5 131 cm
+q
+BT 1 0 0 1 0 14.5 Tm 11.5 TL /F1 8.5 Tf .117647 .160784 .231373 rg (v5.0.0-15.2.1) Tj  T* /F1 6.5 Tf .392157 .454902 .545098 rg (TEST-SCA-OSV-01) Tj T* ET
+Q
+Q
+q
+1 0 0 1 127.0031 142.5 cm
+q
+.015686 .470588 .341176 rg
+BT 1 0 0 1 0 3 Tm /F2 8.5 Tf 11.5 TL (PASS) Tj T* ET
+Q
+Q
+q
+1 0 0 1 195.6299 142.5 cm
+q
+.117647 .160784 .231373 rg
+BT 1 0 0 1 0 3 Tm /F1 8.5 Tf 11.5 TL (INFO) Tj T* ET
+Q
+Q
+q
+1 0 0 1 256.6315 122.5 cm
+q
+BT 1 0 0 1 0 23.5 Tm 10.5 TL /F2 8 Tf .117647 .160784 .231373 rg (v5.0.0-15.2.1) Tj /F1 8 Tf  T* (Queried OSV database for 10 package\(s\). Zero known vulnerabilities found.) Tj  T* /F1 7 Tf .72549 .109804 .109804 rg (Expected and observed values differ; a PASS requires a requirement-specific assertion, not just a rejection status.) Tj T* ET
+Q
+Q
+q
+1 0 0 1 676.0173 154 cm
+Q
+q
+1 0 0 1 5 91.5 cm
+q
+BT 1 0 0 1 0 14.5 Tm 11.5 TL /F1 8.5 Tf .117647 .160784 .231373 rg (v5.0.0-2.1.1) Tj  T* /F1 6.5 Tf .392157 .454902 .545098 rg (TEST-SAST-AST-01) Tj T* ET
+Q
+Q
+q
+1 0 0 1 127.0031 103 cm
+q
+.015686 .470588 .341176 rg
+BT 1 0 0 1 0 3 Tm /F2 8.5 Tf 11.5 TL (PASS) Tj T* ET
+Q
+Q
+q
+1 0 0 1 195.6299 103 cm
+q
+.117647 .160784 .231373 rg
+BT 1 0 0 1 0 3 Tm /F1 8.5 Tf 11.5 TL (INFO) Tj T* ET
+Q
+Q
+q
+1 0 0 1 256.6315 83 cm
+q
+BT 1 0 0 1 0 23.5 Tm 10.5 TL /F2 8 Tf .117647 .160784 .231373 rg (v5.0.0-2.1.1) Tj /F1 8 Tf  T* (AST security traversal completed across 94 file\(s\). Zero violations found for v5.0.0-2.1.1.) Tj  T* /F1 7 Tf .72549 .109804 .109804 rg (Expected and observed values differ; a PASS requires a requirement-specific assertion, not just a rejection status.) Tj T* ET
+Q
+Q
+q
+1 0 0 1 676.0173 114.5 cm
+Q
+q
+1 0 0 1 5 52 cm
+q
+BT 1 0 0 1 0 14.5 Tm 11.5 TL /F1 8.5 Tf .117647 .160784 .231373 rg (v5.0.0-15.3.1) Tj  T* /F1 6.5 Tf .392157 .454902 .545098 rg (TEST-SEC-LEAK-01) Tj T* ET
+Q
+Q
+q
+1 0 0 1 127.0031 63.5 cm
+q
+.015686 .470588 .341176 rg
+BT 1 0 0 1 0 3 Tm /F2 8.5 Tf 11.5 TL (PASS) Tj T* ET
+Q
+Q
+q
+1 0 0 1 195.6299 63.5 cm
+q
+.117647 .160784 .231373 rg
+BT 1 0 0 1 0 3 Tm /F1 8.5 Tf 11.5 TL (INFO) Tj T* ET
+Q
+Q
+q
+1 0 0 1 256.6315 43.5 cm
+q
+BT 1 0 0 1 0 23.5 Tm 10.5 TL /F2 8 Tf .117647 .160784 .231373 rg (v5.0.0-15.3.1) Tj /F1 8 Tf  T* (Secret scanner inspected 172 configuration and source files. Zero exposed credentials found.) Tj  T* /F1 7 Tf .72549 .109804 .109804 rg (Expected and observed values differ; a PASS requires a requirement-specific assertion, not just a rejection status.) Tj T* ET
+Q
+Q
+q
+1 0 0 1 676.0173 75 cm
+Q
+q
+1 0 0 1 5 12.5 cm
+q
+BT 1 0 0 1 0 14.5 Tm 11.5 TL /F1 8.5 Tf .117647 .160784 .231373 rg (v5.0.0-13.1.1) Tj  T* /F1 6.5 Tf .392157 .454902 .545098 rg (TEST-SAST-AST-01) Tj T* ET
+Q
+Q
+q
+1 0 0 1 127.0031 24 cm
+q
+.015686 .470588 .341176 rg
+BT 1 0 0 1 0 3 Tm /F2 8.5 Tf 11.5 TL (PASS) Tj T* ET
+Q
+Q
+q
+1 0 0 1 195.6299 24 cm
+q
+.117647 .160784 .231373 rg
+BT 1 0 0 1 0 3 Tm /F1 8.5 Tf 11.5 TL (INFO) Tj T* ET
+Q
+Q
+q
+1 0 0 1 256.6315 4 cm
+q
+BT 1 0 0 1 0 23.5 Tm 10.5 TL /F2 8 Tf .117647 .160784 .231373 rg (v5.0.0-13.1.1) Tj /F1 8 Tf  T* (AST security traversal completed across 94 file\(s\). Zero violations found for v5.0.0-13.1.1.) Tj  T* /F1 7 Tf .72549 .109804 .109804 rg (Expected and observed values differ; a PASS requires a requirement-specific assertion, not just a rejection status.) Tj T* ET
+Q
+Q
+q
+1 0 0 1 676.0173 35.5 cm
+Q
+q
+1 J
+1 j
+.796078 .835294 .882353 RG
+.4 w
+n 0 176 m 762.5197 176 l S
+n 0 0 m 762.5197 0 l S
+n 0 0 m 0 176 l S
+n 762.5197 0 m 762.5197 176 l S
+n 0 158 m 762.5197 158 l S
+n 0 118.5 m 762.5197 118.5 l S
+n 0 79 m 762.5197 79 l S
+n 0 39.5 m 762.5197 39.5 l S
+n 122.0031 0 m 122.0031 176 l S
+n 190.6299 0 m 190.6299 176 l S
+n 251.6315 0 m 251.6315 176 l S
+n 671.0173 0 m 671.0173 176 l S
+Q
+Q
+Q
+q
+1 0 0 1 45.68504 134.2598 cm
+Q
+q
+1 0 0 1 45.68504 120.2598 cm
+q
+.215686 .188235 .639216 rg
+BT 1 0 0 1 0 3 Tm /F2 11 Tf 14 TL (Evidence Integrity Statement) Tj T* ET
+Q
+Q
+q
+1 0 0 1 45.68504 116.2598 cm
+Q
+q
+1 0 0 1 45.68504 80.25984 cm
+q
+BT 1 0 0 1 0 27.5 Tm 12 TL /F1 8.5 Tf .2 .254902 .333333 rg (SHA-256 report digest: ) Tj /F3 7.5 Tf (db2edf5166620e357b552d74665082339158878ede33475b038542d37b0e6516) Tj /F1 8.5 Tf  T* (Signature present: False  ) Tj (\177) Tj (  Signature verified: False  ) Tj (\177) Tj (  Trust anchor verified: True) Tj  T* /F4 8.5 Tf (A SHA-256 digest detects changes only when compared with a trusted digest. It does not authenticate the producer or prevent rollback by itself.) Tj T* ET
+Q
+Q
+q
+1 0 0 1 45.68504 72.25984 cm
+Q
+q
+1 0 0 1 45.68504 50.25984 cm
+q
+.392157 .454902 .545098 rg
+BT 1 0 0 1 0 14 Tm /F1 8 Tf 11 TL (This report is a software verification output, not an OWASP certification or a substitute for manual review. Only requirements explicitly mapped to verified canonical IDs should be counted as ASVS coverage.) Tj T* (Unverifiable checks never default to PASS; unresolved checks hold the release.) Tj T* ET
+Q
+Q
+ 
+endstream
+endobj
+xref
+0 11
+0000000000 65535 f 
+0000000061 00000 n 
+0000000122 00000 n 
+0000000229 00000 n 
+0000000341 00000 n 
+0000000446 00000 n 
+0000000561 00000 n 
+0000000765 00000 n 
+0000000833 00000 n 
+0000001152 00000 n 
+0000001211 00000 n 
+trailer
+<<
+/ID 
+[<900f02f2695892a33f8f05ae88b1c5e9><900f02f2695892a33f8f05ae88b1c5e9>]
+% ReportLab generated PDF document -- digest (opensource)
+
+/Info 8 0 R
+/Root 7 0 R
+/Size 11
+>>
+startxref
+11693
+%%EOF

@@ -1,0 +1,89 @@
+{
+  "baseline_id": "O2-REFERENCE-v1.0.0",
+  "standard": "OWASP ASVS v5.0.0",
+  "frozen_at": "2026-10-04",
+  "provenance": {
+    "layer": "O2",
+    "definition": "Implement automated checks for the mechanically verifiable requirements.",
+    "description": "Frozen comparison baseline representing the O2 automated-checks-only layer, measured over the bundled reference workload under the frozen resource envelope. All KPI-1..KPI-6 deltas are computed by the KPI contract engine against these constants.",
+    "edit_policy": "Immutable between measurement campaigns. Any change requires a version bump, a dated rationale, and regeneration of the acceptance evidence package.",
+    "workload_manifest": "fixtures/seeded_violations.json"
+  },
+  "resource_envelope": {
+    "envelope_id": "ENV-O2-CLASS-v1",
+    "cpu_cores_min": 1,
+    "ram_mb_min": 512,
+    "campaign_max_duration_s": 600,
+    "python_version": ">=3.10",
+    "notes": "O2/O3/O4 are compared only when both sides ran inside this envelope (AC-4)."
+  },
+  "frozen_metrics": {
+    "catalog_coverage_pct": 36.36,
+    "unverifiable_ratio_pct": 16.67,
+    "avg_verification_latency_ms": 320.0,
+    "clean_workload_pass_rate_pct": 100.0
+  },
+  "kpis": {
+    "KPI-1": {
+      "name": "Mechanically automatable requirements (rubric)",
+      "unit": "points",
+      "score_o2": 74.0,
+      "target_score": 80.0,
+      "min_delta_points": 5.0,
+      "rubric_file": "rubric/automation_rubric.json",
+      "score_sheets_dir": "rubric/score_sheets",
+      "min_raters": 2,
+      "max_rater_disagreement_points": 10.0,
+      "criteria_count": 5,
+      "anchors": [0, 50, 80, 100]
+    },
+    "KPI-2": {
+      "name": "Seeded-violation detection rate",
+      "unit": "rate",
+      "detection_rate_o2": 0.70,
+      "min_relative_improvement": 0.05,
+      "non_inferiority_tolerance": 0.02,
+      "paired_resource_kpi": "mean_probe_ms",
+      "min_paired_resource_gain": 0.20,
+      "manifest_file": "fixtures/seeded_violations.json"
+    },
+    "KPI-3": {
+      "name": "False-pass rate (target zero)",
+      "unit": "rate",
+      "false_pass_rate_o2": 0.04,
+      "target_rate": 0.0,
+      "min_absolute_improvement_pp": 3.0,
+      "requires": ["versioned_fixtures", "independent_oracle"]
+    },
+    "KPI-4": {
+      "name": "Recovery success rate under fault injection",
+      "unit": "rate",
+      "recovery_success_rate_o2": 0.85,
+      "min_absolute_improvement_pp": 3.0,
+      "min_faults_injected": 3
+    },
+    "KPI-5": {
+      "name": "Service error rate at declared load",
+      "unit": "rate",
+      "error_rate_o2": 0.02,
+      "max_ratio_of_o2": 0.80,
+      "load_profile_file": "baselines/load_profile.json"
+    },
+    "KPI-6": {
+      "name": "Request latency p95 at declared load",
+      "unit": "ms",
+      "p95_ms_o2": 320.0,
+      "max_ratio_of_o2": 0.80,
+      "load_profile_file": "baselines/load_profile.json",
+      "requires_functional_quality": "equal_or_better"
+    }
+  },
+  "measurement_protocol": {
+    "condition_wise": true,
+    "min_trials": 30,
+    "confidence_level": 0.95,
+    "uncertainty_bound": "CI95_t",
+    "no_default_pass": true,
+    "decision_states": ["PASS", "FAIL", "UNVERIFIABLE", "ERROR", "HOLD"]
+  }
+}

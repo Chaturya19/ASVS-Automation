@@ -1,0 +1,142 @@
+2026-10-05 02:03:25,483 [INFO] Running database migrations on C:\Users\HARSHITH RAJ\AppData\Local\Temp\cyber64-demo-run\CYBER-64-platform\cyber64.db...
+2026-10-05 02:03:25,516 [INFO] Migration completed successfully. Verified 0 targets, 0 runs.
+
+======================================================================
+  AUTOMATING APPLICATION SECURITY VERIFICATION AGAINST A GRADED SYSTEM
+  Dominant Specialization: Software Modelling & DevOps (OWASP ASVS v5.0.0)
+======================================================================
+
+  [+] Starting Live Target Application Workload at: http://127.0.0.1:8011
+  [+] Starting Web Mission Control Dashboard at: http://127.0.0.1:8010
+  [+] Open your browser to http://127.0.0.1:8010 to access the GUI.
+
+  [Authentication]: Managed via PBKDF2-HMAC-SHA256 user database.
+  [+] Use 'python database/migrate.py' or register an initial account via GUI/API.
+
+INFO:     Started server process [13712]
+INFO:     Waiting for application startup.
+2026-10-05 02:03:27,883 [INFO] cyber64.startup: Mission control backend starting
+2026-10-05 02:03:27,883 [INFO] cyber64.startup: Configuration profile: {"env": "development", "host": "127.0.0.1", "port": 8000, "target_url": "http://127.0.0.1:8001", "database_path": "C:\\Users\\HARSHITH RAJ\\AppData\\Local\\Temp\\cyber64-demo-run\\CYBER-64-platform\\cyber64.db", "evidence_dir": "C:\\Users\\HARSHITH RAJ\\AppData\\Local\\Temp\\cyber64-demo-run\\CYBER-64-platform\\evidence", "csrf_enabled": false, "cookie_secure": false, "api_docs_enabled": true, "self_registration": true, "login_rate_limit": false, "pbkdf2_iterations": 600000, "log_level": "INFO", "log_format": "text", "signing_key_configured": true}
+INFO:     Application startup complete.
+INFO:     Uvicorn running on http://127.0.0.1:8010 (Press CTRL+C to quit)
+2026-10-05 02:03:34,167 [INFO] cyber64.http: request [request_id=8956931887ec4253]
+2026-10-05 02:03:34,464 [INFO] cyber64.http: request [request_id=c20c619e6ff043bd]
+2026-10-05 02:03:42,113 [INFO] cyber64.http: request [request_id=c7a40b9949464aa3]
+2026-10-05 02:03:42,329 [INFO] cyber64.http: request [request_id=6ee68c87e9324139]
+2026-10-05 02:03:42,515 [INFO] cyber64.http: request [request_id=00e77c7ab59d406e]
+2026-10-05 02:03:51,709 [INFO] cyber64.http: request [request_id=ab3f711a670b4747]
+2026-10-05 02:08:28,730 [INFO] cyber64.http: request [request_id=aec7cd05bbbd46e1]
+2026-10-05 02:08:45,144 [INFO] root: CI Gate Evaluation: HOLD (Exit Code: 2) - Mandatory PASS findings lack an evaluated independent oracle verdict: v5.0.0-13.1.1, v5.0.0-15.3.1, v5.0.0-2.1.1
+2026-10-05 02:08:49,138 [INFO] root: CI Gate Evaluation: BLOCK (Exit Code: 1) - Security violations detected (2 requirements failed). Release blocked.
+2026-10-05 02:08:53,607 [INFO] root: CI Gate Evaluation: HOLD (Exit Code: 2) - Mandatory PASS findings lack an evaluated independent oracle verdict: v5.0.0-13.1.1, v5.0.0-15.3.1, v5.0.0-2.1.1
+2026-10-05 02:08:53,761 [INFO] cyber64.http: request [request_id=d2a1e8ff91cf4d82]
+2026-10-05 02:10:17,392 [INFO] cyber64.http: request [request_id=ebceeff65db040c7]
+2026-10-05 02:12:37,477 [INFO] cyber64.http: request [request_id=cc25c811a91149ab]
+2026-10-05 02:12:49,637 [INFO] cyber64.http: request [request_id=66c5aeea6d9041d7]
+2026-10-05 02:12:49,678 [INFO] cyber64.http: request [request_id=12aa555a5ee34d28]
+2026-10-05 02:12:50,300 [INFO] cyber64.http: request [request_id=034160b80a0d411c]
+2026-10-05 02:12:50,545 [INFO] cyber64.http: request [request_id=e8941146db694859]
+2026-10-05 02:13:28,696 [INFO] cyber64.http: request [request_id=09350f95cd394d0d]
+2026-10-05 02:13:34,921 [INFO] cyber64.http: request [request_id=5954b4d5cb9341e4]
+2026-10-05 02:13:36,155 [INFO] cyber64.http: request [request_id=7fd5a67e3e794e44]
+2026-10-05 02:13:36,525 [INFO] httpx: HTTP Request: GET http://127.0.0.1:8001/ "HTTP/1.1 404 Not Found"
+2026-10-05 02:13:36,552 [INFO] httpx: HTTP Request: GET http://127.0.0.1:8001/api/v1/protected/data "HTTP/1.1 401 Unauthorized"
+2026-10-05 02:13:36,557 [INFO] httpx: HTTP Request: GET http://127.0.0.1:8001/api/v1/protected/data "HTTP/1.1 401 Unauthorized"
+2026-10-05 02:13:36,561 [INFO] httpx: HTTP Request: GET http://127.0.0.1:8001/api/v1/protected/data "HTTP/1.1 401 Unauthorized"
+2026-10-05 02:13:36,569 [INFO] httpx: HTTP Request: POST http://127.0.0.1:8001/api/v1/auth/revoke?token=user-token-for-revocation-test "HTTP/1.1 200 OK"
+2026-10-05 02:13:36,577 [INFO] httpx: HTTP Request: GET http://127.0.0.1:8001/api/v1/protected/data "HTTP/1.1 401 Unauthorized"
+2026-10-05 02:13:36,586 [INFO] httpx: HTTP Request: GET http://127.0.0.1:8001/api/v1/admin/audit "HTTP/1.1 403 Forbidden"
+2026-10-05 02:13:36,591 [INFO] httpx: HTTP Request: GET http://127.0.0.1:8001/api/v1/storage/view?file=../../etc/passwd "HTTP/1.1 400 Bad Request"
+2026-10-05 02:13:36,597 [INFO] httpx: HTTP Request: GET http://127.0.0.1:8001/api/v1/public/info "HTTP/1.1 200 OK"
+2026-10-05 02:13:36,607 [INFO] httpx: HTTP Request: POST http://127.0.0.1:8001/api/v1/validate/input "HTTP/1.1 422 Unprocessable Content"
+2026-10-05 02:13:37,049 [INFO] cyber64.http: request [request_id=b82d9f86620f40bf]
+2026-10-05 02:13:52,763 [INFO] cyber64.http: request [request_id=6e61f449b0c44c69]
+2026-10-05 02:13:52,781 [INFO] cyber64.http: request [request_id=0207a74282444f7f]
+2026-10-05 02:13:52,874 [INFO] cyber64.http: request [request_id=563b9168043b4c26]
+C:\Users\HARSHITH RAJ\Documents\Qoder\2026-10-03\chat-1\.venv\Lib\site-packages\fastapi\testclient.py:1: StarletteDeprecationWarning: Using `httpx` with `starlette.testclient` is deprecated; install `httpx2` instead.
+  from starlette.testclient import TestClient as TestClient  # noqa
+2026-10-05 02:14:18,876 [INFO] httpx: HTTP Request: GET http://testserver/api/v1/protected/data "HTTP/1.1 401 Unauthorized"
+2026-10-05 02:14:18,886 [INFO] httpx: HTTP Request: GET http://testserver/api/v1/protected/data "HTTP/1.1 401 Unauthorized"
+2026-10-05 02:14:18,895 [INFO] httpx: HTTP Request: GET http://testserver/api/v1/protected/data "HTTP/1.1 401 Unauthorized"
+2026-10-05 02:14:18,908 [INFO] httpx: HTTP Request: POST http://testserver/api/v1/auth/revoke?token=user-token-for-revocation-test "HTTP/1.1 200 OK"
+2026-10-05 02:14:18,917 [INFO] httpx: HTTP Request: GET http://testserver/api/v1/protected/data "HTTP/1.1 401 Unauthorized"
+2026-10-05 02:14:18,929 [INFO] httpx: HTTP Request: GET http://testserver/api/v1/admin/audit "HTTP/1.1 403 Forbidden"
+2026-10-05 02:14:18,939 [INFO] httpx: HTTP Request: GET http://testserver/api/v1/storage/view?file=../../etc/passwd "HTTP/1.1 400 Bad Request"
+2026-10-05 02:14:18,951 [INFO] httpx: HTTP Request: GET http://testserver/api/v1/public/info "HTTP/1.1 200 OK"
+C:\Users\HARSHITH RAJ\Documents\Qoder\2026-10-03\chat-1\.venv\Lib\site-packages\anyio\_backends\_asyncio.py:1100: StarletteDeprecationWarning: 'HTTP_422_UNPROCESSABLE_ENTITY' is deprecated. Use 'HTTP_422_UNPROCESSABLE_CONTENT' instead.
+  result = context.run(func, *args)
+2026-10-05 02:14:18,963 [INFO] httpx: HTTP Request: POST http://testserver/api/v1/validate/input "HTTP/1.1 422 Unprocessable Entity"
+2026-10-05 02:14:19,017 [INFO] httpx: HTTP Request: GET http://testserver/api/v1/protected/data "HTTP/1.1 401 Unauthorized"
+2026-10-05 02:14:19,026 [INFO] httpx: HTTP Request: GET http://testserver/api/v1/protected/data "HTTP/1.1 200 OK"
+2026-10-05 02:14:19,033 [INFO] httpx: HTTP Request: GET http://testserver/api/v1/protected/data "HTTP/1.1 401 Unauthorized"
+2026-10-05 02:14:19,042 [INFO] httpx: HTTP Request: POST http://testserver/api/v1/auth/revoke?token=user-token-for-revocation-test "HTTP/1.1 200 OK"
+2026-10-05 02:14:19,050 [INFO] httpx: HTTP Request: GET http://testserver/api/v1/protected/data "HTTP/1.1 401 Unauthorized"
+2026-10-05 02:14:19,057 [INFO] httpx: HTTP Request: GET http://testserver/api/v1/admin/audit "HTTP/1.1 403 Forbidden"
+2026-10-05 02:14:19,065 [INFO] httpx: HTTP Request: GET http://testserver/api/v1/storage/view?file=../../etc/passwd "HTTP/1.1 200 OK"
+2026-10-05 02:14:19,072 [INFO] httpx: HTTP Request: GET http://testserver/api/v1/public/info "HTTP/1.1 200 OK"
+2026-10-05 02:14:19,079 [INFO] httpx: HTTP Request: POST http://testserver/api/v1/validate/input "HTTP/1.1 500 Internal Server Error"
+2026-10-05 02:14:19,120 [INFO] httpx: HTTP Request: GET http://testserver/api/v1/protected/data "HTTP/1.1 200 OK"
+2026-10-05 02:14:19,128 [INFO] httpx: HTTP Request: GET http://testserver/api/v1/public/info "HTTP/1.1 200 OK"
+2026-10-05 02:14:19,136 [INFO] httpx: HTTP Request: GET http://testserver/api/v1/storage/view?file=../../etc/passwd "HTTP/1.1 200 OK"
+2026-10-05 02:14:19,147 [INFO] httpx: HTTP Request: POST http://testserver/api/v1/validate/input "HTTP/1.1 500 Internal Server Error"
+2026-10-05 02:14:19,190 [INFO] httpx: HTTP Request: GET http://testserver/api/v1/protected/data "HTTP/1.1 401 Unauthorized"
+2026-10-05 02:14:19,201 [INFO] httpx: HTTP Request: GET http://testserver/api/v1/protected/data "HTTP/1.1 401 Unauthorized"
+2026-10-05 02:14:19,209 [INFO] httpx: HTTP Request: GET http://testserver/api/v1/protected/data "HTTP/1.1 401 Unauthorized"
+2026-10-05 02:14:19,219 [INFO] httpx: HTTP Request: POST http://testserver/api/v1/auth/revoke?token=user-token-for-revocation-test "HTTP/1.1 200 OK"
+2026-10-05 02:14:19,227 [INFO] httpx: HTTP Request: GET http://testserver/api/v1/protected/data "HTTP/1.1 401 Unauthorized"
+2026-10-05 02:14:19,235 [INFO] httpx: HTTP Request: GET http://testserver/api/v1/admin/audit "HTTP/1.1 403 Forbidden"
+2026-10-05 02:14:19,242 [INFO] httpx: HTTP Request: GET http://testserver/api/v1/storage/view?file=../../etc/passwd "HTTP/1.1 200 OK"
+2026-10-05 02:14:19,249 [INFO] httpx: HTTP Request: GET http://testserver/api/v1/public/info "HTTP/1.1 200 OK"
+2026-10-05 02:14:19,257 [INFO] httpx: HTTP Request: POST http://testserver/api/v1/validate/input "HTTP/1.1 500 Internal Server Error"
+2026-10-05 02:14:19,297 [INFO] httpx: HTTP Request: GET http://testserver/api/v1/public/info "HTTP/1.1 200 OK"
+2026-10-05 02:14:19,304 [INFO] httpx: HTTP Request: GET http://testserver/api/v1/storage/view?file=../../etc/passwd "HTTP/1.1 200 OK"
+2026-10-05 02:14:19,311 [INFO] httpx: HTTP Request: POST http://testserver/api/v1/validate/input "HTTP/1.1 500 Internal Server Error"
+2026-10-05 02:14:19,683 [INFO] httpx: HTTP Request: GET http://testserver/api/v1/public/info "HTTP/1.1 200 OK"
+2026-10-05 02:14:19,693 [INFO] httpx: HTTP Request: GET http://testserver/api/v1/public/info "HTTP/1.1 200 OK"
+2026-10-05 02:14:19,701 [INFO] httpx: HTTP Request: GET http://testserver/api/v1/public/info "HTTP/1.1 200 OK"
+2026-10-05 02:14:19,709 [INFO] httpx: HTTP Request: GET http://testserver/api/v1/public/info "HTTP/1.1 200 OK"
+2026-10-05 02:14:19,719 [INFO] httpx: HTTP Request: GET http://testserver/api/v1/public/info "HTTP/1.1 200 OK"
+2026-10-05 02:14:19,727 [INFO] httpx: HTTP Request: GET http://testserver/api/v1/public/info "HTTP/1.1 200 OK"
+2026-10-05 02:14:19,734 [INFO] httpx: HTTP Request: GET http://testserver/api/v1/public/info "HTTP/1.1 200 OK"
+2026-10-05 02:14:19,741 [INFO] httpx: HTTP Request: GET http://testserver/api/v1/public/info "HTTP/1.1 200 OK"
+2026-10-05 02:14:19,748 [INFO] httpx: HTTP Request: GET http://testserver/api/v1/public/info "HTTP/1.1 200 OK"
+2026-10-05 02:14:19,755 [INFO] httpx: HTTP Request: GET http://testserver/api/v1/public/info "HTTP/1.1 200 OK"
+2026-10-05 02:14:19,762 [INFO] httpx: HTTP Request: GET http://testserver/api/v1/public/info "HTTP/1.1 200 OK"
+2026-10-05 02:14:19,769 [INFO] httpx: HTTP Request: GET http://testserver/api/v1/public/info "HTTP/1.1 200 OK"
+2026-10-05 02:14:19,776 [INFO] httpx: HTTP Request: GET http://testserver/api/v1/public/info "HTTP/1.1 200 OK"
+2026-10-05 02:14:19,783 [INFO] httpx: HTTP Request: GET http://testserver/api/v1/public/info "HTTP/1.1 200 OK"
+2026-10-05 02:14:19,790 [INFO] httpx: HTTP Request: GET http://testserver/api/v1/public/info "HTTP/1.1 200 OK"
+2026-10-05 02:14:19,796 [INFO] httpx: HTTP Request: GET http://testserver/api/v1/public/info "HTTP/1.1 200 OK"
+2026-10-05 02:14:19,803 [INFO] httpx: HTTP Request: GET http://testserver/api/v1/public/info "HTTP/1.1 200 OK"
+2026-10-05 02:14:19,809 [INFO] httpx: HTTP Request: GET http://testserver/api/v1/public/info "HTTP/1.1 200 OK"
+2026-10-05 02:14:19,815 [INFO] httpx: HTTP Request: GET http://testserver/api/v1/public/info "HTTP/1.1 200 OK"
+2026-10-05 02:14:19,823 [INFO] httpx: HTTP Request: GET http://testserver/api/v1/public/info "HTTP/1.1 200 OK"
+2026-10-05 02:14:19,831 [INFO] httpx: HTTP Request: GET http://testserver/api/v1/public/info "HTTP/1.1 200 OK"
+2026-10-05 02:14:19,839 [INFO] httpx: HTTP Request: GET http://testserver/api/v1/public/info "HTTP/1.1 200 OK"
+2026-10-05 02:14:19,847 [INFO] httpx: HTTP Request: GET http://testserver/api/v1/public/info "HTTP/1.1 200 OK"
+2026-10-05 02:14:19,853 [INFO] httpx: HTTP Request: GET http://testserver/api/v1/public/info "HTTP/1.1 200 OK"
+2026-10-05 02:14:19,862 [INFO] httpx: HTTP Request: GET http://testserver/api/v1/public/info "HTTP/1.1 200 OK"
+2026-10-05 02:14:19,870 [INFO] httpx: HTTP Request: GET http://testserver/api/v1/public/info "HTTP/1.1 200 OK"
+2026-10-05 02:14:19,877 [INFO] httpx: HTTP Request: GET http://testserver/api/v1/public/info "HTTP/1.1 200 OK"
+2026-10-05 02:14:19,886 [INFO] httpx: HTTP Request: GET http://testserver/api/v1/public/info "HTTP/1.1 200 OK"
+2026-10-05 02:14:19,898 [INFO] httpx: HTTP Request: GET http://testserver/api/v1/public/info "HTTP/1.1 200 OK"
+2026-10-05 02:14:19,907 [INFO] httpx: HTTP Request: GET http://testserver/api/v1/public/info "HTTP/1.1 200 OK"
+2026-10-05 02:14:19,916 [INFO] httpx: HTTP Request: GET http://testserver/api/v1/public/info "HTTP/1.1 200 OK"
+2026-10-05 02:14:20,315 [INFO] cyber64.http: request [request_id=d3ecfefd438840aa]
+2026-10-05 02:14:46,502 [INFO] cyber64.http: request [request_id=953d74b76cd04307]
+2026-10-05 02:14:47,295 [INFO] cyber64.http: request [request_id=42c06d6984ae433c]
+2026-10-05 02:14:47,357 [INFO] httpx: HTTP Request: GET http://127.0.0.1:8001/ "HTTP/1.1 404 Not Found"
+2026-10-05 02:14:47,384 [INFO] httpx: HTTP Request: GET http://127.0.0.1:8001/api/v1/protected/data "HTTP/1.1 401 Unauthorized"
+2026-10-05 02:14:47,388 [INFO] httpx: HTTP Request: GET http://127.0.0.1:8001/api/v1/protected/data "HTTP/1.1 401 Unauthorized"
+2026-10-05 02:14:47,393 [INFO] httpx: HTTP Request: GET http://127.0.0.1:8001/api/v1/protected/data "HTTP/1.1 401 Unauthorized"
+2026-10-05 02:14:47,398 [INFO] httpx: HTTP Request: POST http://127.0.0.1:8001/api/v1/auth/revoke?token=user-token-for-revocation-test "HTTP/1.1 200 OK"
+2026-10-05 02:14:47,404 [INFO] httpx: HTTP Request: GET http://127.0.0.1:8001/api/v1/protected/data "HTTP/1.1 401 Unauthorized"
+2026-10-05 02:14:47,412 [INFO] httpx: HTTP Request: GET http://127.0.0.1:8001/api/v1/admin/audit "HTTP/1.1 403 Forbidden"
+2026-10-05 02:14:47,416 [INFO] httpx: HTTP Request: GET http://127.0.0.1:8001/api/v1/storage/view?file=../../etc/passwd "HTTP/1.1 400 Bad Request"
+2026-10-05 02:14:47,419 [INFO] httpx: HTTP Request: GET http://127.0.0.1:8001/api/v1/public/info "HTTP/1.1 200 OK"
+2026-10-05 02:14:47,424 [INFO] httpx: HTTP Request: POST http://127.0.0.1:8001/api/v1/validate/input "HTTP/1.1 422 Unprocessable Content"
+2026-10-05 02:14:47,834 [INFO] cyber64.http: request [request_id=79446da055b54a93]
+2026-10-05 02:14:53,491 [INFO] cyber64.http: request [request_id=d4f9e9efb5184ecb]
+2026-10-05 02:14:53,500 [INFO] cyber64.http: request [request_id=aa7904bf99564f82]
+2026-10-05 02:14:53,606 [INFO] cyber64.http: request [request_id=cad6c4f0998246ae]
+2026-10-05 02:15:12,178 [INFO] cyber64.http: request [request_id=a132f74f8e3a4a08]

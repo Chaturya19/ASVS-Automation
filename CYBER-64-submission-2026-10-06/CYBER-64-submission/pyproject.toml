@@ -1,0 +1,41 @@
+[project]
+name = "cyber64"
+version = "1.1.0"
+description = "Automated Application Security Verification Against Graded Standards (OWASP ASVS v5.0.0)"
+readme = "README.md"
+requires-python = ">=3.11"
+
+[tool.ruff]
+line-length = 120
+target-version = "py311"
+exclude = [
+    ".git",
+    ".venv",
+    "venv",
+    ".pytest_cache",
+    ".ruff_cache",
+    ".cache",
+    "__pycache__",
+    "build",
+    "dist",
+    "node_modules",
+    "evidence",
+    "reports",
+    "recovery",
+]
+
+[tool.ruff.lint]
+select = ["E", "F", "W"]
+ignore = [
+    "E501",  # long lines are tolerated in templates and capability tables
+    "E402",  # entrypoints intentionally adjust sys.path before importing modules
+    "W605",  # checker patterns contain intentional regex escape sequences
+]
+
+[tool.coverage.run]
+source = ["app", "asvs", "backend", "ci", "core", "database", "reporting", "verifier"]
+omit = ["tests/*", "*/__pycache__/*"]
+
+[tool.coverage.report]
+show_missing = true
+skip_covered = true

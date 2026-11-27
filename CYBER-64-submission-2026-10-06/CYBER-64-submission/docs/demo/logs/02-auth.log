@@ -1,0 +1,5 @@
+# 02-auth.log — 2026-10-04T20:33:41Z
+## POST /api/auth/register (bootstrap first user -> ADMIN)
+{"success":true,"user":{"user_id":"USR-ec4c40d0d340","username":"demo-admin","name":"Demo-Admin","role":"ADMIN"},"csrf_token":"g7MT1EOOu9GFxuo6CX6Xf6BFl8k6GZc7_ocEYLrF5wI"}
+## GET /api/auth/status (with session cookie)
+{"authenticated":true,"user":{"user_id":"USR-ec4c40d0d340","username":"demo-admin","name":"Demo-Admin","role":"ADMIN"},"csrf_token":"g7MT1EOOu9GFxuo6CX6Xf6BFl8k6GZc7_ocEYLrF5wI","users_count":1,"bootstrap_required":false,"password_min_length":8,"self_registration_enabled":true}

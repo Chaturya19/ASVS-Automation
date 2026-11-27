@@ -1,0 +1,29 @@
+=== CYBER-64 LIVE DEMO - STEP 11: Independent evidence integrity verification ===
+SCOPE: out-of-band verifier; Ed25519 key supplied from outside the repository.
+Script: docs/demo/verify_evidence_demo.py (shipped in repo)
+Started: 2026-10-05T02:12:15+05:30
+
+Evidence dir : C:\Users\HARSHI~1\AppData\Local\Temp\cyber64-demo-run\CYBER-64-platform\evidence
+Signing key  : C:\Users\HARSHI~1\AppData\Local\Temp\cyber64-demo-run\demo_signing_key.txt (external to repository)
+key_id       : dcfeb28a87985b6e
+Found        : 5 signed hash chains, 5 hash-stamped records
+
+[PASS] EVID-RUN-1d12ec83: 4 records, 4 Ed25519 signatures verified, anchor key match=True - Ledger matches root anchor perfectly
+[PASS] EVID-RUN-53d94c9a: 4 records, 4 Ed25519 signatures verified, anchor key match=True - Ledger matches root anchor perfectly
+[PASS] EVID-RUN-6c370325: 4 records, 4 Ed25519 signatures verified, anchor key match=True - Ledger matches root anchor perfectly
+[PASS] EVID-RUN-99118180: 4 records, 4 Ed25519 signatures verified, anchor key match=True - Ledger matches root anchor perfectly
+[PASS] EVID-RUN-c13a178b: 4 records, 4 Ed25519 signatures verified, anchor key match=True - Ledger matches root anchor perfectly
+[PASS] EVID-RUN-RUN-20261004-203350-4c0636.json: hash-stamped record - sha256 matches
+[PASS] EVID-RUN-RUN-20261004-203549-7fcda6.json: hash-stamped record - sha256 matches
+[PASS] EVID-RUN-RUN-20261004-203605-2246ec.json: hash-stamped record - sha256 matches
+[PASS] EVID-RUN-RUN-20261004-203828-89a4ea.json: hash-stamped record - sha256 matches
+[PASS] EVID-SIEM-20261004-204017-40be3a.json: hash-stamped record - sha256 matches
+
+--- tamper probe (temporary copy, vault untouched) ---
+[PASS] tampered record rejected: Ledger chain validation failed: Record verification failed at position 2: Content hash mismatch for EVID-RUN-1d12ec83-0002: stored cdf1ba69b6f8baf720658b748ff12ac67310d398e49952df13644c8750ca4703 != recomputed be1d614ca24539dc79c76b0ea4b14148c49a49d21eb81b7f75163305c323a301
+
+OVERALL: ALL INTEGRITY CHECKS PASSED
+
+=== VERIFY_EXIT_CODE=0 ===
+
+Finished: 2026-10-05T02:12:16+05:30

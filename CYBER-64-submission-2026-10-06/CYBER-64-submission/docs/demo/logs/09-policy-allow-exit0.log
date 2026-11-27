@@ -1,0 +1,19 @@
+=== CYBER-64 LIVE DEMO - STEP 9: Release-gate policy ALLOW demonstration ===
+SCOPE LABEL: POLICY-LEVEL DEMONSTRATION (constructed findings, not a live workload scan)
+Script: docs/demo/policy_allow_demo.py (shipped in repo)
+Executed against: C:\Users\HARSHI~1\AppData\Local\Temp\cyber64-demo-run\CYBER-64-platform (extracted deliverable copy)
+Started: 2026-10-05T02:10:06+05:30
+
+[fully conforming set]      decision=ALLOW  exit_code=0
+  rationale: All mandatory profile requirements verified with conforming evidence from validated adapters.
+
+[same set minus 1 evidence ref] decision=HOLD  exit_code=2
+  rationale: Mandatory PASS findings are missing committed evidence references: v5.0.0-2.1.1
+
+RESULT: gate policy grants ALLOW (exit 0) strictly on complete conforming
+evidence, and reverts to HOLD (exit 2) the moment one evidence reference is
+missing - fail-closed by construction.
+
+=== SCRIPT_EXIT_CODE=0 ===
+
+Finished: 2026-10-05T02:10:07+05:30

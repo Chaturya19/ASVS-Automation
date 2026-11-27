@@ -1,0 +1,77 @@
+# CYBER-64 production-parity local stack.
+#
+# mission-control runs with the production security profile (CSRF enforced,
+# login throttling, API docs disabled). It is served over plain HTTP for
+# localhost evaluation only (CYBER64_COOKIE_SECURE=false); terminate TLS in
+# front of it and set CYBER64_COOKIE_SECURE=true before exposing it anywhere.
+
+networks:
+  appsec-network:
+    name: appsec-verification-net
+    driver: bridge
+
+volumes:
+  db-data:
+    name: appsec-db-data
+  evidence-data:
+    name: appsec-evidence-data
+  checkpoints-data:
+    name: appsec-checkpoints-data
+
+services:
+  target-workload:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    container_name: appsec-target-workload
+    command: ["python", "-m", "uvicorn", "app.main:app", "--host", "0.0.0.0", "--port", "8001"]
+    ports:
+      - "8001:8001"
+    environment:
+      - WORKLOAD_MODE=clean
+      - APP_DEBUG=false
+    healthcheck:
+      test: ["CMD", "python", "-c", "import sys, urllib.request; sys.exit(0 if urllib.request.urlopen('http://127.0.0.1:8001/health', timeout=4).status == 200 else 1)"]
+      interval: 15s
+      timeout: 5s
+      retries: 5
+      start_period: 10s
+    networks:
+      - appsec-network
+    restart: unless-stopped
+
+  mission-control:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    container_name: appsec-mission-control
+    command: ["python", "run.py", "--dashboard", "--port", "8000", "--no-workload"]
+    ports:
+      - "8000:8000"
+    environment:
+      - CYBER64_ENV=production
+      - CYBER64_HOST=0.0.0.0
+      - CYBER64_PORT=8000
+      - CYBER64_TARGET_URL=http://target-workload:8001
+      - CYBER64_DATABASE_PATH=/app/data/cyber64.db
+      - CYBER64_COOKIE_SECURE=false
+      - CYBER64_LOG_FORMAT=json
+      # Optional: persistent Ed25519 evidence-signing key (64 hex chars).
+      # Generate once: python -c "import secrets; print(secrets.token_hex(32))"
+      - CYBER64_SIGNING_KEY=${CYBER64_SIGNING_KEY:-}
+    volumes:
+      - db-data:/app/data
+      - evidence-data:/app/evidence
+      - checkpoints-data:/app/recovery/checkpoints
+    healthcheck:
+      test: ["CMD", "python", "-c", "import sys, urllib.request; sys.exit(0 if urllib.request.urlopen('http://127.0.0.1:8000/health', timeout=4).status == 200 else 1)"]
+      interval: 30s
+      timeout: 5s
+      retries: 3
+      start_period: 15s
+    networks:
+      - appsec-network
+    depends_on:
+      target-workload:
+        condition: service_healthy
+    restart: unless-stopped

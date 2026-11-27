@@ -1,0 +1,15 @@
+{
+  "campaign_id": "ACC-20261005-044103-de777c",
+  "directory": "acceptance/ACC-20261005-044103-de777c",
+  "generated_at": "2026-10-05T04:41:08.574694+00:00",
+  "overall_status": "UNVERIFIABLE",
+  "overall_status_mechanical": "PASS",
+  "statuses": {
+    "KPI-1": "UNVERIFIABLE",
+    "KPI-2": "PASS",
+    "KPI-3": "PASS",
+    "KPI-4": "PASS",
+    "KPI-5": "PASS",
+    "KPI-6": "PASS"
+  }
+}

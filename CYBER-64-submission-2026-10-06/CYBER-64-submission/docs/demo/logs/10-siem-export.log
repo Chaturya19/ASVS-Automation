@@ -1,0 +1,26 @@
+=== CYBER-64 LIVE DEMO - STEP 10: SIEM retention export ===
+POST /api/siem/export (alerts + traces + audit events + response evidence, vault-integrity stamped)
+Started: 2026-10-05T02:10:17+05:30
+
+HTTP 200 in 0.105549s
+
+export_id: SIEM-20261004-204017-40be3a
+generated_at: 2026-10-04T20:40:17.311012+00:00
+package_sha256: 8a0322053e47ef382aa03d7d47842b4c17cc6e0db5949640a482a613664a3fe6
+counts: <dict len=8>
+artifact: <dict len=3>
+download_url: /api/siem/exports/SIEM-20261004-204017-40be3a
+package: <dict len=7>
+
+sample alerts:
+
+Finished: 2026-10-05T02:10:17+05:30
+
+--- export summary (from 10-siem-export.json) ---
+counts: {"alerts": 16, "alerts_by_severity": {"HIGH": 2, "MEDIUM": 14},
+         "verification_alerts": 16, "authentication_alerts": 0,
+         "traces": 70, "audit_events": 2,
+         "evidence_records": 4, "evidence_integrity_failures": 0}
+package_sha256: 8a0322053e47ef382aa03d7d47842b4c17cc6e0db5949640a482a613664a3fe6
+artifact: siem/exports/SIEM-20261004-204017-40be3a.json (retained=True, evidence_registered=True)
+download_url: /api/siem/exports/SIEM-20261004-204017-40be3a

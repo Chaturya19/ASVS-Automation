@@ -1,0 +1,13 @@
+=== CYBER-64 LIVE DEMO - STEP 6: CI/CD Release Gate Pipeline ===
+Working directory: C:\Users\HARSHI~1\AppData\Local\Temp\cyber64-demo-run\CYBER-64-platform
+Command: python run.py --pipeline
+Exit-code contract: 0=ALLOW 1=BLOCK 2=HOLD 3=ERROR
+Started: 2026-10-05T02:08:02+05:30
+
+2026-10-05 02:08:05,389 [INFO] CI Gate Evaluation: HOLD (Exit Code: 2) - Mandatory PASS findings lack an evaluated independent oracle verdict: v5.0.0-13.1.1, v5.0.0-15.3.1, v5.0.0-2.1.1
+
+Pipeline Result: HOLD (HELD_FOR_REVIEW) with exit code 2
+
+=== PIPELINE_EXIT_CODE=2 ===
+
+Finished: 2026-10-05T02:08:05+05:30

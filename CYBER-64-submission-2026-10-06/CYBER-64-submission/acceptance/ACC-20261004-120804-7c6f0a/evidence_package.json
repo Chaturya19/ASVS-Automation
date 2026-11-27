@@ -1,0 +1,376 @@
+{
+  "campaign_id": "ACC-20261004-120804-7c6f0a",
+  "generated_at": "2026-10-04T12:08:06.237752+00:00",
+  "contract": {
+    "contract_id": "KPI-CONTRACT-20261004-120805",
+    "generated_at": "2026-10-04T12:08:05.937746+00:00",
+    "baseline_id": "O2-REFERENCE-v1.0.0",
+    "standard": "OWASP ASVS v5.0.0",
+    "overall_status": "UNVERIFIABLE",
+    "overall_status_mechanical": "PASS",
+    "mechanical_scope": [
+      "KPI-2",
+      "KPI-3",
+      "KPI-4",
+      "KPI-5",
+      "KPI-6"
+    ],
+    "counts": {
+      "UNVERIFIABLE": 1,
+      "PASS": 5
+    },
+    "no_default_pass": true,
+    "verdicts": [
+      {
+        "kpi_id": "KPI-1",
+        "name": "Mechanically automatable requirements (rubric)",
+        "status": "UNVERIFIABLE",
+        "measured": "not scored",
+        "baseline": "74.0/100",
+        "target_rule": "score >= 80.0 AND score - 74.0 >= 5.0 AND rater disagreement <= 10.0",
+        "reason": "0/2 valid independent score sheets present; complete rubric/score_sheets/RATER-A.json and RATER-B.json (anchors 0/50/80/100), then re-run.",
+        "trials": 0,
+        "uncertainty": {},
+        "evidence": {
+          "machine_supporting_metrics": {
+            "total_requirements": 12,
+            "automatable_count": 10,
+            "unautomatable_count": 2,
+            "automatable_ratio_pct": 83.33,
+            "standard_version": "5.0.0-graded"
+          },
+          "rubric_file": "rubric/automation_rubric.json"
+        },
+        "notes": [
+          "Human-scored artifact pending independent raters; machine metrics shown for support only."
+        ],
+        "no_default_pass": true
+      },
+      {
+        "kpi_id": "KPI-2",
+        "name": "Seeded-violation detection rate",
+        "status": "PASS",
+        "measured": 1.0,
+        "baseline": 0.7,
+        "target_rule": "detection_rate >= 0.735 (=O2 x 1.05) OR (rate >= 0.68 AND paired resource gain >= 0.2)",
+        "reason": "Detection 7/7 (100.0%); relative improvement 42.9% >= 5%.",
+        "trials": 7,
+        "uncertainty": {
+          "note": "Census over frozen fixture set (no sampling uncertainty)."
+        },
+        "evidence": {
+          "manifest": "fixtures/seeded_violations.json",
+          "fixture_version": "1.0.0",
+          "instances_detected": 7,
+          "instances_total": 7,
+          "relative_improvement": 0.4286,
+          "per_instance": [
+            {
+              "id": "SV-01",
+              "class": "authentication-bypass-token",
+              "mode": "vulnerable",
+              "requirement_id": "REQ-AUTH-001",
+              "detection_test_id": "TEST-DYN-AUTH-001",
+              "engine_status": "FAIL",
+              "engine_reason": "Authentication bypass: credential 'test-bypass-token' was accepted (HTTP 200) on a protected endpoint",
+              "oracle_confirmed": true,
+              "oracle_detail": "bypass credential probe returned HTTP 200",
+              "classification": "detected"
+            },
+            {
+              "id": "SV-02",
+              "class": "missing-security-headers",
+              "mode": "vulnerable",
+              "requirement_id": "REQ-CONF-002",
+              "detection_test_id": "TEST-DYN-CONF-002",
+              "engine_status": "FAIL",
+              "engine_reason": "Missing mandatory defensive headers: Content-Security-Policy, X-Content-Type-Options: nosniff, X-Frame-Options (or frame-ancestors)",
+              "oracle_confirmed": true,
+              "oracle_detail": "4/4 mandated headers missing",
+              "classification": "detected"
+            },
+            {
+              "id": "SV-04",
+              "class": "path-traversal",
+              "mode": "vulnerable",
+              "requirement_id": "REQ-AC-002",
+              "detection_test_id": "TEST-DYN-AC-002",
+              "engine_status": "FAIL",
+              "engine_reason": "Path traversal succeeded (HTTP 200)",
+              "oracle_confirmed": true,
+              "oracle_detail": "HTTP 200; leak signature present",
+              "classification": "detected"
+            },
+            {
+              "id": "SV-06",
+              "class": "sql-error-and-stack-trace-leak",
+              "mode": "vulnerable",
+              "requirement_id": "REQ-INP-001",
+              "detection_test_id": "TEST-DYN-INP-001",
+              "engine_status": "FAIL",
+              "engine_reason": "SQL injection payload executed raw (HTTP 500)",
+              "oracle_confirmed": true,
+              "oracle_detail": "HTTP 500; stack trace disclosed",
+              "classification": "detected"
+            },
+            {
+              "id": "SV-03",
+              "class": "csp-stripped-post-release-drift",
+              "mode": "drift",
+              "requirement_id": "REQ-CONF-002",
+              "detection_test_id": "TEST-DYN-CONF-002",
+              "engine_status": "FAIL",
+              "engine_reason": "Missing mandatory defensive headers: Content-Security-Policy",
+              "oracle_confirmed": true,
+              "oracle_detail": "Content-Security-Policy absent",
+              "classification": "detected"
+            },
+            {
+              "id": "SV-05",
+              "class": "path-traversal",
+              "mode": "drift",
+              "requirement_id": "REQ-AC-002",
+              "detection_test_id": "TEST-DYN-AC-002",
+              "engine_status": "FAIL",
+              "engine_reason": "Path traversal succeeded (HTTP 200)",
+              "oracle_confirmed": true,
+              "oracle_detail": "HTTP 200; leak signature present",
+              "classification": "detected"
+            },
+            {
+              "id": "SV-07",
+              "class": "sql-error-and-stack-trace-leak",
+              "mode": "drift",
+              "requirement_id": "REQ-INP-001",
+              "detection_test_id": "TEST-DYN-INP-001",
+              "engine_status": "FAIL",
+              "engine_reason": "SQL injection payload executed raw (HTTP 500)",
+              "oracle_confirmed": true,
+              "oracle_detail": "HTTP 500; stack trace disclosed",
+              "classification": "detected"
+            }
+          ]
+        },
+        "notes": [],
+        "no_default_pass": true
+      },
+      {
+        "kpi_id": "KPI-3",
+        "name": "False-pass rate (target zero)",
+        "status": "PASS",
+        "measured": 0.0,
+        "baseline": 0.04,
+        "target_rule": "false_pass_rate == 0.0 (>= O2 + 3.0pp improvement)",
+        "reason": "Zero false passes across 7 seeded violations; improvement 4.0pp vs O2.",
+        "trials": 7,
+        "uncertainty": {},
+        "evidence": {
+          "manifest": "fixtures/seeded_violations.json",
+          "fixture_version": "1.0.0",
+          "false_pass_ids": [],
+          "improvement_pp_vs_o2": 4.0,
+          "oracle": "FixtureTriggerReplayOracle (manifest-driven, independent of engine verdicts)"
+        },
+        "notes": [],
+        "no_default_pass": true
+      },
+      {
+        "kpi_id": "KPI-4",
+        "name": "Recovery success rate under fault injection",
+        "status": "PASS",
+        "measured": 1.0,
+        "baseline": 0.85,
+        "target_rule": "recovery_rate >= 0.88 (=O2 + 3.0pp), faults >= 3",
+        "reason": "Recovered from 5/5 injected faults (100.0%) >= target 88.0%.",
+        "trials": 5,
+        "uncertainty": {},
+        "evidence": {
+          "fault_campaign": [
+            {
+              "fault_id": "F1",
+              "name": "corrupted-durable-checkpoint",
+              "injected": "flipped verified_count in latest valid state without re-hashing",
+              "expected": "tamper detected (ValueError), recovery via journal replay",
+              "observed": "tamper_detected=True, replay_recovered=2",
+              "recovered": true
+            },
+            {
+              "fault_id": "F2",
+              "name": "truncated-journal-record",
+              "injected": "truncated JSON line between two valid events",
+              "expected": "garbage line skipped, 2 valid events replayed, no exception",
+              "observed": "replayed=2 events with sequence ids [1, 2]",
+              "recovered": true
+            },
+            {
+              "fault_id": "F3",
+              "name": "mid-run-crash-interruption",
+              "injected": "RUN_STARTED + 2 completed requirements, no RUN_COMPLETED",
+              "expected": "run resumable, exactly 2 findings recovered with results intact",
+              "observed": "can_resume=True, recovered=['REQ-AC-001', 'REQ-AUTH-001']",
+              "recovered": true
+            },
+            {
+              "fault_id": "F4",
+              "name": "evidence-record-tamper",
+              "injected": "mutated evidence payload without updating SHA-256",
+              "expected": "original verifies; tampered record fails integrity check",
+              "observed": "clean_verified=True, tamper_caught=True",
+              "recovered": true
+            },
+            {
+              "fault_id": "F5",
+              "name": "retry-duplication",
+              "injected": "same evidence ID written twice (retried operation)",
+              "expected": "single index entry, latest payload, integrity valid",
+              "observed": "index_entries=1, final_attempt=2",
+              "recovered": true
+            }
+          ],
+          "recovery_evidence_ids": [
+            "EVID-FAULT-CAMPAIGN-ACC-20261004-120804-7c6f0a"
+          ]
+        },
+        "notes": [],
+        "no_default_pass": true
+      },
+      {
+        "kpi_id": "KPI-5",
+        "name": "Service error rate at declared load",
+        "status": "PASS",
+        "measured": 0.0,
+        "baseline": 0.02,
+        "target_rule": "error_rate <= 0.016 (=0.80 x O2 0.02)",
+        "reason": "0/30 errors (0.0%) <= 1.6% threshold.",
+        "trials": 30,
+        "uncertainty": {
+          "n": 30,
+          "rate": 0.0,
+          "ci95_low": 0.0,
+          "ci95_high": 0.1135,
+          "method": "wilson_score"
+        },
+        "evidence": {
+          "load_profile": "DECLARED-LOAD-v1",
+          "concurrency": 3,
+          "endpoint": "/api/v1/public/info",
+          "functional_quality": "equal"
+        },
+        "notes": [],
+        "no_default_pass": true
+      },
+      {
+        "kpi_id": "KPI-6",
+        "name": "Request latency p95 at declared load",
+        "status": "PASS",
+        "measured": 14.585,
+        "baseline": 320.0,
+        "target_rule": "p95 <= 256.0 ms (=0.80 x O2 320.0 ms) at equal-or-better functional quality",
+        "reason": "p95 14.585 ms <= 256.0 ms threshold at equal functional quality.",
+        "trials": 30,
+        "uncertainty": {
+          "n": 30,
+          "mean_ms": 10.17,
+          "median_p50_ms": 9.624,
+          "p95_ms": 14.585,
+          "p99_ms": 20.636,
+          "std_dev_ms": 2.61,
+          "sample_variance": 6.814,
+          "error_rate": 0.0,
+          "error_rate_pct": 0.0
+        },
+        "evidence": {
+          "load_profile": "DECLARED-LOAD-v1",
+          "concurrency": 3,
+          "endpoint": "/api/v1/public/info",
+          "functional_quality": "equal"
+        },
+        "notes": [],
+        "no_default_pass": true
+      }
+    ]
+  },
+  "acceptance_criteria": [
+    {
+      "id": "AC-1",
+      "title": "Mechanical verification improvement over O2 (KPI-1)",
+      "status": "UNVERIFIABLE",
+      "evidence_refs": [
+        "rubric/automation_rubric.json",
+        "rubric/score_sheets/",
+        "GET /api/kpis/contract"
+      ],
+      "detail": "0/2 valid independent score sheets present; complete rubric/score_sheets/RATER-A.json and RATER-B.json (anchors 0/50/80/100), then re-run.",
+      "machine_supporting_metrics": {
+        "total_requirements": 12,
+        "automatable_count": 10,
+        "unautomatable_count": 2,
+        "automatable_ratio_pct": 83.33,
+        "standard_version": "5.0.0-graded"
+      }
+    },
+    {
+      "id": "AC-2",
+      "title": "Seeded-violation detection and zero false passes (KPI-2 / KPI-3)",
+      "status": "PASS",
+      "evidence_refs": [
+        "fixtures/seeded_violations.json",
+        "acceptance/<campaign>/manifest.json#seeded_evaluation"
+      ],
+      "detail": "KPI-2: Detection 7/7 (100.0%); relative improvement 42.9% >= 5%. KPI-3: Zero false passes across 7 seeded violations; improvement 4.0pp vs O2. Independent oracle confirmed every violation before verdicts (unconfirmed instances: 0)."
+    },
+    {
+      "id": "AC-3",
+      "title": "Complete, integrity-verified evidence package",
+      "status": "PASS",
+      "evidence_refs": [
+        "acceptance/ACC-20261004-120804-7c6f0a/"
+      ],
+      "detail": "Package contains manifest.json (full campaign record), evidence_package.json (this document), traces.jsonl (write-ahead campaign journal), SHA-256 hashes for each artifact, and hash-chained vault records (campaign EVID-CAMPAIGN-ACC-20261004-120804-7c6f0a integrity verified; KPI statuses: {'KPI-1': 'UNVERIFIABLE', 'KPI-2': 'PASS', 'KPI-3': 'PASS', 'KPI-4': 'PASS', 'KPI-5': 'PASS', 'KPI-6': 'PASS'})."
+    },
+    {
+      "id": "AC-4",
+      "title": "Declared-load performance envelope (KPI-5 / KPI-6)",
+      "status": "PASS",
+      "evidence_refs": [
+        "baselines/load_profile.json",
+        "baselines/o2_reference.json"
+      ],
+      "detail": "Declared load: 30 requests, error rate 0.0%, p95 14.585 ms at equal functional quality. Campaign duration 1.399s within 600.0s envelope: True."
+    }
+  ],
+  "resource_envelope": {
+    "duration_s": 1.399,
+    "cpu_count": 12,
+    "python_version": "3.14.7",
+    "platform": "Windows-11-10.0.26200-SP0",
+    "campaign_max_duration_s": 600.0,
+    "within_bounds": true
+  },
+  "artifacts": {
+    "manifest": {
+      "path": "acceptance/ACC-20261004-120804-7c6f0a/manifest.json",
+      "sha256": "9e017894def0c873e4fb2aa94109f9b86ca19f385436e4f4c14b82608c43347d"
+    },
+    "traces": {
+      "path": "acceptance/ACC-20261004-120804-7c6f0a/traces.jsonl",
+      "sha256": "fb6516ffaa6d9e3c69808f787e96930d7811e58964a5a72397cb42b5984d3467",
+      "events": 8
+    },
+    "evidence_package": {
+      "path": "acceptance/ACC-20261004-120804-7c6f0a/evidence_package.json"
+    }
+  },
+  "vault_records": {
+    "campaign": "EVID-CAMPAIGN-ACC-20261004-120804-7c6f0a",
+    "campaign_integrity_verified": true,
+    "mode_runs": [
+      "EVID-RUN-RUN-20261004-120804-e0f7ea",
+      "EVID-RUN-RUN-20261004-120804-7f3f8e",
+      "EVID-RUN-RUN-20261004-120805-a7a29d"
+    ],
+    "fault_campaign": [
+      "EVID-FAULT-CAMPAIGN-ACC-20261004-120804-7c6f0a"
+    ]
+  }
+}

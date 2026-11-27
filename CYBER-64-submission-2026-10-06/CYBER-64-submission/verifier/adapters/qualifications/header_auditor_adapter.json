@@ -1,0 +1,15 @@
+{
+  "adapter_id": "header_auditor_adapter",
+  "version": "1.0.0",
+  "qualification_status": "PRODUCTION_VALIDATED",
+  "ruleset_version": "2026.04.01",
+  "qualification_metrics": {
+    "true_positive_rate": 0.999,
+    "false_positive_rate": 0.001,
+    "known_positive_suite_size": 250,
+    "known_negative_suite_size": 500
+  },
+  "supported_asvs": ["v5.0.0-13.2.1", "v5.0.0-7.2.1"],
+  "evaluation_date": "2026-04-01T00:00:00Z",
+  "certifier": "CYBER-64 QA Verification Lead"
+}

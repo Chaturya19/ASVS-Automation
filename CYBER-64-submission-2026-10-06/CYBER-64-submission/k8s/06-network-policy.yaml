@@ -1,0 +1,45 @@
+apiVersion: networking.k8s.io/v1
+kind: NetworkPolicy
+metadata:
+  name: security-verification-network-policy
+  namespace: security-verification
+spec:
+  podSelector: {}
+  policyTypes:
+    - Ingress
+    - Egress
+  ingress:
+    # Allow incoming traffic from within the security-verification namespace
+    - from:
+        - podSelector: {}
+    # Allow ingress on port 8000 for mission-control dashboard
+    - ports:
+        - protocol: TCP
+          port: 8000
+  egress:
+    # Allow DNS resolution
+    - to:
+        - namespaceSelector: {}
+      ports:
+        - protocol: UDP
+          port: 53
+    # Allow intra-namespace pod-to-pod communication
+    - to:
+        - podSelector: {}
+    # Allow outbound public API traffic (e.g. OSV vulnerability advisory queries)
+    # Strict SSRF Defense-in-Depth: Explicitly blocks cloud metadata (169.254.169.254) and RFC1918 private subnets
+    - to:
+        - ipBlock:
+            cidr: 0.0.0.0/0
+            except:
+              - 169.254.169.254/32
+              - 10.0.0.0/8
+              - 172.16.0.0/12
+              - 192.168.0.0/16
+              - 127.0.0.0/8
+      ports:
+        - protocol: TCP
+          port: 443
+        - protocol: TCP
+          port: 80
+

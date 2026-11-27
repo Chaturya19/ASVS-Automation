@@ -1,0 +1,7 @@
+# Pin the checksummed ASVS catalog to LF so a raw `sha256sum` on any platform
+# matches the digest in asvs/versions/*/checksum.txt. The registry hashes
+# LF-normalized text (Path.read_text), but external auditors hash raw bytes;
+# keeping the file LF on disk makes both agree and prevents CRLF drift on
+# Windows checkouts (core.autocrlf=true).
+asvs/versions/**/*.json text eol=lf
+asvs/versions/**/*.txt  text eol=lf

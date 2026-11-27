@@ -1,0 +1,24 @@
+{
+  "sheet_id": "SHEET-RATER-A",
+  "rater_id": "RATER-A",
+  "rater_role": "independent reviewer 1",
+  "rubric_id": "AUTOMATION-RUBRIC-v1.0.0",
+  "rubric_version": "1.0.0",
+  "completed": false,
+  "instructions": "Score each criterion at one of the anchor values 0 / 50 / 80 / 100 only (see rubric/automation_rubric.json for named anchors). Independent raters must not consult each other's scores. Fill justifications.C1..C5 citing where the evidence lives (file path, campaign ID, test name). Record a one-line independence attestation in comments. Set completed=true when all five scores and justifications are filled. See docs/RUBRIC.md for the full workflow and per-criterion evidence pointers.",
+  "scores": {
+    "C1": null,
+    "C2": null,
+    "C3": null,
+    "C4": null,
+    "C5": null
+  },
+  "justifications": {
+    "C1": "",
+    "C2": "",
+    "C3": "",
+    "C4": "",
+    "C5": ""
+  },
+  "comments": ""
+}

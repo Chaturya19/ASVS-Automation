@@ -1,0 +1,15 @@
+{
+  "adapter_id": "openapi_dast_adapter",
+  "version": "1.0.0",
+  "qualification_status": "PRODUCTION_VALIDATED",
+  "ruleset_version": "2026.04.01",
+  "qualification_metrics": {
+    "true_positive_rate": 0.978,
+    "false_positive_rate": 0.015,
+    "known_positive_suite_size": 95,
+    "known_negative_suite_size": 150
+  },
+  "supported_asvs": ["v5.0.0-4.1.1", "v5.0.0-8.1.1"],
+  "evaluation_date": "2026-04-01T00:00:00Z",
+  "certifier": "CYBER-64 QA Verification Lead"
+}
